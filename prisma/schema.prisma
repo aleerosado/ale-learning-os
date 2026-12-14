@@ -1,0 +1,435 @@
+// Prisma ORM 7 style; DATABASE_URL configured in prisma.config.ts.
+// Draft only. No migrations applied.
+generator client {
+  provider = "prisma-client"
+  output = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Difficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum LabKind {
+  EXERCISE
+  DEEP_DIVE
+}
+
+enum CertificationStatus {
+  PENDING
+  PREPARING
+  SCHEDULED
+  EARNED
+  POSTPONED
+}
+
+enum ResearchKind {
+  PAPER
+  DATASET
+  EXPERIMENT
+  MASTERS_WORK
+}
+
+enum XpSource {
+  QUESTION
+  LAB
+}
+
+model Profile {
+  id String @id @default(uuid()) @db.Uuid
+  authSubject String @unique
+  displayName String?
+  timezone String @default("America/Lima")
+  createdAt DateTime @default(now())
+  enrollments Enrollment[]
+  courses UserCourse[]
+  certifications UserCertification[]
+  research ResearchEntry[]
+  imports ProgressImport[]
+}
+
+model Roadmap {
+  id String @id @default(uuid()) @db.Uuid
+  slug String @unique
+  title String
+  description String?
+  version Int @default(1)
+  phases Phase[]
+  enrollments Enrollment[]
+  certifications RoadmapCertification[]
+}
+
+model Enrollment {
+  id String @id @default(uuid()) @db.Uuid
+  profileId String @db.Uuid
+  roadmapId String @db.Uuid
+  startDate DateTime @db.Date
+  profile Profile @relation(fields: [profileId], references: [id])
+  roadmap Roadmap @relation(fields: [roadmapId], references: [id])
+  sessions StudySession[]
+  weeklyLogs WeeklyLog[]
+  labs LabProgress[]
+  attempts QuizAttempt[]
+  awards XpAward[]
+  projects ProjectProgress[]
+  achievements UserAchievement[]
+  @@unique([profileId, roadmapId])
+}
+
+model Phase {
+  id String @id @default(uuid()) @db.Uuid
+  roadmapId String @db.Uuid
+  position Int
+  title String
+  color String?
+  roadmap Roadmap @relation(fields: [roadmapId], references: [id])
+  weeks Week[]
+  projects Project[]
+  @@unique([roadmapId, position])
+}
+
+model Week {
+  id String @id @default(uuid()) @db.Uuid
+  phaseId String @db.Uuid
+  position Int
+  title String
+  syllabus String @db.Text
+  deliverable String
+  difficulty Difficulty
+  phase Phase @relation(fields: [phaseId], references: [id])
+  activities Activity[]
+  courses WeekCourse[]
+  certifications WeekCertification[]
+  labs Lab[]
+  quizzes Quiz[]
+  logs WeeklyLog[]
+  @@unique([phaseId, position])
+}
+
+model Activity {
+  id String @id @default(uuid()) @db.Uuid
+  weekId String @db.Uuid
+  dayIndex Int
+  title String
+  instructions String @db.Text
+  plannedMinutes Int
+  optional Boolean @default(false)
+  week Week @relation(fields: [weekId], references: [id])
+  sessions StudySession[]
+  @@unique([weekId, dayIndex])
+}
+
+model StudySession {
+  id String @id @default(uuid()) @db.Uuid
+  enrollmentId String @db.Uuid
+  activityId String @db.Uuid
+  completedAt DateTime?
+  actualMinutes Int?
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id])
+  activity Activity @relation(fields: [activityId], references: [id])
+  @@unique([enrollmentId, activityId])
+}
+
+model WeeklyLog {
+  enrollmentId String @db.Uuid
+  weekId String @db.Uuid
+  actualMinutes Int?
+  notes String? @db.Text
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id])
+  week Week @relation(fields: [weekId], references: [id])
+  @@id([enrollmentId, weekId])
+}
+
+model Course {
+  id String @id @default(uuid()) @db.Uuid
+  sourceKey String @unique
+  title String
+  provider String
+  url String
+  modality String
+  durationMinutes Int?
+  subscriptionVerified Boolean?
+  weeks WeekCourse[]
+  users UserCourse[]
+  certifications WeekCertification[]
+}
+
+model WeekCourse {
+  weekId String @db.Uuid
+  courseId String @db.Uuid
+  primary Boolean @default(false)
+  week Week @relation(fields: [weekId], references: [id])
+  course Course @relation(fields: [courseId], references: [id])
+  @@id([weekId, courseId])
+}
+
+model UserCourse {
+  profileId String @db.Uuid
+  courseId String @db.Uuid
+  reviewed Boolean @default(false)
+  progressPercent Int @default(0)
+  profile Profile @relation(fields: [profileId], references: [id])
+  course Course @relation(fields: [courseId], references: [id])
+  @@id([profileId, courseId])
+}
+
+model Certification {
+  id String @id @default(uuid()) @db.Uuid
+  sourceKey String @unique
+  title String
+  provider String
+  examCode String?
+  officialUrl String
+  studyUrl String
+  description String @db.Text
+  roadmaps RoadmapCertification[]
+  weeks WeekCertification[]
+  users UserCertification[]
+  quizzes Quiz[]
+}
+
+model RoadmapCertification {
+  roadmapId String @db.Uuid
+  certificationId String @db.Uuid
+  targetLabel String
+  priority String
+  targetWeek Int?
+  alternativeGroup String?
+  roadmap Roadmap @relation(fields: [roadmapId], references: [id])
+  certification Certification @relation(fields: [certificationId], references: [id])
+  @@id([roadmapId, certificationId])
+}
+
+model WeekCertification {
+  weekId String @db.Uuid
+  certificationId String @db.Uuid
+  courseId String? @db.Uuid
+  topic String
+  week Week @relation(fields: [weekId], references: [id])
+  certification Certification @relation(fields: [certificationId], references: [id])
+  course Course? @relation(fields: [courseId], references: [id])
+  @@id([weekId, certificationId])
+}
+
+model UserCertification {
+  id String @id @default(uuid()) @db.Uuid
+  profileId String @db.Uuid
+  certificationId String @db.Uuid
+  status CertificationStatus @default(PENDING)
+  examDate DateTime? @db.Date
+  budgetUsd Decimal? @db.Decimal(10,2)
+  notes String? @db.Text
+  credentialUrl String?
+  profile Profile @relation(fields: [profileId], references: [id])
+  certification Certification @relation(fields: [certificationId], references: [id])
+  mocks MockResult[]
+  @@unique([profileId, certificationId])
+}
+
+model MockResult {
+  id String @id @default(uuid()) @db.Uuid
+  userCertificationId String @db.Uuid
+  position Int
+  scorePercent Int
+  takenAt DateTime?
+  userCertification UserCertification @relation(fields: [userCertificationId], references: [id])
+  @@unique([userCertificationId, position])
+}
+
+model Dataset {
+  id String @id @default(uuid()) @db.Uuid
+  sourceKey String @unique
+  title String
+  url String?
+  kind String
+  license String?
+  labs LabDataset[]
+}
+
+model Lab {
+  id String @id @default(uuid()) @db.Uuid
+  weekId String @db.Uuid
+  kind LabKind
+  instructions String @db.Text
+  deliverable String @db.Text
+  rubric String @db.Text
+  difficulty Difficulty
+  minMinutes Int
+  maxMinutes Int
+  xpPoints Int
+  week Week @relation(fields: [weekId], references: [id])
+  datasets LabDataset[]
+  progress LabProgress[]
+  @@unique([weekId, kind])
+}
+
+model LabDataset {
+  labId String @db.Uuid
+  datasetId String @db.Uuid
+  lab Lab @relation(fields: [labId], references: [id])
+  dataset Dataset @relation(fields: [datasetId], references: [id])
+  @@id([labId, datasetId])
+}
+
+model LabProgress {
+  enrollmentId String @db.Uuid
+  labId String @db.Uuid
+  completedAt DateTime?
+  evidence String? @db.Text
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id])
+  lab Lab @relation(fields: [labId], references: [id])
+  @@id([enrollmentId, labId])
+}
+
+model Quiz {
+  id String @id @default(uuid()) @db.Uuid
+  sourceKey String @unique
+  weekId String? @db.Uuid
+  certificationId String? @db.Uuid
+  title String
+  passPercent Int @default(80)
+  week Week? @relation(fields: [weekId], references: [id])
+  certification Certification? @relation(fields: [certificationId], references: [id])
+  questions QuizQuestion[]
+  attempts QuizAttempt[]
+}
+
+model Question {
+  id String @id @default(uuid()) @db.Uuid
+  sourceKey String @unique
+  prompt String @db.Text
+  difficulty Difficulty
+  xpPoints Int
+  explanation String @db.Text
+  options QuestionOption[]
+  quizzes QuizQuestion[]
+  answers AttemptAnswer[]
+}
+
+model QuestionOption {
+  id String @id @default(uuid()) @db.Uuid
+  questionId String @db.Uuid
+  position Int
+  label String
+  isCorrect Boolean @default(false)
+  question Question @relation(fields: [questionId], references: [id])
+  answers AttemptAnswer[]
+  @@unique([questionId, position])
+  @@unique([id, questionId])
+}
+
+model QuizQuestion {
+  quizId String @db.Uuid
+  questionId String @db.Uuid
+  position Int
+  quiz Quiz @relation(fields: [quizId], references: [id])
+  question Question @relation(fields: [questionId], references: [id])
+  @@id([quizId, questionId])
+  @@unique([quizId, position])
+}
+
+model QuizAttempt {
+  id String @id @default(uuid()) @db.Uuid
+  enrollmentId String @db.Uuid
+  quizId String @db.Uuid
+  startedAt DateTime @default(now())
+  submittedAt DateTime?
+  scorePercent Int?
+  passed Boolean @default(false)
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id])
+  quiz Quiz @relation(fields: [quizId], references: [id])
+  answers AttemptAnswer[]
+  @@index([enrollmentId, quizId])
+}
+
+model AttemptAnswer {
+  attemptId String @db.Uuid
+  questionId String @db.Uuid
+  optionId String @db.Uuid
+  isCorrect Boolean
+  attempt QuizAttempt @relation(fields: [attemptId], references: [id])
+  question Question @relation(fields: [questionId], references: [id])
+  option QuestionOption @relation(fields: [optionId, questionId], references: [id, questionId])
+  @@id([attemptId, questionId])
+}
+
+model XpAward {
+  id String @id @default(uuid()) @db.Uuid
+  enrollmentId String @db.Uuid
+  sourceKind XpSource
+  sourceId String @db.Uuid
+  points Int
+  awardedAt DateTime @default(now())
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id])
+  @@unique([enrollmentId, sourceKind, sourceId])
+}
+
+model Project {
+  id String @id @default(uuid()) @db.Uuid
+  phaseId String @db.Uuid
+  title String
+  deliverable String @db.Text
+  phase Phase @relation(fields: [phaseId], references: [id])
+  progress ProjectProgress[]
+}
+
+model ProjectProgress {
+  enrollmentId String @db.Uuid
+  projectId String @db.Uuid
+  completedAt DateTime?
+  notes String? @db.Text
+  repositoryUrl String?
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id])
+  project Project @relation(fields: [projectId], references: [id])
+  @@id([enrollmentId, projectId])
+}
+
+model ResearchEntry {
+  id String @id @default(uuid()) @db.Uuid
+  profileId String @db.Uuid
+  kind ResearchKind
+  title String
+  urlOrDoi String?
+  notes String? @db.Text
+  hypothesis String? @db.Text
+  methodology String? @db.Text
+  results String? @db.Text
+  limitations String? @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  profile Profile @relation(fields: [profileId], references: [id])
+  @@index([profileId, createdAt])
+}
+
+model Achievement {
+  id String @id @default(uuid()) @db.Uuid
+  slug String @unique
+  title String
+  description String
+  rule Json
+  users UserAchievement[]
+}
+
+model UserAchievement {
+  enrollmentId String @db.Uuid
+  achievementId String @db.Uuid
+  unlockedAt DateTime @default(now())
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id])
+  achievement Achievement @relation(fields: [achievementId], references: [id])
+  @@id([enrollmentId, achievementId])
+}
+
+model ProgressImport {
+  id String @id @default(uuid()) @db.Uuid
+  profileId String @db.Uuid
+  checksum String
+  formatVersion String
+  importedAt DateTime @default(now())
+  profile Profile @relation(fields: [profileId], references: [id])
+  @@unique([profileId, checksum])
+}

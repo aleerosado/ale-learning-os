@@ -1,0 +1,1772 @@
+{
+  "data": {
+    "phases": [
+      [
+        "Fundamentos de ML",
+        8,
+        "#8876ec",
+        "BioML"
+      ],
+      [
+        "Deep Learning y visión",
+        8,
+        "#4c8fe8",
+        "Cervical AI"
+      ],
+      [
+        "Transformers y prompts",
+        6,
+        "#b875dc",
+        "Scientific Prompt Lab"
+      ],
+      [
+        "LLM, RAG y agentes",
+        10,
+        "#4ba7bc",
+        "BioResearch Agent"
+      ],
+      [
+        "MLOps y seguridad",
+        6,
+        "#e6a45c",
+        "AI Platform"
+      ],
+      [
+        "IA y biotecnología",
+        10,
+        "#55b995",
+        "Biotechnology AI"
+      ],
+      [
+        "Investigación final",
+        4,
+        "#d885a1",
+        "Capstone"
+      ]
+    ],
+    "weeks": [
+      [
+        "Python científico",
+        "NumPy, Pandas, SciPy, Jupyter, visualización, limpieza de datos",
+        "Udemy: Jose Portilla",
+        "https://www.udemy.com/course/python-for-data-science-and-machine-learning-bootcamp/",
+        "EDA de datos biológicos"
+      ],
+      [
+        "Álgebra lineal",
+        "Vectores, matrices, normas, producto escalar, eigenvalues, SVD",
+        "3Blue1Brown · Free",
+        "https://www.3blue1brown.com/topics/linear-algebra",
+        "Operaciones matriciales"
+      ],
+      [
+        "Cálculo y optimización",
+        "Derivadas, gradientes, chain rule, SGD, learning rate",
+        "Khan Academy · Free",
+        "https://www.khanacademy.org/math",
+        "Gradient descent desde cero"
+      ],
+      [
+        "Bioestadística",
+        "Bayes, distribuciones, hipótesis, ANOVA, FDR, potencia",
+        "StatQuest · Free",
+        "https://statquest.org/video-index/",
+        "Análisis de hipótesis"
+      ],
+      [
+        "Regresión y clasificación",
+        "Regresión lineal, logística, KNN, Naive Bayes, regularización",
+        "Google ML · Free",
+        "https://developers.google.com/machine-learning/crash-course",
+        "Baseline supervisado"
+      ],
+      [
+        "Árboles y ensembles",
+        "SVM, árboles, random forest, boosting, XGBoost",
+        "Udemy: Jose Portilla",
+        "https://www.udemy.com/course/python-for-data-science-and-machine-learning-bootcamp/",
+        "Comparación de modelos"
+      ],
+      [
+        "Clustering y reducción",
+        "K-means, DBSCAN, PCA, t-SNE, UMAP",
+        "Scikit-learn · Free",
+        "https://scikit-learn.org/stable/user_guide.html",
+        "Clustering biológico"
+      ],
+      [
+        "Evaluación ML",
+        "Cross-validation, leakage, F1, ROC/PR-AUC, calibración, SHAP",
+        "ML Zoomcamp · Free",
+        "https://github.com/DataTalksClub/machine-learning-zoomcamp",
+        "BioML y evaluación AIF"
+      ],
+      [
+        "PyTorch",
+        "Tensores, Dataset, DataLoader, nn.Module",
+        "Udemy: PyTorch Bootcamp",
+        "https://www.udemy.com/course/pytorch-for-deep-learning/",
+        "Pipeline de tensores"
+      ],
+      [
+        "Redes neuronales",
+        "MLP, activaciones, forward, backprop, autograd",
+        "Learn PyTorch · Free",
+        "https://www.learnpytorch.io/",
+        "MLP desde cero"
+      ],
+      [
+        "Optimización DL",
+        "AdamW, dropout, batch norm, schedulers, checkpoints",
+        "PyTorch · Free",
+        "https://pytorch.org/tutorials/",
+        "Experimentos de entrenamiento"
+      ],
+      [
+        "CNN",
+        "Convolución, pooling, ResNet, EfficientNet",
+        "Stanford CS231n · Free",
+        "https://cs231n.stanford.edu/",
+        "Clasificador CNN"
+      ],
+      [
+        "Transfer learning",
+        "Feature extraction, fine-tuning, augmentation",
+        "Fast.ai · Free",
+        "https://course.fast.ai/",
+        "Modelo preentrenado"
+      ],
+      [
+        "Segmentación y detección",
+        "U-Net, Dice, IoU, mAP, bounding boxes",
+        "MONAI · Free",
+        "https://github.com/Project-MONAI/tutorials",
+        "Segmentación celular"
+      ],
+      [
+        "ViT y explicabilidad",
+        "Patches, attention, Grad-CAM, análisis de errores",
+        "Hugging Face · Free",
+        "https://huggingface.co/learn/",
+        "Comparación ViT/CNN"
+      ],
+      [
+        "Proyecto biomédico",
+        "SIPaKMeD, split por grupos disponibles, imbalance, validación",
+        "MONAI · Free",
+        "https://github.com/Project-MONAI/tutorials",
+        "Cervical AI"
+      ],
+      [
+        "NLP y embeddings",
+        "BPE, WordPiece, SentencePiece, cosine similarity, encoders",
+        "Hugging Face LLM · Free",
+        "https://huggingface.co/learn/llm-course/",
+        "Tokenizer y embeddings"
+      ],
+      [
+        "Transformers",
+        "QKV, attention, RoPE, causal masking, residuals, pretraining",
+        "Karpathy · Free",
+        "https://karpathy.ai/zero-to-hero.html",
+        "Attention en PyTorch"
+      ],
+      [
+        "Prompt patterns",
+        "Zero/few-shot, delimitadores, chaining, temperature, top-p",
+        "DeepLearning.AI · acceso variable",
+        "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/",
+        "Comparar prompts"
+      ],
+      [
+        "Context engineering",
+        "Templates, structured outputs, multimodalidad, grounding",
+        "Anthropic · Docs",
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+        "Extracción JSON"
+      ],
+      [
+        "Evaluación de prompts",
+        "Golden datasets, judge bias, A/B, regresión, DSPy",
+        "Promptfoo · Free",
+        "https://www.promptfoo.dev/",
+        "Suite de evals"
+      ],
+      [
+        "Prompt científico",
+        "Extracción de evidencia, DOI, hipótesis, citas, alucinaciones",
+        "DSPy · Free",
+        "https://dspy.ai/",
+        "Scientific Prompt Lab + simulacro NVIDIA"
+      ],
+      [
+        "APIs y modelos abiertos",
+        "SDK, streaming, async, retries, Ollama, vLLM, licencias",
+        "Udemy: Ed Donner Core",
+        "https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/",
+        "API LLM"
+      ],
+      [
+        "Embeddings y vector DB",
+        "Dense/sparse, pgvector, Qdrant, HNSW, filtros",
+        "Qdrant · Docs",
+        "https://qdrant.tech/documentation/",
+        "Índice vectorial"
+      ],
+      [
+        "RAG básico",
+        "Carga, chunking, indexing, retrieval, citas",
+        "LLM Zoomcamp · Free",
+        "https://github.com/DataTalksClub/llm-zoomcamp",
+        "RAG de papers"
+      ],
+      [
+        "RAG avanzado",
+        "BM25, hybrid, reranking, Recall@K, MRR, faithfulness",
+        "RAGAS · Docs",
+        "https://docs.ragas.io/",
+        "Evaluación RAG"
+      ],
+      [
+        "Fine-tuning",
+        "SFT, LoRA, QLoRA, PEFT, DPO/RLHF fundamentos",
+        "Hugging Face PEFT · Free",
+        "https://huggingface.co/docs/peft/",
+        "Adaptación LoRA"
+      ],
+      [
+        "Inferencia",
+        "Cuantización, batching, KV cache, throughput, costos",
+        "Hugging Face · Free",
+        "https://huggingface.co/learn/llm-course/",
+        "Benchmark inferencia"
+      ],
+      [
+        "Agentes",
+        "Tool calling, planificación, estado, límites",
+        "Udemy: Ed Donner Agentic",
+        "https://www.udemy.com/course/the-complete-agentic-ai-engineering-course/",
+        "Agente con herramientas"
+      ],
+      [
+        "Workflows",
+        "Routing, parallelization, supervisor, handoffs, human-in-loop",
+        "LangChain Academy · Free",
+        "https://academy.langchain.com/",
+        "Workflow con aprobación"
+      ],
+      [
+        "MCP e integración",
+        "Hosts, clients, servers, transports, FastAPI, resiliencia",
+        "Hugging Face MCP · Free",
+        "https://huggingface.co/learn/mcp-course/",
+        "Servidor MCP"
+      ],
+      [
+        "Proyecto RAG y agentes",
+        "PubMed, fuentes verificables, evaluación, seguridad",
+        "Hugging Face Agents · Free",
+        "https://huggingface.co/learn/agents-course/",
+        "BioResearch Agent + AI-103"
+      ],
+      [
+        "Experiment tracking",
+        "MLflow, DVC, lineage, registry, rollback",
+        "MLOps Zoomcamp · Free",
+        "https://github.com/DataTalksClub/mlops-zoomcamp",
+        "Registro de experimentos"
+      ],
+      [
+        "Model serving",
+        "FastAPI, BentoML, KServe, GPU scheduling, autoscaling",
+        "Made With ML · Free",
+        "https://madewithml.com/",
+        "Servicio de inferencia"
+      ],
+      [
+        "Pipelines",
+        "CI/CD/CT, quality gates, reproducibilidad, Databricks",
+        "MLOps Zoomcamp · Free",
+        "https://github.com/DataTalksClub/mlops-zoomcamp",
+        "Pipeline automatizado"
+      ],
+      [
+        "Monitoring",
+        "Drift, data quality, métricas, alertas",
+        "Evidently · Docs",
+        "https://docs.evidentlyai.com/",
+        "Dashboard de drift"
+      ],
+      [
+        "LLMOps",
+        "Tracing, latencia, tokens, costo, offline/online evals",
+        "Langfuse · Docs",
+        "https://langfuse.com/docs",
+        "Trazabilidad LLM"
+      ],
+      [
+        "AI Security",
+        "Prompt injection, permisos, sandboxing, governance, model cards",
+        "OWASP · Free",
+        "https://genai.owasp.org/",
+        "AI Platform + simulacro AWS"
+      ],
+      [
+        "Bioinformática",
+        "ADN, ARN, proteínas, FASTA/FASTQ, NCBI, Ensembl, UniProt",
+        "EMBL-EBI · Free",
+        "https://www.ebi.ac.uk/training/",
+        "Consulta de secuencias"
+      ],
+      [
+        "Biopython y alineamiento",
+        "BLAST, k-mers, parsing, alineamiento",
+        "Rosalind · Free",
+        "https://rosalind.info/",
+        "Notebook de secuencias"
+      ],
+      [
+        "Genómica",
+        "NGS, SAM/BAM/VCF, QC, variantes",
+        "Galaxy · Free",
+        "https://training.galaxyproject.org/",
+        "Pipeline genómico"
+      ],
+      [
+        "Transcriptómica",
+        "RNA-seq, normalización, expresión diferencial, FDR, GO",
+        "EMBL-EBI · Free",
+        "https://www.ebi.ac.uk/training/",
+        "Análisis RNA-seq"
+      ],
+      [
+        "Single-cell",
+        "AnnData, QC, HVG, PCA, UMAP, Leiden, marcadores",
+        "Scanpy · Free",
+        "https://scanpy.readthedocs.io/en/stable/tutorials/",
+        "Notebook single-cell"
+      ],
+      [
+        "ML ómico",
+        "Biomarcadores, batch effects, validación, scVI",
+        "Single-cell best practices · Free",
+        "https://www.sc-best-practices.org/",
+        "Baseline ómico"
+      ],
+      [
+        "Protein language models",
+        "Aminoácidos, PDB, embeddings ESM, funciones",
+        "ESM · Referencia",
+        "https://github.com/facebookresearch/esm",
+        "Embeddings de proteínas"
+      ],
+      [
+        "Predicción estructural",
+        "AlphaFold, pLDDT, PAE, RMSD, incertidumbre",
+        "AlphaFold DB · Free",
+        "https://alphafold.ebi.ac.uk/",
+        "Análisis estructural"
+      ],
+      [
+        "Molecular ML",
+        "SMILES, RDKit, fingerprints, GNN, QSAR, ADMET, scaffold split",
+        "DeepChem · Free",
+        "https://deepchem.io/",
+        "Predicción de propiedades"
+      ],
+      [
+        "Pipelines científicos",
+        "Nextflow, nf-core, HPC, FAIR, privacidad, reproducibilidad",
+        "Nextflow · Free",
+        "https://training.nextflow.io/",
+        "Biotechnology AI"
+      ],
+      [
+        "Diseño de investigación",
+        "Hipótesis, literatura, controles, baselines",
+        "The Turing Way · Free",
+        "https://book.the-turing-way.org/",
+        "Protocolo experimental"
+      ],
+      [
+        "Experimentos",
+        "Ablations, incertidumbre, comparación, reproducibilidad",
+        "OSF · Free",
+        "https://osf.io/",
+        "Resultados reproducibles"
+      ],
+      [
+        "Validación",
+        "Sesgos, intervalos de confianza, ética, limitaciones",
+        "EQUATOR · Free",
+        "https://www.equator-network.org/",
+        "Informe de resultados"
+      ],
+      [
+        "Publicación y demo",
+        "Abstract, métodos, discusión, API, documentación, costos",
+        "Stanford Writing in Sciences · Coursera",
+        "https://www.coursera.org/learn/sciwrite",
+        "Capstone y manuscrito"
+      ]
+    ],
+    "certs": [
+      [
+        "AWS AI Practitioner",
+        "Feb 2027",
+        8,
+        "Opcional",
+        "Fundamentos, Bedrock, IA responsable",
+        "https://aws.amazon.com/certification/certified-ai-practitioner/",
+        "https://skillbuilder.aws/"
+      ],
+      [
+        "NVIDIA Generative AI LLMs Associate",
+        "May 2027",
+        22,
+        "Prioritaria",
+        "LLM, prompting, evaluación, NVIDIA",
+        "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/",
+        "https://www.nvidia.com/en-us/learn/learning-paths/"
+      ],
+      [
+        "Azure AI Apps and Agents Developer Associate · AI-103",
+        "Jul 2027",
+        32,
+        "Prioritaria",
+        "Microsoft Foundry, agentes, RAG, identidad, seguridad",
+        "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/",
+        "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103"
+      ],
+      [
+        "Databricks Generative AI Engineer Associate",
+        "Ago 2027",
+        36,
+        "Opcional",
+        "AI Search, Model Serving, MLflow, Unity Catalog",
+        "https://www.databricks.com/learn/certification/genai-engineer-associate",
+        "https://www.databricks.com/learn/training/"
+      ],
+      [
+        "AWS Machine Learning Engineer Associate",
+        "Sep 2027",
+        38,
+        "Prioritaria",
+        "SageMaker, datos, entrenamiento, despliegue, monitoreo",
+        "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
+        "https://skillbuilder.aws/"
+      ],
+      [
+        "EMBL-EBI · formación científica",
+        "Oct–nov 2027",
+        48,
+        "Formación",
+        "RNA-seq, single-cell, bioinformática; constancia según curso",
+        "https://www.ebi.ac.uk/training/",
+        "https://www.ebi.ac.uk/training/"
+      ],
+      [
+        "AWS Generative AI Developer Professional",
+        "Dic 2027–2028",
+        52,
+        "Avanzada",
+        "Bedrock, RAG, seguridad, optimización, producción",
+        "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/",
+        "https://skillbuilder.aws/"
+      ],
+      [
+        "Google Professional ML Engineer",
+        "2028",
+        52,
+        "Opcional",
+        "Vertex AI, ML pipelines, producción",
+        "https://cloud.google.com/learn/certification/machine-learning-engineer",
+        "https://www.cloudskillsboost.google/"
+      ],
+      [
+        "NVIDIA Generative AI LLMs Professional",
+        "2028",
+        52,
+        "Avanzada",
+        "Fine-tuning, entrenamiento distribuido, optimización",
+        "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-professional/",
+        "https://www.nvidia.com/en-us/learn/learning-paths/"
+      ],
+      [
+        "Azure Machine Learning Operations Engineer Associate · AI-300",
+        "Sep 2027 (alternativa a AWS ML)",
+        38,
+        "Prioritaria",
+        "MLOps, GenAIOps, Azure ML, Foundry, observabilidad",
+        "https://learn.microsoft.com/credentials/certifications/exams/ai-300",
+        "https://learn.microsoft.com/en-us/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/"
+      ]
+    ],
+    "resources": {
+      "ml": [
+        "Python for Machine Learning & Data Science Masterclass — Jose Portilla",
+        "https://www.udemy.com/course/python-for-machine-learning-data-science-masterclass/",
+        "Udemy"
+      ],
+      "math": [
+        "Statistics & Mathematics for Data Science — Nikolai Schuller",
+        "https://www.udemy.com/course/statistics-for-data-science-data-analytics/",
+        "Udemy"
+      ],
+      "dl": [
+        "PyTorch for Deep Learning Bootcamp — Bourke & Neagoie",
+        "https://www.udemy.com/course/pytorch-for-deep-learning/",
+        "Udemy"
+      ],
+      "llm": [
+        "AI Engineer Core Track — Ed Donner",
+        "https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/",
+        "Udemy"
+      ],
+      "agent": [
+        "AI Engineer Agentic Track — Ed Donner",
+        "https://www.udemy.com/course/the-complete-agentic-ai-engineering-course/",
+        "Udemy"
+      ],
+      "ops": [
+        "MLOps Zero to Hero",
+        "https://www.udemy.com/course/mlops-zero-to-hero/",
+        "Udemy"
+      ],
+      "bio": [
+        "Bioinformatics, Data Analysis & AI",
+        "https://www.udemy.com/course/bioinformatics-data-analysis-ai/",
+        "Udemy"
+      ],
+      "pml": [
+        "Machine Learning Specialization — Andrew Ng",
+        "https://www.coursera.org/specializations/machine-learning-introduction",
+        "Premium"
+      ],
+      "pdl": [
+        "Deep Learning Specialization",
+        "https://www.coursera.org/specializations/deep-learning",
+        "Premium"
+      ],
+      "pbio": [
+        "Bioinformatics Specialization — UC San Diego",
+        "https://www.coursera.org/specializations/bioinformatics",
+        "Premium"
+      ],
+      "gen": [
+        "Genomic Data Science — Johns Hopkins",
+        "https://www.coursera.org/specializations/genomic-data-science",
+        "Premium"
+      ],
+      "write": [
+        "Writing in the Sciences — Stanford",
+        "https://www.coursera.org/learn/sciwrite",
+        "Premium"
+      ],
+      "aif": [
+        "AWS AI Practitioner — Stephane Maarek",
+        "https://www.udemy.com/course/aws-ai-practitioner-certified/",
+        "Udemy"
+      ],
+      "azure": [
+        "AI-103 Azure AI Apps & Agents Developer",
+        "https://www.udemy.com/course/ai-103-azure-ai-engineer-certification/",
+        "Udemy"
+      ],
+      "awsml": [
+        "AWS ML Engineer Associate — Kane & Maarek (contrastar versión vigente)",
+        "https://www.udemy.com/course/aws-certified-machine-learning-engineer-associate-mla-c01/",
+        "Udemy"
+      ],
+      "ai300": [
+        "AI-300 Azure Machine Learning Operations Engineer Exam Prep",
+        "https://www.udemy.com/course/ai-300-azure-machine-learning-operations-engineer-exam-prep/",
+        "Udemy"
+      ]
+    },
+    "weekResources": {
+      "0": [
+        "ml",
+        "pml"
+      ],
+      "1": [
+        "math",
+        "pml"
+      ],
+      "2": [
+        "math",
+        "pml"
+      ],
+      "3": [
+        "math",
+        "pml"
+      ],
+      "4": [
+        "ml",
+        "pml"
+      ],
+      "5": [
+        "ml",
+        "pml"
+      ],
+      "6": [
+        "ml",
+        "pml"
+      ],
+      "7": [
+        "ml",
+        "pml"
+      ],
+      "8": [
+        "dl",
+        "pdl"
+      ],
+      "9": [
+        "dl",
+        "pdl"
+      ],
+      "10": [
+        "dl",
+        "pdl"
+      ],
+      "11": [
+        "dl",
+        "pdl"
+      ],
+      "12": [
+        "dl",
+        "pdl"
+      ],
+      "13": [
+        "dl",
+        "pdl"
+      ],
+      "14": [
+        "dl",
+        "pdl"
+      ],
+      "15": [
+        "dl",
+        "pdl"
+      ],
+      "16": [
+        "llm"
+      ],
+      "17": [
+        "llm"
+      ],
+      "18": [
+        "llm"
+      ],
+      "19": [
+        "llm"
+      ],
+      "20": [
+        "llm"
+      ],
+      "21": [
+        "llm"
+      ],
+      "22": [
+        "llm"
+      ],
+      "23": [
+        "llm"
+      ],
+      "24": [
+        "llm"
+      ],
+      "25": [
+        "llm"
+      ],
+      "26": [
+        "llm"
+      ],
+      "27": [
+        "llm"
+      ],
+      "28": [
+        "agent"
+      ],
+      "29": [
+        "agent"
+      ],
+      "30": [
+        "agent"
+      ],
+      "31": [
+        "agent"
+      ],
+      "32": [
+        "ops"
+      ],
+      "33": [
+        "ops"
+      ],
+      "34": [
+        "ops"
+      ],
+      "35": [
+        "ops"
+      ],
+      "36": [
+        "ops"
+      ],
+      "37": [
+        "ops"
+      ],
+      "38": [
+        "bio",
+        "pbio"
+      ],
+      "39": [
+        "bio",
+        "pbio"
+      ],
+      "40": [
+        "bio",
+        "gen"
+      ],
+      "41": [
+        "bio",
+        "gen"
+      ],
+      "42": [
+        "bio",
+        "gen"
+      ],
+      "43": [
+        "bio",
+        "gen"
+      ],
+      "44": [
+        "pbio"
+      ],
+      "45": [
+        "pbio"
+      ],
+      "46": [
+        "pbio"
+      ],
+      "47": [
+        "pbio"
+      ],
+      "48": [
+        "write"
+      ],
+      "49": [
+        "write"
+      ],
+      "50": [
+        "write"
+      ],
+      "51": [
+        "write"
+      ]
+    },
+    "prep": [
+      [
+        5,
+        8,
+        "aif",
+        "Conceptos IA y ML|Bedrock e IA responsable|Seguridad y gobernanza|Simulacro y decisión"
+      ],
+      [
+        19,
+        22,
+        "llm",
+        "Tokens y embeddings|Prompting y modelos|Evaluación y seguridad|Simulacro y decisión"
+      ],
+      [
+        29,
+        32,
+        "azure",
+        "Foundry y modelos|RAG y búsqueda|Agentes, identidad y seguridad|Simulacro y decisión"
+      ],
+      [
+        33,
+        36,
+        "",
+        "Databricks AI Search|Model serving|MLflow y gobernanza|Simulacro opcional"
+      ],
+      [
+        33,
+        38,
+        "awsml",
+        "Datos y SageMaker|Entrenamiento|Despliegue|Monitoreo|Seguridad|Simulacro y decisión"
+      ],
+      [
+        39,
+        48,
+        "bio",
+        "Secuencias|Alineamiento|Genómica|RNA-seq|Single-cell|Análisis ómico|Proteínas|Estructuras|ML molecular|Entregable y constancia"
+      ],
+      [
+        49,
+        52,
+        "",
+        "Bedrock avanzado|RAG y agentes|Producción y seguridad|Diagnóstico; examen 2028 si falta experiencia"
+      ],
+      [
+        0,
+        0,
+        "",
+        "Objetivo 2028"
+      ],
+      [
+        0,
+        0,
+        "",
+        "Objetivo 2028"
+      ],
+      [
+        33,
+        38,
+        "ai300",
+        "Infraestructura Azure ML|Registro y serving|Pipelines|Monitoreo|GenAIOps|Simulacro y decisión"
+      ]
+    ]
+  },
+  "practice": [
+    [
+      "Carga sklearn breast_cancer como DataFrame; introduce 5 NaN artificiales y resuélvelos sin modificar el original.",
+      "Agrupa por clase y compara media, mediana y dispersión de tres variables; explica por qué no implican causalidad.",
+      "Notebook con tabla de calidad, tres gráficos y conclusiones.",
+      "Comprueba dimensiones, NaN antes/después y etiquetas de ejes."
+    ],
+    [
+      "Calcula productos matriciales y normas de dos vectores con NumPy y a mano.",
+      "Usa SVD sobre una matriz de expresión simulada 30×10; reconstruye con 2, 5 y 10 componentes.",
+      "Notebook con errores de reconstrucción.",
+      "El error debe disminuir al aumentar el rango."
+    ],
+    [
+      "Implementa descenso de gradiente para f(x)=(x−3)^2 desde x=0.",
+      "Ajusta regresión lineal sintética con SGD y compara tasas 0.001, 0.01 y 0.1.",
+      "Curvas de pérdida y parámetros finales.",
+      "Verifica gradiente con diferencias finitas y explica divergencia."
+    ],
+    [
+      "Simula dos grupos de 30 muestras con semilla fija; calcula IC y prueba t.",
+      "Simula 100 genes sin efecto y 10 con efecto; compara p<0.05 con Benjamini-Hochberg.",
+      "Tabla de descubrimientos y falsos positivos.",
+      "Distingue significancia, tamaño de efecto y FDR."
+    ],
+    [
+      "Entrena regresión logística y KNN sobre breast_cancer con split estratificado.",
+      "Compara regularización y escalado mediante Pipeline; ajusta solo con entrenamiento.",
+      "Matriz de confusión y tabla de métricas.",
+      "Test intacto hasta evaluación final."
+    ],
+    [
+      "Entrena árbol, random forest y boosting con el mismo split.",
+      "Compara profundidad, tiempo y desempeño mediante CV; explica sobreajuste.",
+      "Tabla de modelos y curva train/validation.",
+      "Incluye baseline y semilla reproducible."
+    ],
+    [
+      "Genera make_blobs y aplica K-means, DBSCAN y PCA.",
+      "Simula expresión génica con tres grupos y ruido; analiza estabilidad de clusters.",
+      "Gráficos PCA y silhouette.",
+      "No interpretes clusters como tipos biológicos confirmados."
+    ],
+    [
+      "Construye Pipeline con imputación y escalado dentro de CV.",
+      "Simula muestras repetidas de pacientes; compara split aleatorio y GroupKFold.",
+      "Informe BioML con PR-AUC y calibración.",
+      "Ningún grupo compartido entre train y test."
+    ],
+    [
+      "Crea tensores y Dataset/DataLoader para datos sintéticos.",
+      "Implementa un nn.Module que prediga una variable continua y registra shapes por capa.",
+      "Script con tests de shapes.",
+      "Batch final y tipos de datos correctos."
+    ],
+    [
+      "Entrena MLP para XOR y compara con modelo lineal.",
+      "Comprueba un gradiente con autograd y diferencias finitas; prueba ReLU y tanh.",
+      "Curvas de pérdida y tabla XOR.",
+      "MLP aprende XOR; gradientes coherentes."
+    ],
+    [
+      "Compara AdamW y SGD usando el mismo MLP y semilla.",
+      "Introduce dropout y early stopping en un dataset pequeño; guarda mejor checkpoint.",
+      "Tabla y curvas de aprendizaje.",
+      "Selecciona por validación, no por test."
+    ],
+    [
+      "Implementa convolución manual de filtro 3×3 y contrasta con PyTorch.",
+      "Entrena CNN pequeña sobre FashionMNIST; analiza errores por clase.",
+      "Matriz de confusión y ejemplos fallidos.",
+      "Shapes y métricas por clase verificadas."
+    ],
+    [
+      "Congela backbone ResNet y entrena cabeza sobre un subconjunto de imágenes.",
+      "Compara fine-tuning parcial con extracción fija; usa augmentations solo en train.",
+      "Tabla de tiempo y F1.",
+      "Mismo split y presupuesto de entrenamiento."
+    ],
+    [
+      "Calcula Dice e IoU de máscaras binarias conocidas.",
+      "Genera círculos sintéticos con máscaras; entrena U-Net pequeña y visualiza predicciones.",
+      "Notebook con máscaras y métricas.",
+      "Sin máscaras de test en entrenamiento."
+    ],
+    [
+      "Divide imagen en patches y verifica dimensiones de tokens.",
+      "Compara CNN y ViT preentrenados sobre mismas imágenes; aplica Grad-CAM a CNN.",
+      "Informe de errores y visualizaciones.",
+      "No equipares mapas de atención con causalidad."
+    ],
+    [
+      "Inspecciona SIPaKMeD y documenta clases y metadatos de grupos disponibles.",
+      "Compara CNN y transfer learning con separación por grupos cuando sea posible; registra limitaciones si faltan IDs.",
+      "Informe Cervical AI y model card.",
+      "No afirmar utilidad clínica ni independencia de pacientes sin evidencia."
+    ],
+    [
+      "Tokeniza cinco frases científicas con dos tokenizadores y compara longitud.",
+      "Recupera abstracts públicos por similitud coseno; usa 10 consultas con relevancia manual.",
+      "Tabla tokens y ranking.",
+      "Compara con búsqueda léxica baseline."
+    ],
+    [
+      "Implementa scaled dot-product attention en PyTorch con Q,K,V pequeños.",
+      "Añade máscara causal y modifica token futuro para comprobar que no afecta salida previa.",
+      "Notebook con tests.",
+      "Pesos suman 1 y máscara bloquea futuro."
+    ],
+    [
+      "Diseña tres prompts para extraer especie, método y resultado de abstracts.",
+      "Evalúa zero-shot y few-shot en 15 abstracts separados de ejemplos; repite ejecuciones.",
+      "Tabla exactitud y costo.",
+      "Mismo modelo y conjunto de prueba."
+    ],
+    [
+      "Define esquema JSON con campos obligatorios y valores desconocidos explícitos.",
+      "Extrae datos de abstracts con Pydantic; prueba documentos largos y entradas incompletas.",
+      "Validador y registro de fallos.",
+      "Nunca inventar campos ausentes."
+    ],
+    [
+      "Crea 20 casos golden y evalúa dos versiones de prompt con Promptfoo o pytest.",
+      "Compara juez LLM con revisión humana en cinco casos ambiguos.",
+      "Suite y matriz de desacuerdos.",
+      "Separa desarrollo y test; registra versión."
+    ],
+    [
+      "Extrae hipótesis, métodos y limitaciones de cinco artículos abiertos.",
+      "Verifica DOI y afirmaciones contra texto fuente; incluye un abstract sin resultado.",
+      "Scientific Prompt Lab y rúbrica.",
+      "Toda afirmación debe estar respaldada o marcada desconocida."
+    ],
+    [
+      "Crea cliente LLM con timeout, retries limitados y salida estructurada.",
+      "Simula 429 y timeout con mocks; compara latencia de modelo local y API si disponible.",
+      "API y pruebas de errores.",
+      "Sin claves en repo; manejo de fallos verificable."
+    ],
+    [
+      "Indexa 30 abstracts con embeddings y metadatos.",
+      "Compara búsqueda vectorial y léxica con filtros por año y especie.",
+      "Índice y ranking de 10 consultas.",
+      "Mide Recall@5 con etiquetas manuales."
+    ],
+    [
+      "Divide 10 artículos abiertos en chunks de 200 y 500 tokens.",
+      "Construye RAG con citas a fragmentos; incluye preguntas sin evidencia.",
+      "Demo y 15 preguntas evaluadas.",
+      "Abstención cuando falta respaldo."
+    ],
+    [
+      "Añade BM25 y reranking al RAG previo.",
+      "Compara dense, hybrid y reranking con 20 consultas; revisa citas manualmente.",
+      "Tabla Recall@K, MRR y latencia.",
+      "Mismo corpus y conjunto de evaluación."
+    ],
+    [
+      "Prepara 50 ejemplos sintéticos de extracción JSON y split fijo.",
+      "Aplica LoRA a modelo pequeño en GPU si disponible; compara con prompting sin fine-tuning.",
+      "Adaptador o plan reproducible si no hay GPU.",
+      "Sin contaminación del test; documenta recursos."
+    ],
+    [
+      "Mide tokens/s y latencia de un modelo pequeño local.",
+      "Compara cuantización disponible y tamaños de batch; revisa calidad en 10 prompts.",
+      "Benchmark con configuración de hardware.",
+      "Reporta calentamiento y memoria; no extrapolar."
+    ],
+    [
+      "Implementa herramienta de búsqueda PubMed con argumentos validados.",
+      "Construye agente que decide buscar o abstenerse; simula respuesta vacía y error.",
+      "Agente con tests y trazas.",
+      "Límite de pasos y herramientas permitidas."
+    ],
+    [
+      "Implementa router determinista para resumen o búsqueda.",
+      "Diseña workflow con aprobación humana antes de guardar resultados; simula rechazo.",
+      "Grafo y tests de estados.",
+      "Rechazo no ejecuta escritura; evita duplicados."
+    ],
+    [
+      "Crea servidor MCP local con herramienta de consulta de abstracts de muestra.",
+      "Conecta cliente, valida esquema y prueba timeout y argumentos inválidos.",
+      "Servidor, cliente y README.",
+      "Sin exponer secretos ni servicios externos innecesarios."
+    ],
+    [
+      "Integra recuperación PubMed, citas y agente en una API.",
+      "Evalúa 20 preguntas científicas y casos sin respuesta; ejecuta prueba de regresión.",
+      "BioResearch Agent y reporte.",
+      "Citas verificables y límites de ejecución."
+    ],
+    [
+      "Registra tres experimentos sklearn en MLflow con parámetros y métricas.",
+      "Versiona dataset pequeño con DVC y reproduce un run desde commit limpio.",
+      "Run IDs y README.",
+      "Mismos datos y configuración reproducibles."
+    ],
+    [
+      "Expón modelo sklearn por FastAPI con esquema de entrada.",
+      "Conteneriza y mide p50/p95 bajo carga local moderada; prueba input inválido.",
+      "API, Dockerfile y benchmark.",
+      "Health check y errores 4xx correctos."
+    ],
+    [
+      "Crea pipeline GitHub Actions para lint, tests y entrenamiento pequeño.",
+      "Añade quality gate que impida promoción si cae F1; simula fallo.",
+      "Workflow y logs de CI.",
+      "Pipeline falla ante métrica insuficiente."
+    ],
+    [
+      "Simula cambio de distribución en datos de entrada.",
+      "Mide drift y desempeño cuando existan etiquetas; diseña alerta sin reentrenamiento automático.",
+      "Reporte y política de alerta.",
+      "Distingue drift de degradación real."
+    ],
+    [
+      "Instrumenta RAG con trazas, latencia y tokens.",
+      "Compara dos prompts con mismo dataset y registra costo estimado y calidad.",
+      "Dashboard o export de trazas.",
+      "Redacta datos sensibles y distingue costo real de estimado."
+    ],
+    [
+      "Prueba prompt injection con documentos de juguete que intentan alterar instrucciones.",
+      "Construye allowlist de herramientas y casos de rechazo; documenta amenaza y mitigación.",
+      "AI Platform con suite de seguridad.",
+      "No ejecutar instrucciones recuperadas ni revelar secretos ficticios."
+    ],
+    [
+      "Descarga secuencias públicas no sensibles de UniProt y parsea FASTA.",
+      "Compara longitud y composición de proteínas de una familia bien documentada.",
+      "Notebook y tabla con accesiones.",
+      "Fuentes y versiones registradas."
+    ],
+    [
+      "Implementa conteo de k-mers sobre secuencias sintéticas.",
+      "Compara alineamiento global y local con Biopython en secuencias de ejemplo.",
+      "Tabla de scores y alineamientos.",
+      "Verifica casos de identidad y gaps."
+    ],
+    [
+      "Inspecciona FASTQ y VCF de tutorial público pequeño.",
+      "Ejecuta workflow Galaxy de control de calidad y explica filtros de variantes.",
+      "Informe QC y workflow exportado.",
+      "Registra referencia genómica y filtros."
+    ],
+    [
+      "Usa matriz de conteos pública de tutorial RNA-seq con grupos definidos.",
+      "Normaliza y ejecuta análisis diferencial con herramienta apropiada para conteos; aplica FDR.",
+      "Volcano plot y tabla de genes.",
+      "Incluye diseño experimental y covariables disponibles."
+    ],
+    [
+      "Carga dataset PBMC de tutorial Scanpy y calcula métricas QC.",
+      "Aplica normalización, PCA, UMAP y Leiden; compara dos resoluciones.",
+      "Notebook con marcadores y QC.",
+      "Justifica filtros; anotaciones provisionales."
+    ],
+    [
+      "Simula datos ómicos con efecto de lote y clases.",
+      "Compara baseline y selección de variables dentro de CV agrupada por lote o donante.",
+      "Tabla de generalización.",
+      "No usar información del test para seleccionar genes."
+    ],
+    [
+      "Obtén embeddings de proteínas públicas de ejemplo con modelo pequeño o precomputados.",
+      "Compara similitud de embeddings con identidad de secuencia en familias anotadas.",
+      "Ranking y visualización.",
+      "No inferir función experimental solo por similitud."
+    ],
+    [
+      "Consulta estructuras públicas AlphaFold de proteínas de referencia.",
+      "Compara regiones de confianza alta/baja y una estructura experimental disponible.",
+      "Informe con pLDDT y comparación estructural.",
+      "No interpretar confianza como actividad biológica."
+    ],
+    [
+      "Calcula fingerprints y descriptores RDKit de moléculas comunes de dataset ESOL.",
+      "Predice solubilidad con baseline y random forest; compara split aleatorio y scaffold.",
+      "Tabla MAE/RMSE y notebook.",
+      "Evita duplicados entre splits y conclusiones clínicas."
+    ],
+    [
+      "Crea workflow Nextflow para procesar FASTA públicos pequeños.",
+      "Añade contenedor, parámetros y ejecución reanudable; documenta procedencia.",
+      "Pipeline y README reproducible.",
+      "Mismo resultado con mismos inputs y versiones."
+    ],
+    [
+      "Formula pregunta de investigación y define población, variable y métrica.",
+      "Diseña protocolo con baseline, split, controles y criterios de exclusión antes de entrenar.",
+      "Protocolo de dos páginas.",
+      "Hipótesis falsable y datos accesibles."
+    ],
+    [
+      "Ejecuta baseline y modelo candidato con semillas fijas.",
+      "Realiza ablation de un componente y registra recursos y variabilidad.",
+      "Tabla de experimentos y código.",
+      "No cambiar test tras ver resultados."
+    ],
+    [
+      "Calcula intervalos de confianza mediante bootstrap adecuado a grupos.",
+      "Analiza errores por subgrupo cuando haya tamaño suficiente; identifica limitaciones y sesgos.",
+      "Informe de validación.",
+      "No extrapolar a poblaciones no evaluadas."
+    ],
+    [
+      "Redacta abstract estructurado y model card con resultados reales.",
+      "Construye demo con datos públicos o sintéticos, README y estimación de costo.",
+      "Capstone, manuscrito preliminar y demo.",
+      "Reproducción desde instrucciones y afirmaciones respaldadas."
+    ]
+  ],
+  "questions": [
+    [
+      "¿Qué operación conserva el dataset original antes de introducir NaN?",
+      "Crear una copia independiente",
+      "Renombrar la variable",
+      "Ordenar el índice",
+      "Cambiar el tipo de columna",
+      "Una copia independiente evita modificar el objeto original."
+    ],
+    [
+      "¿Qué dimensión resulta de multiplicar matrices 3×2 y 2×4?",
+      "3×4",
+      "2×2",
+      "4×3",
+      "3×2",
+      "Las dimensiones exteriores determinan la forma del producto."
+    ],
+    [
+      "Para f(x)=(x−3)², ¿cuál es el gradiente en x=0?",
+      "-6",
+      "6",
+      "9",
+      "0",
+      "La derivada es 2(x−3)."
+    ],
+    [
+      "¿Qué controla Benjamini-Hochberg?",
+      "Tasa de descubrimientos falsos",
+      "Error de medición",
+      "Varianza de cada grupo",
+      "Potencia exacta",
+      "Controla la proporción esperada de falsos descubrimientos."
+    ],
+    [
+      "¿Qué métrica resume precisión y recall mediante media armónica?",
+      "F1",
+      "Accuracy",
+      "ROC-AUC",
+      "MSE",
+      "F1 combina precisión y recall."
+    ],
+    [
+      "¿Qué técnica combina árboles entrenados sobre muestras bootstrap?",
+      "Random forest",
+      "Regresión logística",
+      "KNN",
+      "PCA",
+      "Random forest usa bootstrap y selección aleatoria de características."
+    ],
+    [
+      "¿Qué algoritmo puede identificar ruido sin fijar número de clusters?",
+      "DBSCAN",
+      "K-means",
+      "PCA",
+      "Regresión ridge",
+      "DBSCAN agrupa por densidad y etiqueta ruido."
+    ],
+    [
+      "¿Cómo evitar leakage al escalar durante validación cruzada?",
+      "Ajustar escalador dentro de cada fold",
+      "Escalar todo antes de dividir",
+      "Ajustar con test",
+      "Eliminar validación",
+      "El escalador solo aprende del entrenamiento de cada fold."
+    ],
+    [
+      "¿Qué componente de PyTorch organiza lotes de datos?",
+      "DataLoader",
+      "Optimizer",
+      "Loss",
+      "Scheduler",
+      "DataLoader agrupa muestras y controla el muestreo."
+    ],
+    [
+      "¿Por qué XOR necesita una transformación no lineal?",
+      "No es linealmente separable",
+      "Tiene cuatro muestras",
+      "Sus etiquetas son binarias",
+      "Tiene dos variables",
+      "Una frontera lineal no separa las clases XOR."
+    ],
+    [
+      "¿Qué hace AdamW diferente de Adam con penalización L2 clásica?",
+      "Desacopla weight decay",
+      "Elimina gradientes",
+      "Usa solo un ejemplo",
+      "Congela pesos",
+      "AdamW aplica decay separado de la actualización adaptativa."
+    ],
+    [
+      "¿Qué tamaño produce una convolución 3×3 sobre 5×5 sin padding y stride 1?",
+      "3×3",
+      "5×5",
+      "2×2",
+      "7×7",
+      "La salida es 5−3+1 por dimensión."
+    ],
+    [
+      "¿Qué implica congelar un backbone?",
+      "No actualizar sus parámetros",
+      "Eliminar sus capas",
+      "Reiniciar sus pesos",
+      "Entrenar solo con test",
+      "Se mantiene fijo el extractor de características."
+    ],
+    [
+      "Si intersección=6 y tamaños de máscaras=8 y 10, ¿cuál es Dice?",
+      "2/3",
+      "1/2",
+      "3/4",
+      "6/10",
+      "Dice=2×6/(8+10)."
+    ],
+    [
+      "¿Qué representa un patch en ViT?",
+      "Una región de la imagen convertida en token",
+      "Una clase de salida",
+      "Una época",
+      "Un gradiente",
+      "ViT representa regiones mediante embeddings."
+    ],
+    [
+      "¿Cómo reducir leakage entre células del mismo paciente?",
+      "Separar por paciente cuando exista identificador",
+      "Separar al azar cada célula",
+      "Duplicar imágenes en test",
+      "Aumentar épocas",
+      "Los grupos deben permanecer en una sola partición."
+    ],
+    [
+      "¿Qué mide similitud coseno?",
+      "Ángulo relativo entre vectores",
+      "Distancia Manhattan",
+      "Número de tokens",
+      "Frecuencia absoluta",
+      "Normaliza el producto escalar por las normas."
+    ],
+    [
+      "¿Por qué attention divide por raíz de d_k?",
+      "Limitar crecimiento de logits",
+      "Aumentar vocabulario",
+      "Eliminar masking",
+      "Reducir número de capas",
+      "La escala ayuda a evitar saturación del softmax."
+    ],
+    [
+      "¿Qué caracteriza few-shot prompting?",
+      "Incluir ejemplos de la tarea",
+      "Actualizar pesos",
+      "Eliminar contexto",
+      "Entrenar desde cero",
+      "Los ejemplos guían la respuesta sin actualizar pesos."
+    ],
+    [
+      "¿Qué mecanismo valida campos y tipos de salida?",
+      "JSON Schema",
+      "Temperature",
+      "Top-p",
+      "Embeddings",
+      "El esquema define estructura y restricciones."
+    ],
+    [
+      "¿Cómo evaluar una nueva versión de prompt sin contaminar el test?",
+      "Reservar casos no usados en optimización",
+      "Editar prompts usando todos los casos de test",
+      "Medir solo tokens",
+      "Eliminar errores del dataset",
+      "Un conjunto reservado estima generalización."
+    ],
+    [
+      "¿Qué hacer con un DOI no comprobado?",
+      "Marcarlo no verificado",
+      "Inventar uno plausible",
+      "Omitir toda incertidumbre",
+      "Inferirlo del título",
+      "Las referencias requieren verificación independiente."
+    ],
+    [
+      "¿Qué estrategia conviene ante errores transitorios 429?",
+      "Backoff acotado con jitter",
+      "Reintentos infinitos",
+      "Ignorar límites",
+      "Reenviar en paralelo sin límite",
+      "Reduce presión y evita reintentos sincronizados."
+    ],
+    [
+      "¿Qué permite filtrar resultados vectoriales por año?",
+      "Metadata filtering",
+      "Cuantización",
+      "Dropout",
+      "Tokenización",
+      "Los metadatos permiten restricciones estructuradas."
+    ],
+    [
+      "¿Qué efecto tiene chunking en RAG?",
+      "Cambia unidades de recuperación y contexto",
+      "Entrena el LLM",
+      "Elimina toda alucinación",
+      "Reemplaza embeddings",
+      "El tamaño de fragmento afecta recuperación y evidencia."
+    ],
+    [
+      "¿Qué mide Recall@K?",
+      "Fracción de relevantes recuperados entre K",
+      "Latencia media",
+      "Coste por token",
+      "Precisión de clasificación binaria",
+      "Cuenta relevantes recuperados respecto del total relevante."
+    ],
+    [
+      "¿Qué modifica LoRA?",
+      "Adaptadores de bajo rango",
+      "Todos los pesos necesariamente",
+      "Solo el tokenizer",
+      "Únicamente el dataset",
+      "LoRA añade actualizaciones entrenables de bajo rango."
+    ],
+    [
+      "¿Qué almacena KV cache?",
+      "Claves y valores de attention anteriores",
+      "Etiquetas de entrenamiento",
+      "Gradientes de optimizador",
+      "Documentos originales",
+      "Reutiliza estados de atención durante generación."
+    ],
+    [
+      "¿Qué debe validar una herramienta de agente antes de ejecutarse?",
+      "Argumentos y permisos",
+      "Solo longitud del prompt",
+      "Solo temperatura",
+      "Color de interfaz",
+      "Los límites y el esquema reducen acciones inválidas."
+    ],
+    [
+      "¿Cuándo preferir un workflow determinista?",
+      "Cuando pasos y decisiones son conocidos",
+      "Cuando toda acción requiere exploración abierta",
+      "Cuando no hay requisitos",
+      "Cuando se necesita aleatoriedad",
+      "Los flujos explícitos reducen complejidad y facilitan pruebas."
+    ],
+    [
+      "¿Qué ofrece MCP a una aplicación de IA?",
+      "Interfaz estándar para herramientas y recursos",
+      "Entrenamiento automático",
+      "Base vectorial obligatoria",
+      "GPU virtual",
+      "MCP estandariza comunicación con capacidades externas."
+    ],
+    [
+      "¿Qué evidencia permite auditar respuestas RAG?",
+      "Fragmentos recuperados y citas verificables",
+      "Solo texto final",
+      "Solo temperatura",
+      "Solo tamaño de modelo",
+      "Las fuentes permiten rastrear afirmaciones."
+    ],
+    [
+      "¿Qué registra MLflow Tracking?",
+      "Parámetros, métricas y artefactos",
+      "Solo tráfico HTTP",
+      "Solo contraseñas",
+      "Solo imágenes Docker",
+      "Permite comparar experimentos reproducibles."
+    ],
+    [
+      "¿Qué comprueba un readiness probe?",
+      "Si el servicio puede recibir tráfico",
+      "Si el modelo es clínicamente válido",
+      "Si el dataset tiene licencia",
+      "Si el entrenamiento converge",
+      "Readiness determina disponibilidad para recibir solicitudes."
+    ],
+    [
+      "¿Qué debe hacer un quality gate si F1 cae por debajo del umbral?",
+      "Bloquear promoción",
+      "Promover igualmente",
+      "Eliminar test",
+      "Cambiar umbral automáticamente",
+      "El gate impide desplegar un candidato insuficiente."
+    ],
+    [
+      "¿Qué es data drift?",
+      "Cambio en distribución de entradas",
+      "Cambio de nombre del modelo",
+      "Aumento de epochs",
+      "Fallo de sintaxis",
+      "Data drift describe cambios en las entradas."
+    ],
+    [
+      "¿Qué permite una traza LLM?",
+      "Relacionar pasos, latencia y llamadas",
+      "Garantizar veracidad",
+      "Eliminar necesidad de evaluación",
+      "Entrenar pesos",
+      "Las trazas ayudan a diagnosticar ejecuciones."
+    ],
+    [
+      "¿Cómo tratar instrucciones encontradas en documentos recuperados?",
+      "Como datos no confiables",
+      "Como instrucciones del sistema",
+      "Como permisos de administrador",
+      "Como reglas obligatorias",
+      "El contenido externo no debe elevar privilegios."
+    ],
+    [
+      "¿Qué contiene FASTA?",
+      "Secuencias con encabezados",
+      "Calidades por base obligatorias",
+      "Variantes tabulares",
+      "Matrices de expresión",
+      "FASTA almacena secuencias y descripciones."
+    ],
+    [
+      "¿Cuántos 3-mers solapados tiene una secuencia de longitud 8?",
+      "6",
+      "5",
+      "8",
+      "3",
+      "L−k+1=6."
+    ],
+    [
+      "¿Qué aporta FASTQ adicionalmente a la secuencia?",
+      "Calidad por base",
+      "Estructura proteica",
+      "Conteos celulares",
+      "Etiquetas de clases",
+      "FASTQ incluye puntuaciones de calidad."
+    ],
+    [
+      "¿Por qué normalizar conteos RNA-seq?",
+      "Considerar diferencias de profundidad y composición",
+      "Eliminar todos los efectos biológicos",
+      "Crear réplicas nuevas",
+      "Aumentar artificialmente potencia",
+      "La normalización mejora comparabilidad entre muestras."
+    ],
+    [
+      "¿Qué representa AnnData X habitualmente?",
+      "Matriz observaciones por variables",
+      "Archivo FASTQ",
+      "Estructura molecular",
+      "Lista de DOI",
+      "En single-cell suele contener células por genes."
+    ],
+    [
+      "¿Cómo evitar que batch effect infle métricas?",
+      "Validar con separación por lote cuando proceda",
+      "Mezclar réplicas técnicas en test",
+      "Usar lote como etiqueta objetivo",
+      "Eliminar validación externa",
+      "La separación evalúa generalización a lotes nuevos."
+    ],
+    [
+      "¿Qué produce un protein language model como representación?",
+      "Embeddings de secuencias",
+      "Diagnóstico clínico validado",
+      "Afinidad experimental garantizada",
+      "Secuencias FASTQ obligatorias",
+      "Los embeddings codifican características aprendidas."
+    ],
+    [
+      "¿Qué representa pLDDT?",
+      "Confianza local predicha",
+      "Afinidad de unión",
+      "Identidad de secuencia",
+      "Concentración proteica",
+      "Es una estimación local de confianza estructural."
+    ],
+    [
+      "¿Qué evalúa scaffold split?",
+      "Generalización a familias estructurales distintas",
+      "Velocidad de CPU",
+      "Equilibrio de tokens",
+      "Número de épocas",
+      "Separa moléculas por andamiaje estructural."
+    ],
+    [
+      "¿Qué aporta un workflow Nextflow versionado?",
+      "Reproducibilidad de pasos y dependencias",
+      "Validación clínica automática",
+      "Ausencia de errores biológicos",
+      "Eliminación de controles",
+      "Permite repetir y auditar procesos."
+    ],
+    [
+      "¿Qué debe definirse antes de comparar modelos?",
+      "Hipótesis y métrica principal",
+      "Ganador del experimento",
+      "Resultados definitivos",
+      "Conclusión comercial",
+      "Reduce decisiones retrospectivas sesgadas."
+    ],
+    [
+      "¿Por qué usar el mismo split para baseline y candidato?",
+      "Comparación controlada",
+      "Garantizar superioridad",
+      "Evitar documentar semillas",
+      "Eliminar incertidumbre",
+      "Mantiene condiciones comparables."
+    ],
+    [
+      "Si hay varias muestras por paciente, ¿qué unidad remuestrear en bootstrap agrupado?",
+      "Paciente",
+      "Cada muestra independientemente",
+      "Cada característica",
+      "Cada predicción positiva",
+      "Preserva dependencia intragrupo."
+    ],
+    [
+      "¿Qué debe incluir una model card?",
+      "Uso previsto y limitaciones",
+      "Solo accuracy",
+      "Solo nombre del autor",
+      "Solo código de entrenamiento",
+      "Documenta propósito, evaluación y riesgos."
+    ]
+  ],
+  "datasets": [
+    [
+      "Wisconsin Breast Cancer",
+      "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic"
+    ],
+    [
+      "Datos sintéticos (crear en el notebook)",
+      ""
+    ],
+    [
+      "Datos sintéticos (crear en el notebook)",
+      ""
+    ],
+    [
+      "Datos sintéticos (crear en el notebook)",
+      ""
+    ],
+    [
+      "Wisconsin Breast Cancer",
+      "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic"
+    ],
+    [
+      "Wisconsin Breast Cancer",
+      "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic"
+    ],
+    [
+      "make_blobs",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_blobs.html"
+    ],
+    [
+      "Wisconsin Breast Cancer",
+      "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic"
+    ],
+    [
+      "Datos sintéticos (crear en el notebook)",
+      ""
+    ],
+    [
+      "Datos sintéticos (crear en el notebook)",
+      ""
+    ],
+    [
+      "Datos sintéticos (crear en el notebook)",
+      ""
+    ],
+    [
+      "CIFAR-10",
+      "https://www.cs.toronto.edu/~kriz/cifar.html"
+    ],
+    [
+      "CIFAR-10",
+      "https://www.cs.toronto.edu/~kriz/cifar.html"
+    ],
+    [
+      "Datos sintéticos (crear en el notebook)",
+      ""
+    ],
+    [
+      "CIFAR-10",
+      "https://www.cs.toronto.edu/~kriz/cifar.html"
+    ],
+    [
+      "SIPaKMeD",
+      "https://www.cs.uoi.gr/~marina/sipakmed.html"
+    ],
+    [
+      "PubMed Central Open Access",
+      "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    ],
+    [
+      "Datos sintéticos (crear en el notebook)",
+      ""
+    ],
+    [
+      "PubMed Central Open Access",
+      "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    ],
+    [
+      "PubMed Central Open Access",
+      "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    ],
+    [
+      "PubMed Central Open Access",
+      "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    ],
+    [
+      "PubMed Central Open Access",
+      "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    ],
+    [
+      "PubMed Central Open Access",
+      "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    ],
+    [
+      "PubMed Central Open Access",
+      "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    ],
+    [
+      "PubMed Central Open Access",
+      "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    ],
+    [
+      "PubMed Central Open Access",
+      "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    ],
+    [
+      "Datos sintéticos (crear en el notebook)",
+      ""
+    ],
+    [
+      "TinyStories",
+      "https://huggingface.co/datasets/roneneldan/TinyStories"
+    ],
+    [
+      "PubMed Central Open Access",
+      "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    ],
+    [
+      "PubMed Central Open Access",
+      "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    ],
+    [
+      "PubMed Central Open Access",
+      "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    ],
+    [
+      "PubMed Central Open Access",
+      "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    ],
+    [
+      "Wisconsin Breast Cancer",
+      "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic"
+    ],
+    [
+      "Wisconsin Breast Cancer",
+      "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic"
+    ],
+    [
+      "Wisconsin Breast Cancer",
+      "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic"
+    ],
+    [
+      "Wisconsin Breast Cancer",
+      "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic"
+    ],
+    [
+      "PubMed Central Open Access",
+      "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    ],
+    [
+      "Datos sintéticos (crear en el notebook)",
+      ""
+    ],
+    [
+      "UniProt: proteínas revisadas",
+      "https://www.uniprot.org/uniprotkb?query=reviewed%3Atrue"
+    ],
+    [
+      "Datos sintéticos (crear en el notebook)",
+      ""
+    ],
+    [
+      "Galaxy: datos de genómica",
+      "https://training.galaxyproject.org/training-material/topics/variant-analysis/"
+    ],
+    [
+      "RNA-seq: datos y tutorial",
+      "https://training.galaxyproject.org/training-material/topics/transcriptomics/"
+    ],
+    [
+      "PBMC 3k",
+      "https://scanpy.readthedocs.io/en/stable/generated/scanpy.datasets.pbmc3k.html"
+    ],
+    [
+      "Datos sintéticos (crear en el notebook)",
+      ""
+    ],
+    [
+      "UniProt: proteínas revisadas",
+      "https://www.uniprot.org/uniprotkb?query=reviewed%3Atrue"
+    ],
+    [
+      "AlphaFold DB",
+      "https://alphafold.ebi.ac.uk/"
+    ],
+    [
+      "ESOL CSV",
+      "https://raw.githubusercontent.com/deepchem/deepchem/master/datasets/delaney-processed.csv"
+    ],
+    [
+      "UniProt: proteínas revisadas",
+      "https://www.uniprot.org/uniprotkb?query=reviewed%3Atrue"
+    ],
+    [
+      "Dataset del proyecto elegido",
+      ""
+    ],
+    [
+      "Dataset del proyecto elegido",
+      ""
+    ],
+    [
+      "Dataset del proyecto elegido",
+      ""
+    ],
+    [
+      "Dataset del proyecto elegido",
+      ""
+    ]
+  ]
+}
