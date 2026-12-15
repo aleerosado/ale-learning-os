@@ -1,0 +1,28 @@
+name: Develop CI
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [develop]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm run db:validate
+      - run: npm run db:generate
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Compare initial Prisma migration to schema
+        run: npx prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script > /tmp/prisma-schema.sql
+      - name: Check curriculum
+        run: node scripts/check-curriculum.mjs
