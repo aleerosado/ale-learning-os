@@ -1,0 +1,16 @@
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+const {data,practice,questions,datasets}=JSON.parse(readFileSync("prisma/data/roadmap-v5.json","utf8"));
+assert.equal(data.phases.length,7);
+assert.equal(data.weeks.length,52);
+assert.equal(data.phases.reduce((sum,p)=>sum+p[1],0),52);
+assert.equal(practice.length,52);
+assert.equal(questions.length,52);
+assert.equal(datasets.length,52);
+assert.equal(new Set(datasets.map(JSON.stringify)).size,14);
+assert.equal(data.certs.length,10);
+assert.equal(data.prep.length,10);
+for(const q of questions)assert.equal(q.length,6);
+for(const p of practice)assert.equal(p.length,4);
+assert.equal(questions.reduce((sum,_,i)=>sum+4*(i<9?10:i<24?20:30),0),4920);
+console.log("Curriculum checks passed.");
