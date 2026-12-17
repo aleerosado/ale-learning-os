@@ -23,3 +23,16 @@ for(const [i,l] of foundations.entries()){
 const extension=readFileSync("prisma/data/foundations-v1.sql","utf8");
 assert.ok(extension.includes("Foundations verification failed"));assert.ok(extension.includes("ON CONFLICT"));
 console.log("Foundations lesson checks passed.");
+
+const deepLearning=JSON.parse(readFileSync("prisma/data/deep-learning-v1.json","utf8"));
+assert.equal(deepLearning.length,8);
+for(const [i,l] of deepLearning.entries()){
+  assert.equal(l.week,i+9);assert.equal(l.title,data.weeks[i+8][0]);
+  assert.equal(l.concepts.length,4);assert.ok(l.concepts.every(x=>x.length===2&&x.every(Boolean)));
+  assert.ok(l.reading.url.startsWith("https://"));assert.ok(l.starter.includes("TODO"));
+  assert.ok(l.solution&&l.expected&&l.exercise&&l.prompt&&l.case);
+}
+const deepSql=readFileSync("prisma/data/deep-learning-v1.sql","utf8");
+assert.ok(deepSql.includes("Deep learning verification failed"));assert.ok(deepSql.includes("ON CONFLICT"));
+assert.equal(new Set(deepSql.match(/s23-w\d{2}-q\d{2}/g)).size,80);
+console.log("Deep learning lesson checks passed.");

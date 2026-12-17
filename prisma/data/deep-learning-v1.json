@@ -1,0 +1,274 @@
+[
+  {
+    "week": 9,
+    "title": "PyTorch",
+    "goal": "Construir un pipeline de tensores y batches reproducible.",
+    "concepts": [
+      [
+        "Tensor",
+        "Forma, dtype y device son contratos; float32 para entradas, long para etiquetas de clasificación."
+      ],
+      [
+        "Dataset",
+        "Cada muestra devuelve entrada y etiqueta; el DataLoader agrupa muestras y permite barajar entrenamiento."
+      ],
+      [
+        "Broadcasting",
+        "Dimensiones compatibles se expanden lógicamente; comprueba shape para evitar errores silenciosos."
+      ],
+      [
+        "Reproducibilidad",
+        "Fija semillas y registra versiones; una semilla no garantiza determinismo en todos los dispositivos."
+      ]
+    ],
+    "reading": {
+      "title": "PyTorch: Learn the Basics",
+      "url": "https://docs.pytorch.org/tutorials/beginner/basics/",
+      "task": "Lee tensores y DataLoader; dibuja las dimensiones de un batch."
+    },
+    "case": "Organiza medidas celulares sintéticas en batches sin confundir células con características.",
+    "exercise": "Construye un DataLoader de 12 muestras, 3 variables y etiquetas binarias; inspecciona el primer lote.",
+    "starter": "import torch\nfrom torch.utils.data import TensorDataset, DataLoader\ntorch.manual_seed(42)\nX = torch.randn(12, 3)\ny = (X[:, 0] > 0).long()\n# TODO: dataset y loader de 4 muestras",
+    "solution": "dataset = TensorDataset(X, y)\nloader = DataLoader(dataset, batch_size=4, shuffle=False)\nxb, yb = next(iter(loader))\nassert xb.shape == (4, 3) and yb.dtype == torch.long\nprint(xb.shape, yb.shape, len(loader))",
+    "expected": "torch.Size([4, 3]), torch.Size([4]), 3 batches.",
+    "prompt": "Pide a un asistente detectar errores de forma y dtype sin modificar el código; verifica cada sugerencia."
+  },
+  {
+    "week": 10,
+    "title": "Redes neuronales",
+    "goal": "Entrenar un MLP y explicar el flujo de gradientes.",
+    "concepts": [
+      [
+        "Capa lineal",
+        "Calcula una transformación afín; pesos y sesgo se optimizan."
+      ],
+      [
+        "Activación",
+        "ReLU añade no linealidad; sin activaciones varias capas lineales equivalen a una sola."
+      ],
+      [
+        "Autograd",
+        "Registra operaciones diferenciables; backward calcula gradientes y optimizer.step actualiza pesos."
+      ],
+      [
+        "Loss",
+        "CrossEntropyLoss espera logits sin softmax y etiquetas enteras; usa zero_grad antes de backward."
+      ]
+    ],
+    "reading": {
+      "title": "PyTorch: fundamentos de autograd",
+      "url": "https://docs.pytorch.org/tutorials/beginner/introyt/autogradyt_tutorial.html",
+      "task": "Explica el gradiente de una operación cuadrática y contrástalo con autograd."
+    },
+    "case": "Clasifica mediciones celulares simuladas; no representa capacidad diagnóstica.",
+    "exercise": "Entrena una MLP sobre datos sintéticos binarios y registra la pérdida antes y después.",
+    "starter": "import torch\nfrom torch import nn\ntorch.manual_seed(42)\nX = torch.randn(128, 2)\ny = (X[:,0] + X[:,1] > 0).long()\n# TODO: MLP, loss, optimizador y bucle",
+    "solution": "model = nn.Sequential(nn.Linear(2,16),nn.ReLU(),nn.Linear(16,2))\nloss_fn = nn.CrossEntropyLoss()\nopt = torch.optim.Adam(model.parameters(), lr=.02)\nbefore = loss_fn(model(X),y).item()\nfor _ in range(80):\n    opt.zero_grad()\n    loss = loss_fn(model(X),y)\n    loss.backward()\n    opt.step()\nafter = loss_fn(model(X),y).item()\nprint(before, after)\nassert after < before",
+    "expected": "Pérdida final menor que inicial; es ajuste a entrenamiento, no evaluación externa.",
+    "prompt": "Solicita una explicación de backprop con dimensiones explícitas; revisa con autograd."
+  },
+  {
+    "week": 11,
+    "title": "Optimización DL",
+    "goal": "Comparar entrenamiento y validación y guardar el mejor checkpoint.",
+    "concepts": [
+      [
+        "AdamW",
+        "Separa el decaimiento de pesos de la actualización adaptativa."
+      ],
+      [
+        "Dropout",
+        "Desactiva unidades aleatoriamente al entrenar; en eval se desactiva el dropout."
+      ],
+      [
+        "Batch norm",
+        "Normaliza activaciones con estadísticas de batch y usa estadísticas acumuladas al evaluar."
+      ],
+      [
+        "Scheduler y checkpoint",
+        "Ajusta LR según protocolo; guarda mejor estado por validación y conserva test para el final."
+      ]
+    ],
+    "reading": {
+      "title": "PyTorch: optimización de parámetros",
+      "url": "https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html",
+      "task": "Relaciona zero_grad, backward y step; describe cuándo usar eval."
+    },
+    "case": "Compara configuraciones en datos celulares simulados sin usar test para elegir parámetros.",
+    "exercise": "Entrena con AdamW, dropout y scheduler; conserva el mejor estado por pérdida de validación.",
+    "starter": "import torch, copy\nfrom torch import nn\ntorch.manual_seed(42)\nX=torch.randn(160,4)\ny=(X[:,0]-X[:,1]>0).long()\n# TODO: usa primeras 120 para train y resto para validación",
+    "solution": "model=nn.Sequential(nn.Linear(4,16),nn.ReLU(),nn.Dropout(.2),nn.Linear(16,2))\nopt=torch.optim.AdamW(model.parameters(),lr=.02,weight_decay=.01)\nsched=torch.optim.lr_scheduler.StepLR(opt,step_size=10,gamma=.5)\nce=nn.CrossEntropyLoss()\nbest=float('inf')\nfor epoch in range(30):\n    model.train()\n    opt.zero_grad()\n    ce(model(X[:120]),y[:120]).backward()\n    opt.step()\n    model.eval()\n    with torch.no_grad():\n        val=ce(model(X[120:]),y[120:]).item()\n    if val<best:\n        best=val\n        checkpoint=copy.deepcopy(model.state_dict())\n    sched.step()\nmodel.load_state_dict(checkpoint)\nprint(best,opt.param_groups[0]['lr'])",
+    "expected": "Pérdida finita y LR final 0.0025; checkpoint seleccionado por validación.",
+    "prompt": "Pide una tabla de hipótesis de sobreajuste y cómo probarlas sin mirar test."
+  },
+  {
+    "week": 12,
+    "title": "CNN",
+    "goal": "Entender convolución, pooling y clasificación de imágenes.",
+    "concepts": [
+      [
+        "Convolución",
+        "Filtros compartidos capturan patrones locales; kernel, stride y padding determinan dimensiones."
+      ],
+      [
+        "Canales",
+        "PyTorch usa N,C,H,W para imágenes; una imagen gris tiene un canal."
+      ],
+      [
+        "Pooling",
+        "Reduce resolución y conserva respuestas locales; puede perder detalle pequeño."
+      ],
+      [
+        "ResNet y EfficientNet",
+        "Conexiones residuales y escalado eficiente son estrategias distintas; compara bajo el mismo split."
+      ]
+    ],
+    "reading": {
+      "title": "Stanford CS231n",
+      "url": "https://cs231n.stanford.edu/",
+      "task": "Revisa material de convoluciones y calcula tamaños para kernel 3, padding 1 y stride 1."
+    },
+    "case": "Detecta patrones geométricos simulados antes de trabajar con microscopía.",
+    "exercise": "Clasifica imágenes de líneas horizontales y verticales de 16×16 píxeles.",
+    "starter": "import torch\nfrom torch import nn\ntorch.manual_seed(42)\nX=torch.randn(80,1,16,16)*.1\ny=torch.arange(80)%2\nX[y==0,:,7:9,:]+=1\nX[y==1,:,:,7:9]+=1\n# TODO: CNN con pooling y logits para dos clases",
+    "solution": "model=nn.Sequential(nn.Conv2d(1,8,3,padding=1),nn.ReLU(),nn.MaxPool2d(2),nn.Flatten(),nn.Linear(8*8*8,2))\nopt=torch.optim.Adam(model.parameters(),lr=.01)\nfor _ in range(20):\n    opt.zero_grad()\n    nn.functional.cross_entropy(model(X[:64]),y[:64]).backward()\n    opt.step()\nwith torch.no_grad():\n    logits=model(X[64:])\n    print(logits.shape,(logits.argmax(1)==y[64:]).float().mean().item())\nassert logits.shape==(16,2)",
+    "expected": "16×2 logits y accuracy de validación entre 0 y 1; tarea artificial sencilla.",
+    "prompt": "Solicita cálculo de dimensiones para cada capa; verifica con una pasada real."
+  },
+  {
+    "week": 13,
+    "title": "Transfer learning",
+    "goal": "Distinguir congelamiento de capas y fine-tuning.",
+    "concepts": [
+      [
+        "Feature extraction",
+        "Congela backbone y entrena una nueva cabeza de clasificación."
+      ],
+      [
+        "Fine-tuning",
+        "Descongela selectivamente capas con LR bajo y valida si mejora."
+      ],
+      [
+        "Augmentation",
+        "Transformaciones solo en train; deben preservar la etiqueta y respetar el dominio."
+      ],
+      [
+        "Domain shift",
+        "Imágenes naturales y microscopía tienen distribuciones distintas; preentrenamiento no garantiza mejora."
+      ]
+    ],
+    "reading": {
+      "title": "PyTorch: transfer learning tutorial",
+      "url": "https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html",
+      "task": "Compara feature extraction y fine-tuning; registra qué parámetros cambian."
+    },
+    "case": "Planifica transfer learning con imágenes celulares; valida por grupo de origen.",
+    "exercise": "Simula backbone ya entrenado (sin descarga) y prueba que sus pesos no cambian al entrenar la cabeza.",
+    "starter": "import torch\nfrom torch import nn\ntorch.manual_seed(42)\nbackbone=nn.Sequential(nn.Linear(4,8),nn.ReLU())\nhead=nn.Linear(8,2)\nX=torch.randn(64,4)\ny=(X[:,0]>0).long()\n# TODO: congelar backbone y entrenar solo head",
+    "solution": "for p in backbone.parameters():\n    p.requires_grad=False\nbefore=[p.detach().clone() for p in backbone.parameters()]\nopt=torch.optim.Adam(head.parameters(),lr=.02)\nfor _ in range(20):\n    opt.zero_grad()\n    nn.functional.cross_entropy(head(backbone(X)),y).backward()\n    opt.step()\nassert all(torch.equal(a,b) for a,b in zip(before,backbone.parameters()))\nprint('Backbone sin cambios:',sum(p.numel() for p in backbone.parameters() if p.requires_grad))",
+    "expected": "0 parámetros entrenables del backbone. El ejercicio simula la técnica, no usa pesos preentrenados reales.",
+    "prompt": "Pide un plan de fine-tuning ResNet en CIFAR-10 y una lista de posibles fugas."
+  },
+  {
+    "week": 14,
+    "title": "Segmentación y detección",
+    "goal": "Diferenciar máscaras, cajas y métricas espaciales.",
+    "concepts": [
+      [
+        "Segmentación",
+        "Predice clase por píxel; U-Net combina contexto y detalles con conexiones de salto."
+      ],
+      [
+        "Detección",
+        "Predice cajas, clase y confianza; mAP resume precisión-recall bajo un criterio IoU."
+      ],
+      [
+        "Dice e IoU",
+        "Dice=2 intersección/(suma de áreas); IoU=intersección/unión. Define convención para máscaras vacías."
+      ],
+      [
+        "Etiquetas",
+        "Transforma imagen y máscara en sincronía; preserva IDs de clase con interpolación nearest."
+      ]
+    ],
+    "reading": {
+      "title": "MONAI: tutoriales de imagen médica",
+      "url": "https://github.com/Project-MONAI/tutorials",
+      "task": "Explora un ejemplo de segmentación y anota entradas, máscaras y métricas."
+    },
+    "case": "Evalúa una máscara sintética de núcleo celular, sin interpretación clínica.",
+    "exercise": "Calcula Dice, IoU y detección de una caja con dos máscaras de 8×8.",
+    "starter": "import torch\ntruth=torch.zeros(8,8,dtype=torch.bool)\npred=torch.zeros_like(truth)\ntruth[2:6,2:6]=True\npred[2:6,3:7]=True\n# TODO: intersección, unión, Dice e IoU",
+    "solution": "inter=(truth & pred).sum().item()\nunion=(truth | pred).sum().item()\ndice=2*inter/(truth.sum()+pred.sum()).item()\niou=inter/union\nprint(dice,iou)\nassert abs(dice-.75)<1e-6 and abs(iou-.6)<1e-6\nprint('Caja detectada:',iou>=.5)",
+    "expected": "Dice 0.75, IoU 0.6; la caja desplazada tiene el mismo IoU que estas máscaras rectangulares.",
+    "prompt": "Pide ejemplos de cuándo Dice alto oculta un error pequeño pero importante; no aceptes inferencias clínicas."
+  },
+  {
+    "week": 15,
+    "title": "ViT y explicabilidad",
+    "goal": "Comprender patches, atención y límites de explicaciones visuales.",
+    "concepts": [
+      [
+        "Patches",
+        "Divide imagen en bloques y proyecta cada bloque a un embedding."
+      ],
+      [
+        "Atención",
+        "Combina tokens con pesos dependientes del contexto; añade información posicional."
+      ],
+      [
+        "Grad-CAM",
+        "Usa gradientes de una clase sobre mapas convolucionales para producir una localización gruesa."
+      ],
+      [
+        "Evaluación",
+        "Compara modelos con mismo split, métricas y recursos; mapa de atención no prueba causalidad."
+      ]
+    ],
+    "reading": {
+      "title": "ViT: artículo original",
+      "url": "https://arxiv.org/abs/2010.11929",
+      "task": "Lee arquitectura y limitaciones; contrasta con Grad-CAM (https://arxiv.org/abs/1610.02391)."
+    },
+    "case": "Inspecciona tokens de una imagen artificial antes de explorar microscopía.",
+    "exercise": "Convierte una imagen 16×16 en patches de 4×4 y aplica self-attention simple.",
+    "starter": "import torch\nfrom torch import nn\ntorch.manual_seed(42)\nimg=torch.randn(1,1,16,16)\n# TODO: unfold, proyección a 32 dims y atención",
+    "solution": "patches=nn.functional.unfold(img,kernel_size=4,stride=4).transpose(1,2)\nembed=nn.Linear(16,32)(patches)\npos=nn.Parameter(torch.zeros(1,16,32))\nattn=nn.MultiheadAttention(32,4,batch_first=True)\nout,weights=attn(embed+pos,embed+pos,embed+pos)\nprint(patches.shape,out.shape,weights.shape)\nassert out.shape==(1,16,32)",
+    "expected": "Patches 1×16×16, salida 1×16×32, atención 1×16×16. Es un bloque ilustrativo, no un ViT entrenado.",
+    "prompt": "Pide comparar Grad-CAM con mapas de atención y diseñar una prueba de sensibilidad."
+  },
+  {
+    "week": 16,
+    "title": "Proyecto biomédico",
+    "goal": "Definir un protocolo reproducible para Cervical AI, sin prometer diagnóstico.",
+    "concepts": [
+      [
+        "Dataset",
+        "SIPaKMeD contiene 4049 crops celulares procedentes de 966 imágenes de grupos; cita el artículo original."
+      ],
+      [
+        "Split",
+        "Agrupa por imagen original y por paciente si hay identificadores disponibles; no inventes metadatos."
+      ],
+      [
+        "Imbalance",
+        "Reporta macro-F1, recall por clase y matriz de confusión; no uses solo accuracy."
+      ],
+      [
+        "Evidencia",
+        "Documenta versiones, split, baseline, errores, límites y ausencia de validación clínica externa."
+      ]
+    ],
+    "reading": {
+      "title": "SIPaKMeD: fuente oficial y publicación",
+      "url": "https://www.cse.uoi.gr/~marina/sipakmed.html",
+      "task": "Revisa las cinco categorías, condiciones de uso y estructura de origen; cita Plissiti et al. (2018)."
+    },
+    "case": "Prepara el repositorio de investigación cervical y un split auditable antes de entrenar.",
+    "exercise": "Simula 5 categorías y grupos de imágenes; verifica split sin solapamiento. Luego aplica al manifiesto real con IDs verificados.",
+    "starter": "import numpy as np\nfrom sklearn.model_selection import StratifiedGroupKFold\nfrom sklearn.metrics import classification_report\nrng=np.random.default_rng(42)\ngroups=np.repeat(np.arange(30),4)\ny=np.repeat(np.arange(30)%5,4)\n# TODO: split por grupo y baseline mayoritario",
+    "solution": "idx_train,idx_test=next(StratifiedGroupKFold(n_splits=3,shuffle=True,random_state=42).split(y,y,groups))\nassert not set(groups[idx_train]) & set(groups[idx_test])\nassert set(y[idx_train]) == set(y[idx_test]) == set(range(5))\nmajority=np.bincount(y[idx_train],minlength=5).argmax()\npred=np.full(len(idx_test),majority)\nprint(classification_report(y[idx_test],pred,labels=list(range(5)),zero_division=0))\nprint('Grupos train/test:',len(set(groups[idx_train])),len(set(groups[idx_test])))",
+    "expected": "20 grupos train, 10 test, sin solapamiento y con las cinco clases en ambos conjuntos. Macro-F1 del baseline sintético; no es un resultado real de SIPaKMeD.",
+    "prompt": "Pide revisar el protocolo por leakage, sesgo y límites; conserva un registro de decisiones y no compartas datos sensibles."
+  }
+]

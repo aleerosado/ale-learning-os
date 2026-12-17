@@ -49,3 +49,10 @@ Configura `DATABASE_URL` exclusivamente con la conexión de Neon development en 
 - `prisma/data/foundations-v1.sql`: extensión curricular idempotente; 8 evaluaciones independientes de 10 preguntas, 8 lecturas vinculadas y XP único por pregunta. Conserva los quizzes originales y el progreso.
 - En una base development ya inicializada: `npm run db:seed:foundations` (endpoint bloqueado a Neon development; nunca desde el build normal). El seed v5 existente se conserva.
 - La evaluación ampliada exige 80% para aprobar y otorga 10 XP por respuesta correcta, una vez por pregunta por inscripción.
+
+## Sprint 2.3 — Deep Learning y visión (semanas 9–16)
+
+- Lecciones ampliadas con teoría, notebooks guiados, documentación gratuita, Udemy/Coursera, preparación AWS y entregable Cervical AI. Mantiene el catálogo original y añade recursos específicos sin duplicar Stanford/MONAI.
+- `prisma/data/deep-learning-v1.sql`: 8 quizzes de 10 preguntas, 7 nuevos recursos, enlaces y lectura dominical. Ejecutar únicamente en development inicializado: `npm run db:seed:deep-learning`. Usa el mismo runner protegido de fundamentos; no forma parte del build.
+- Notebooks 9–15: ejemplos sintéticos PyTorch, preparados para Colab; semana 16: scikit-learn, partición por grupos y baseline sintético. No representan resultados clínicos reales.
+- La guía de certificación AWS es material de preparación, no un examen completo. Precios y disponibilidad de cursos dependen de la cuenta del estudiante.
