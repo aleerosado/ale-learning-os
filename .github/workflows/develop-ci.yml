@@ -22,6 +22,18 @@ jobs:
       - run: npm run db:generate
       - run: npm run typecheck
       - run: npm run build
+      - name: Verify database CLI rejects unsafe environments
+        run: |
+          if VERCEL_ENV=production npx prisma migrate status > /tmp/prisma-prod-guard.log 2>&1; then
+            echo "Production guard unexpectedly allowed a database command"
+            exit 1
+          fi
+          grep -F "Prisma database commands are restricted to development." /tmp/prisma-prod-guard.log
+          if DATABASE_URL=postgresql://placeholder:placeholder@production.invalid:5432/neondb?sslmode=require npx prisma migrate status > /tmp/prisma-host-guard.log 2>&1; then
+            echo "Endpoint guard unexpectedly allowed a database command"
+            exit 1
+          fi
+          grep -F "Prisma CLI restricted to the approved Neon development endpoint." /tmp/prisma-host-guard.log
       - name: Compare initial Prisma migration to schema
         run: npx prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script > /tmp/prisma-schema.sql
       - name: Check curriculum
