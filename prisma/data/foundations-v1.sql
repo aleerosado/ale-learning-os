@@ -6,7 +6,7 @@ DO $guard$ BEGIN IF (SELECT count(*) FROM (SELECT w.id, w.position, w.title FROM
 (5,'Regresión y clasificación'),
 (6,'Árboles y ensembles'),
 (7,'Clustering y reducción'),
-(8,'Evaluación ML y BioML')) v(position,title) USING(position,title)) <> 8 THEN RAISE EXCEPTION 'Foundations target mismatch'; END IF; END $guard$;
+(8,'Evaluación ML')) v(position,title) USING(position,title)) <> 8 THEN RAISE EXCEPTION 'Foundations target mismatch'; END IF; END $guard$;
 
 INSERT INTO "Course" (id,"sourceKey",title,provider,url,modality) SELECT gen_random_uuid(),v.key,v.title,v.provider,v.url,'Lectura / Docs' FROM (VALUES ('s22-w01-reading','Pandas: guía de usuario y datos faltantes','pandas.pydata.org','https://pandas.pydata.org/docs/user_guide/'),
 ('s22-w02-reading','NumPy: singular value decomposition','numpy.org','https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html'),

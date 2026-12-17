@@ -239,7 +239,7 @@
   },
   {
     "week": 8,
-    "title": "Evaluación ML y BioML",
+    "title": "Evaluación ML",
     "goal": "Entregar un informe reproducible que detecte leakage y evalúe incertidumbre.",
     "concepts": [
       [
