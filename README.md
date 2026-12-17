@@ -1,1 +1,44 @@
-# ale-learning-OS
+# Ale Learning OS
+
+Plataforma de aprendizaje personal: roadmap de IA Engineering, Prompt Engineering y Biotecnología (maqueta v5, 52 semanas).
+
+## Sprint 1 — entorno de desarrollo
+
+- Next.js 16.1.1, TypeScript, Tailwind CSS 4, Prisma 7.2 y Neon PostgreSQL.
+- Rama GitHub: `develop`. Vercel: Preview del equipo `ariwa-team`.
+- Neon: proyecto `polished-flower-89693696`, rama `development` (`br-dark-mud-avalidff`), base `neondb`.
+- No ejecutar migraciones ni seeds en production. No compartir cadenas de conexión ni secretos.
+
+## Desarrollo local
+
+Requiere Node.js 22.12+ y npm.
+
+```bash
+npm ci
+npm run db:validate
+npm run db:generate
+npm run typecheck
+npm run build
+npm run dev
+```
+
+Configura `DATABASE_URL` exclusivamente con la conexión de Neon development en un archivo local excluido de Git. Para autenticación, añade `NEON_AUTH_BASE_URL` del mismo branch y `NEON_AUTH_COOKIE_SECRET` (secreto aleatorio de al menos 32 caracteres). En Vercel se mantienen como secretos del Preview específico de `develop`. El build normal **no** ejecuta migraciones ni seed.
+
+## Base de datos
+
+- Migración inicial: `prisma/migrations/20261215000000_initial/migration.sql`.
+- Fuente curricular: `prisma/data/roadmap-v5.json`; seed: `prisma/seed.ts`.
+- Validación ejecutada en development: 33 tablas de aplicación, 52 semanas y 1.260 registros curriculares.
+- Equivalencia de schema: `prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code` (exit 0).
+- Baseline: `prisma migrate resolve --applied 20261215000000_initial` registrado con checksum correcto; `prisma migrate status` exitoso.
+- `prisma db seed` ejecutado sobre development: las huellas y conteos de 17 tablas curriculares permanecieron iguales. El seed rechaza endpoints no autorizados.
+- La reconciliación fue una tarea puntual protegida por entorno, rama, commit y checksum; su activación y hook de build fueron retirados. No repetir el baseline en un entorno nuevo: allí corresponde un flujo de migración revisado contra la rama de development autorizada.
+
+## Verificación
+
+- [Preview develop](https://ale-learning-os-git-develop-ariwa-team.vercel.app/)
+- [Health check](https://ale-learning-os-git-develop-ariwa-team.vercel.app/api/health): devuelve `status: ok`, `database: development`, `weeks: 52`.
+- [GitHub Actions](https://github.com/aleerosado/ale-learning-os/actions)
+- [Neon Auth / login](https://ale-learning-os-git-develop-ariwa-team.vercel.app/auth/sign-in): registro público deshabilitado, dashboard y API de identidad protegidos.
+- La validación positiva de inicio/cierre y persistencia de sesión requiere una cuenta privada autorizada.
+
