@@ -1,0 +1,642 @@
+[
+  {
+    "week": 39,
+    "title": "Bioinformática",
+    "goal": "Domina ADN, ARN, proteínas, FASTA/FASTQ, NCBI, Ensembl, UniProt. Consulta de secuencias.",
+    "concepts": [
+      [
+        "ADN y ARN",
+        "Nucleótidos codifican información; ARN usa uracilo en lugar de timina."
+      ],
+      [
+        "Proteína",
+        "Secuencia de aminoácidos; función no se deduce de una sola propiedad."
+      ],
+      [
+        "FASTA/FASTQ",
+        "FASTA contiene secuencias; FASTQ incluye calidades por base."
+      ],
+      [
+        "Bases de datos",
+        "NCBI, Ensembl y UniProt tienen identificadores/versiones; registra fuente y fecha."
+      ]
+    ],
+    "case": "Preparar secuencias de referencia para análisis reproducible.",
+    "exercise": "Parsea FASTA sintético, calcula longitud y GC.",
+    "starter": "fasta=\">s1\\nACGTAC\\n>s2\\nGGCCAA\\n\"\n# TODO: parsear entradas y GC",
+    "solution": "records={}\nfor line in fasta.splitlines():\n    if line.startswith(\">\"): name=line[1:];records[name]=\"\"\n    else: records[name]+=line\nfor k,s in records.items(): print(k,len(s),sum(c in \"GC\" for c in s)/len(s))\nassert records[\"s1\"]==\"ACGTAC\"",
+    "expected": "s1 longitud 6, GC 0.5; s2 GC 2/3.",
+    "reading": {
+      "title": "EMBL-EBI Training",
+      "url": "https://www.ebi.ac.uk/training/",
+      "task": "Revisa diferencias entre bases de datos y formatos; conserva accession."
+    },
+    "prompt": "Pide un checklist de metadatos para reproducibilidad sin datos sensibles.",
+    "extension": "Descarga una secuencia revisada UniProt y registra accession y versión.",
+    "resources": [
+      {
+        "title": "Bioinformatics Specialization — UC San Diego",
+        "url": "https://www.coursera.org/specializations/bioinformatics",
+        "modality": "Premium"
+      },
+      {
+        "title": "Bioinformatics, Data Analysis & AI",
+        "url": "https://www.udemy.com/course/bioinformatics-data-analysis-ai/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "EMBL-EBI · Free",
+        "url": "https://www.ebi.ac.uk/training/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "UniProt: proteínas revisadas",
+      "url": "https://www.uniprot.org/uniprotkb?query=reviewed%3Atrue"
+    },
+    "certifications": [
+      {
+        "title": "EMBL-EBI · formación científica",
+        "url": "https://www.ebi.ac.uk/training/",
+        "prep": "https://www.ebi.ac.uk/training/",
+        "kind": "Formación científica"
+      }
+    ]
+  },
+  {
+    "week": 40,
+    "title": "Biopython y alineamiento",
+    "goal": "Domina BLAST, k-mers, parsing, alineamiento. Notebook de secuencias.",
+    "concepts": [
+      [
+        "k-mers",
+        "Subsecuencias de longitud k; resumen composición y similitud aproximada."
+      ],
+      [
+        "Alineamiento global",
+        "Compara secuencias completas usando matriz de puntuación y gaps."
+      ],
+      [
+        "Alineamiento local",
+        "Busca regiones de similitud; BLAST realiza búsqueda heurística."
+      ],
+      [
+        "E-value",
+        "Número esperado de coincidencias por azar de puntuación similar o mayor; depende del tamaño de búsqueda."
+      ]
+    ],
+    "case": "Comparar secuencias y no confundir similitud con función demostrada.",
+    "exercise": "Cuenta k-mers y calcula similitud Jaccard de secuencias pequeñas.",
+    "starter": "a=\"ACGTAC\"; b=\"ACGTTC\"; k=3\n# TODO: conjuntos de k-mers y Jaccard",
+    "solution": "def kmers(s,k):return {s[i:i+k] for i in range(len(s)-k+1)}\nx,y=kmers(a,k),kmers(b,k)\nscore=len(x&y)/len(x|y)\nprint(sorted(x&y),score)\nassert abs(score-1/3)<1e-9",
+    "expected": "ACG y CGT compartidos; Jaccard 1/3.",
+    "reading": {
+      "title": "Biopython: tutorial",
+      "url": "https://biopython.org/docs/latest/Tutorial/",
+      "task": "Compara SeqIO, PairwiseAligner y BLAST; revisa parámetros."
+    },
+    "prompt": "Pide un diseño de comparación con control de longitud y composición.",
+    "extension": "Usa Bio.Align.PairwiseAligner con secuencias públicas y reporta matriz/gaps.",
+    "resources": [
+      {
+        "title": "Bioinformatics Specialization — UC San Diego",
+        "url": "https://www.coursera.org/specializations/bioinformatics",
+        "modality": "Premium"
+      },
+      {
+        "title": "Bioinformatics, Data Analysis & AI",
+        "url": "https://www.udemy.com/course/bioinformatics-data-analysis-ai/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "Rosalind · Free",
+        "url": "https://rosalind.info/",
+        "modality": "Free / Docs"
+      },
+      {
+        "title": "Biopython: tutorial",
+        "url": "https://biopython.org/docs/latest/Tutorial/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "Datos sintéticos (crear en el notebook)",
+      "url": ""
+    },
+    "certifications": [
+      {
+        "title": "EMBL-EBI · formación científica",
+        "url": "https://www.ebi.ac.uk/training/",
+        "prep": "https://www.ebi.ac.uk/training/",
+        "kind": "Formación científica"
+      }
+    ]
+  },
+  {
+    "week": 41,
+    "title": "Genómica",
+    "goal": "Domina NGS, SAM/BAM/VCF, QC, variantes. Pipeline genómico.",
+    "concepts": [
+      [
+        "NGS",
+        "Lecturas cortas/largas tienen calidades y sesgos; QC previo a análisis."
+      ],
+      [
+        "SAM/BAM",
+        "Representan alineamientos; BAM es formato binario comprimido de SAM."
+      ],
+      [
+        "VCF",
+        "Describe variantes y campos de calidad/genotipo; requiere referencia compatible."
+      ],
+      [
+        "Variant calling",
+        "Infiere variantes con modelos y filtros; valida profundidad y artefactos."
+      ]
+    ],
+    "case": "Crear control de calidad de variantes sintéticas.",
+    "exercise": "Filtra variantes por profundidad y calidad y conserva identificador.",
+    "starter": "variants=[(\"v1\",30,40),(\"v2\",5,50),(\"v3\",20,10),(\"v4\",25,35)]\n# TODO: profundidad >=20, QUAL >=30",
+    "solution": "kept=[id for id,dp,qual in variants if dp>=20 and qual>=30]\nprint(kept)\nassert kept==[\"v1\",\"v4\"]",
+    "expected": "v1 y v4; umbrales ilustrativos no criterios clínicos.",
+    "reading": {
+      "title": "Galaxy: variant analysis",
+      "url": "https://training.galaxyproject.org/training-material/topics/variant-analysis/",
+      "task": "Revisa un workflow de QC/alineamiento/calling y dependencias."
+    },
+    "prompt": "Pide explicar diferencia entre profundidad, QUAL y genotipo.",
+    "extension": "Ejecuta tutorial Galaxy con datos públicos; conserva history y referencia.",
+    "resources": [
+      {
+        "title": "Bioinformatics, Data Analysis & AI",
+        "url": "https://www.udemy.com/course/bioinformatics-data-analysis-ai/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "Galaxy · Free",
+        "url": "https://training.galaxyproject.org/",
+        "modality": "Free / Docs"
+      },
+      {
+        "title": "Genomic Data Science — Johns Hopkins",
+        "url": "https://www.coursera.org/specializations/genomic-data-science",
+        "modality": "Premium"
+      },
+      {
+        "title": "Galaxy: variant analysis",
+        "url": "https://training.galaxyproject.org/training-material/topics/variant-analysis/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "Galaxy: datos de genómica",
+      "url": "https://training.galaxyproject.org/training-material/topics/variant-analysis/"
+    },
+    "certifications": [
+      {
+        "title": "EMBL-EBI · formación científica",
+        "url": "https://www.ebi.ac.uk/training/",
+        "prep": "https://www.ebi.ac.uk/training/",
+        "kind": "Formación científica"
+      }
+    ]
+  },
+  {
+    "week": 42,
+    "title": "Transcriptómica",
+    "goal": "Domina RNA-seq, normalización, expresión diferencial, FDR, GO. Análisis RNA-seq.",
+    "concepts": [
+      [
+        "Conteos RNA-seq",
+        "Cuantifican lecturas asignadas; dependen del tamaño de biblioteca y diseño."
+      ],
+      [
+        "Normalización",
+        "Ajusta diferencias técnicas; DESeq2/edgeR modelan conteos y dispersión."
+      ],
+      [
+        "Expresión diferencial",
+        "Compara condiciones con réplicas, covariables y modelos apropiados."
+      ],
+      [
+        "FDR",
+        "Ajusta multiplicidad; significación estadística no implica relevancia biológica."
+      ]
+    ],
+    "case": "Comparar expresión de genes en dos bibliotecas sintéticas.",
+    "exercise": "Calcula CPM y aplica Benjamini-Hochberg a p-values artificiales.",
+    "starter": "import numpy as np\ncounts=np.array([[10,20],[90,180]])\np=np.array([.01,.04,.2])\n# TODO: CPM por columna y BH",
+    "solution": "cpm=counts/counts.sum(0)*1e6\norder=np.argsort(p)\nranked=p[order]*len(p)/np.arange(1,len(p)+1)\nadjusted=np.empty_like(p);adjusted[order]=np.minimum(1,np.minimum.accumulate(ranked[::-1])[::-1])\nprint(cpm,adjusted)\nassert np.allclose(cpm[:,0],cpm[:,1]) and np.allclose(adjusted,[.03,.06,.2])",
+    "expected": "CPM iguales; p ajustados .03,.06,.2. No es un análisis DE real.",
+    "reading": {
+      "title": "Galaxy: transcriptomics",
+      "url": "https://training.galaxyproject.org/training-material/topics/transcriptomics/",
+      "task": "Revisa diseño experimental y métodos de RNA-seq; diferencia conteos de normalización."
+    },
+    "prompt": "Pide interpretar FDR sin afirmar causalidad y señalar covariables.",
+    "extension": "Completa un tutorial RNA-seq con réplicas y un informe de QC/DE/GO.",
+    "resources": [
+      {
+        "title": "Bioinformatics, Data Analysis & AI",
+        "url": "https://www.udemy.com/course/bioinformatics-data-analysis-ai/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "EMBL-EBI · Free",
+        "url": "https://www.ebi.ac.uk/training/",
+        "modality": "Free / Docs"
+      },
+      {
+        "title": "Genomic Data Science — Johns Hopkins",
+        "url": "https://www.coursera.org/specializations/genomic-data-science",
+        "modality": "Premium"
+      },
+      {
+        "title": "Galaxy: transcriptomics",
+        "url": "https://training.galaxyproject.org/training-material/topics/transcriptomics/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "RNA-seq: datos y tutorial",
+      "url": "https://training.galaxyproject.org/training-material/topics/transcriptomics/"
+    },
+    "certifications": [
+      {
+        "title": "EMBL-EBI · formación científica",
+        "url": "https://www.ebi.ac.uk/training/",
+        "prep": "https://www.ebi.ac.uk/training/",
+        "kind": "Formación científica"
+      }
+    ]
+  },
+  {
+    "week": 43,
+    "title": "Single-cell",
+    "goal": "Domina AnnData, QC, HVG, PCA, UMAP, Leiden, marcadores. Notebook single-cell.",
+    "concepts": [
+      [
+        "AnnData",
+        "Contiene matriz células×genes con anotaciones de observaciones y variables."
+      ],
+      [
+        "QC",
+        "Filtra células de mala calidad, dobles y outliers con criterios de estudio."
+      ],
+      [
+        "HVG/PCA",
+        "Seleccionan variación informativa y reducen dimensiones previo a vecinos/clustering."
+      ],
+      [
+        "UMAP/Leiden",
+        "UMAP visualiza y Leiden agrupa grafo; clústeres no prueban identidad celular."
+      ]
+    ],
+    "case": "Inspeccionar QC de una matriz de conteos de células.",
+    "exercise": "Calcula totales, genes detectados y filtro sintético.",
+    "starter": "import numpy as np\nX=np.array([[2,0,5],[0,0,1],[4,3,2],[0,0,0]])\n# TODO: detectar genes y filtrar",
+    "solution": "totals=X.sum(1)\ndetected=(X>0).sum(1)\nkeep=(totals>=5)&(detected>=2)\nprint(totals,detected,keep)\nassert keep.tolist()==[True,False,True,False]",
+    "expected": "Células 0 y 2 conservadas; cortes ilustrativos no universales.",
+    "reading": {
+      "title": "Scanpy: tutoriales",
+      "url": "https://scanpy.readthedocs.io/en/stable/tutorials/",
+      "task": "Revisa pipeline de PBMC, QC y anotación; distingue visualización de evidencia."
+    },
+    "prompt": "Pide un checklist de QC que explique pérdida de células raras.",
+    "extension": "Ejecuta PBMC 3k en Scanpy, guarda AnnData y métricas de QC.",
+    "resources": [
+      {
+        "title": "Bioinformatics, Data Analysis & AI",
+        "url": "https://www.udemy.com/course/bioinformatics-data-analysis-ai/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "Genomic Data Science — Johns Hopkins",
+        "url": "https://www.coursera.org/specializations/genomic-data-science",
+        "modality": "Premium"
+      },
+      {
+        "title": "Scanpy · Free",
+        "url": "https://scanpy.readthedocs.io/en/stable/tutorials/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "PBMC 3k",
+      "url": "https://scanpy.readthedocs.io/en/stable/generated/scanpy.datasets.pbmc3k.html"
+    },
+    "certifications": [
+      {
+        "title": "EMBL-EBI · formación científica",
+        "url": "https://www.ebi.ac.uk/training/",
+        "prep": "https://www.ebi.ac.uk/training/",
+        "kind": "Formación científica"
+      }
+    ]
+  },
+  {
+    "week": 44,
+    "title": "ML ómico",
+    "goal": "Domina Biomarcadores, batch effects, validación, scVI. Baseline ómico.",
+    "concepts": [
+      [
+        "Batch effects",
+        "Diferencias técnicas pueden dominar señal biológica; evalúa diseño y confusión."
+      ],
+      [
+        "Biomarcador",
+        "Variable asociada que requiere validación independiente y relevancia."
+      ],
+      [
+        "Validación por grupos",
+        "Separa pacientes/muestras/lotes según diseño para evitar leakage."
+      ],
+      [
+        "scVI",
+        "Modelo probabilístico de representación single-cell; corrección no resuelve confusión perfecta."
+      ]
+    ],
+    "case": "Evaluar clasificación de perfiles ómicos simulados por muestra.",
+    "exercise": "Comprueba split por grupo y macro-F1 de un baseline sintético.",
+    "starter": "import numpy as np\nfrom sklearn.model_selection import StratifiedGroupKFold\nfrom sklearn.metrics import f1_score\ngroups=np.repeat(np.arange(12),3); y=np.repeat(np.arange(12)%2,3)\n# TODO: split por muestra",
+    "solution": "tr,te=next(StratifiedGroupKFold(n_splits=3,shuffle=True,random_state=42).split(y,y,groups))\nassert not set(groups[tr]) & set(groups[te])\npred=np.full(len(te),np.bincount(y[tr]).argmax())\nprint(len(set(groups[tr])),len(set(groups[te])),f1_score(y[te],pred,average=\"macro\",zero_division=0))",
+    "expected": "8 grupos train, 4 test; macro-F1 baseline calculado sin mezcla.",
+    "reading": {
+      "title": "Single-cell best practices",
+      "url": "https://www.sc-best-practices.org/",
+      "task": "Detecta confusión por lote y evita seleccionar features con test."
+    },
+    "prompt": "Pide alternativas cuando condición y lote están confundidos.",
+    "extension": "Entrena baseline ómico con agrupación y evaluación por lote; documenta límites.",
+    "resources": [
+      {
+        "title": "Bioinformatics, Data Analysis & AI",
+        "url": "https://www.udemy.com/course/bioinformatics-data-analysis-ai/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "Genomic Data Science — Johns Hopkins",
+        "url": "https://www.coursera.org/specializations/genomic-data-science",
+        "modality": "Premium"
+      },
+      {
+        "title": "Single-cell best practices · Free",
+        "url": "https://www.sc-best-practices.org/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "Datos sintéticos (crear en el notebook)",
+      "url": ""
+    },
+    "certifications": [
+      {
+        "title": "EMBL-EBI · formación científica",
+        "url": "https://www.ebi.ac.uk/training/",
+        "prep": "https://www.ebi.ac.uk/training/",
+        "kind": "Formación científica"
+      }
+    ]
+  },
+  {
+    "week": 45,
+    "title": "Protein language models",
+    "goal": "Domina Aminoácidos, PDB, embeddings ESM, funciones. Embeddings de proteínas.",
+    "concepts": [
+      [
+        "Protein LM",
+        "Aprende patrones de secuencia mediante predicción autosupervisada."
+      ],
+      [
+        "Embedding",
+        "Vectores de residuos/secuencias; pooling cambia información representada."
+      ],
+      [
+        "ESM",
+        "Familia de modelos de lenguaje de proteínas; usa versión y licencia explícitas."
+      ],
+      [
+        "Homología",
+        "Secuencias relacionadas pueden inflar evaluación; separa familias/clústeres cuando procede."
+      ]
+    ],
+    "case": "Comparar representaciones proteicas sin inferir función clínica.",
+    "exercise": "Crea baseline de composición de aminoácidos y coseno.",
+    "starter": "import numpy as np\nseqs=[\"ACDE\",\"ACDD\",\"WWWW\"]\nalphabet=\"ACDEFGHIKLMNPQRSTVWY\"\n# TODO: frecuencia y coseno",
+    "solution": "def vec(s):return np.array([s.count(a)/len(s) for a in alphabet])\nq=vec(seqs[0])\nscores=[float(q@vec(s)/(np.linalg.norm(q)*np.linalg.norm(vec(s)))) for s in seqs]\nprint(scores)\nassert scores[1]>scores[2]",
+    "expected": "La secuencia 1 tiene mayor similitud que la 2; no es ESM real.",
+    "reading": {
+      "title": "ESM: repositorio de referencia",
+      "url": "https://github.com/facebookresearch/esm",
+      "task": "Revisa extracción de embeddings y licencias del modelo concreto."
+    },
+    "prompt": "Pide comparar pooling medio y representaciones por residuo.",
+    "extension": "Extrae embeddings de un modelo pequeño en Colab para secuencias UniProt revisadas.",
+    "resources": [
+      {
+        "title": "Bioinformatics Specialization — UC San Diego",
+        "url": "https://www.coursera.org/specializations/bioinformatics",
+        "modality": "Premium"
+      },
+      {
+        "title": "ESM · Referencia",
+        "url": "https://github.com/facebookresearch/esm",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "UniProt: proteínas revisadas",
+      "url": "https://www.uniprot.org/uniprotkb?query=reviewed%3Atrue"
+    },
+    "certifications": [
+      {
+        "title": "EMBL-EBI · formación científica",
+        "url": "https://www.ebi.ac.uk/training/",
+        "prep": "https://www.ebi.ac.uk/training/",
+        "kind": "Formación científica"
+      }
+    ]
+  },
+  {
+    "week": 46,
+    "title": "Predicción estructural",
+    "goal": "Domina AlphaFold, pLDDT, PAE, RMSD, incertidumbre. Análisis estructural.",
+    "concepts": [
+      [
+        "AlphaFold",
+        "Predice estructura proteica; no prueba función ni conformación única en todas condiciones."
+      ],
+      [
+        "pLDDT",
+        "Confianza local por residuo; no equivale a probabilidad clínica."
+      ],
+      [
+        "PAE",
+        "Estima error relativo de posicionamiento de pares de residuos, útil para dominios."
+      ],
+      [
+        "RMSD",
+        "Raíz de distancia cuadrática entre coordenadas alineadas; depende de correspondencia."
+      ]
+    ],
+    "case": "Interpretar confianza estructural sin sobreafirmar función.",
+    "exercise": "Resume pLDDT sintético y RMSD de coordenadas ya alineadas.",
+    "starter": "import numpy as np\nplddt=np.array([95,82,40,70])\na=np.array([[0.,0,0],[1,0,0]])\nb=np.array([[0.,0,0],[1,1,0]])\n# TODO: media, fracción baja (<50), RMSD",
+    "solution": "frac=float((plddt<50).mean())\nrmsd=float(np.sqrt(np.mean(np.sum((a-b)**2,axis=1))))\nprint(plddt.mean(),frac,rmsd)\nassert frac==.25 and np.isclose(rmsd,np.sqrt(.5))",
+    "expected": "Media 71.75; fracción 0.25; RMSD ≈0.707 unidades.",
+    "reading": {
+      "title": "AlphaFold Protein Structure Database",
+      "url": "https://alphafold.ebi.ac.uk/",
+      "task": "Revisa pLDDT/PAE del registro seleccionado y condiciones de uso."
+    },
+    "prompt": "Pide una interpretación que diferencie baja confianza y evidencia de desorden.",
+    "extension": "Consulta una proteína de UniProt en AlphaFold DB, registra confianza y regiones.",
+    "resources": [
+      {
+        "title": "AlphaFold DB · Free",
+        "url": "https://alphafold.ebi.ac.uk/",
+        "modality": "Free / Docs"
+      },
+      {
+        "title": "Bioinformatics Specialization — UC San Diego",
+        "url": "https://www.coursera.org/specializations/bioinformatics",
+        "modality": "Premium"
+      }
+    ],
+    "dataset": {
+      "title": "AlphaFold DB",
+      "url": "https://alphafold.ebi.ac.uk/"
+    },
+    "certifications": [
+      {
+        "title": "EMBL-EBI · formación científica",
+        "url": "https://www.ebi.ac.uk/training/",
+        "prep": "https://www.ebi.ac.uk/training/",
+        "kind": "Formación científica"
+      }
+    ]
+  },
+  {
+    "week": 47,
+    "title": "Molecular ML",
+    "goal": "Domina SMILES, RDKit, fingerprints, GNN, QSAR, ADMET, scaffold split. Predicción de propiedades.",
+    "concepts": [
+      [
+        "SMILES",
+        "Codifica grafos moleculares; diferentes cadenas pueden representar la misma molécula."
+      ],
+      [
+        "Fingerprints",
+        "Vectores de subestructuras; Tanimoto mide similitud de conjuntos/bits."
+      ],
+      [
+        "QSAR y ADMET",
+        "Modelos de propiedades requieren endpoints definidos, unidades y dominio de aplicabilidad."
+      ],
+      [
+        "Scaffold split",
+        "Separa familias estructurales para evaluar generalización fuera de análogos cercanos."
+      ]
+    ],
+    "case": "Diseñar baseline de predicción de solubilidad sin asesoría clínica.",
+    "exercise": "Calcula Tanimoto entre fingerprints binarios simulados.",
+    "starter": "a={1,3,5}; b={1,3,7}; c={8,9}\n# TODO: similitud Tanimoto",
+    "solution": "def tanimoto(x,y):return len(x&y)/len(x|y) if x|y else 1.0\nprint(tanimoto(a,b),tanimoto(a,c))\nassert tanimoto(a,b)==.5 and tanimoto(a,c)==0",
+    "expected": "0.5 y 0.0; bits ficticios, no propiedades reales.",
+    "reading": {
+      "title": "DeepChem: documentación",
+      "url": "https://deepchem.io/",
+      "task": "Revisa featurización, splitters y evaluación de regresión."
+    },
+    "prompt": "Pide comparar split aleatorio y scaffold split sin mirar test.",
+    "extension": "Usa ESOL con RDKit/DeepChem; reporta MAE/RMSE y scaffold split.",
+    "resources": [
+      {
+        "title": "Bioinformatics Specialization — UC San Diego",
+        "url": "https://www.coursera.org/specializations/bioinformatics",
+        "modality": "Premium"
+      },
+      {
+        "title": "DeepChem · Free",
+        "url": "https://deepchem.io/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "ESOL CSV",
+      "url": "https://raw.githubusercontent.com/deepchem/deepchem/master/datasets/delaney-processed.csv"
+    },
+    "certifications": [
+      {
+        "title": "EMBL-EBI · formación científica",
+        "url": "https://www.ebi.ac.uk/training/",
+        "prep": "https://www.ebi.ac.uk/training/",
+        "kind": "Formación científica"
+      }
+    ]
+  },
+  {
+    "week": 48,
+    "title": "Pipelines científicos",
+    "goal": "Domina Nextflow, nf-core, HPC, FAIR, privacidad, reproducibilidad. Biotechnology AI.",
+    "concepts": [
+      [
+        "Nextflow",
+        "Orquesta procesos y canales con perfiles de ejecución; fija versiones."
+      ],
+      [
+        "nf-core",
+        "Pipelines comunitarios con estándares, documentación y contenedores."
+      ],
+      [
+        "FAIR",
+        "Datos y metadatos localizables, accesibles bajo condiciones, interoperables y reutilizables."
+      ],
+      [
+        "Privacidad",
+        "El acceso a datos sensibles debe controlarse; FAIR no significa abierto incondicionalmente."
+      ]
+    ],
+    "case": "Construir un workflow científico trazable y reproducible.",
+    "exercise": "Genera manifiesto con hashes de entradas y salida de pipeline sintético.",
+    "starter": "import hashlib,json\ninput_data=\"ACGT\\n\"\nparams={\"k\":2,\"version\":\"demo-1\"}\n# TODO: hash reproducible y conteo de k-mers",
+    "solution": "def sha(s):return hashlib.sha256(s.encode()).hexdigest()\nseq=input_data.strip();out=[seq[i:i+params[\"k\"]] for i in range(len(seq)-params[\"k\"]+1)]\nmanifest={\"input_sha256\":sha(input_data),\"params\":params,\"output_sha256\":sha(json.dumps(out))}\nprint(manifest,out)\nassert out==[\"AC\",\"CG\",\"GT\"]",
+    "expected": "Tres k-mers y hashes reproducibles.",
+    "reading": {
+      "title": "Nextflow Training",
+      "url": "https://training.nextflow.io/latest/",
+      "task": "Revisa procesos, canales y perfiles; anota versión y contenedor."
+    },
+    "prompt": "Pide un workflow con entradas validadas, recursos limitados y outputs reproducibles.",
+    "extension": "Entrega Biotechnology AI con pipeline Nextflow local o Galaxy, manifiestos y README.",
+    "resources": [
+      {
+        "title": "Bioinformatics Specialization — UC San Diego",
+        "url": "https://www.coursera.org/specializations/bioinformatics",
+        "modality": "Premium"
+      },
+      {
+        "title": "Nextflow · Free",
+        "url": "https://training.nextflow.io/",
+        "modality": "Free / Docs"
+      },
+      {
+        "title": "Nextflow Training",
+        "url": "https://training.nextflow.io/latest/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "UniProt: proteínas revisadas",
+      "url": "https://www.uniprot.org/uniprotkb?query=reviewed%3Atrue"
+    },
+    "certifications": [
+      {
+        "title": "EMBL-EBI · formación científica",
+        "url": "https://www.ebi.ac.uk/training/",
+        "prep": "https://www.ebi.ac.uk/training/",
+        "kind": "Formación científica"
+      }
+    ]
+  }
+]

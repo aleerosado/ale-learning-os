@@ -1,0 +1,657 @@
+[
+  {
+    "week": 23,
+    "title": "APIs y modelos abiertos",
+    "goal": "Domina SDK, streaming, async, retries, Ollama, vLLM, licencias. API LLM.",
+    "concepts": [
+      [
+        "SDK",
+        "Cliente encapsula llamadas autenticadas; secretos quedan en backend o variables locales."
+      ],
+      [
+        "Streaming",
+        "Entrega fragmentos progresivos; separa primera respuesta y finalización."
+      ],
+      [
+        "Retry",
+        "Reintenta fallos transitorios con backoff y límite; no reintentes indiscriminadamente."
+      ],
+      [
+        "Licencia",
+        "Que los pesos sean accesibles no implica permiso comercial irrestricto."
+      ]
+    ],
+    "case": "Crear cliente resiliente de LLM para el agente científico.",
+    "exercise": "Simula fallos transitorios y éxito; sin red, credenciales ni cobros.",
+    "starter": "attempts=[]\ndef fake_call():\n    attempts.append(1)\n    if len(attempts)<3: raise TimeoutError(\"temporary\")\n    return \"ok\"\n# TODO: máximo 3 intentos",
+    "solution": "def retry(call,limit):\n    for i in range(limit):\n        try: return call()\n        except TimeoutError:\n            if i==limit-1: raise\nprint(retry(fake_call,3),len(attempts))\nassert len(attempts)==3",
+    "expected": "ok, 3 intentos; añade backoff real solo en integración.",
+    "reading": {
+      "title": "LLM Zoomcamp",
+      "url": "https://github.com/DataTalksClub/llm-zoomcamp",
+      "task": "Revisa integración con LLM y alternativas locales; verifica licencias."
+    },
+    "prompt": "Pide diseñar un cliente con timeout, idempotencia y redacción de logs.",
+    "extension": "Implementa con un SDK u Ollama local; registra TTFT y finalización sin publicar claves.",
+    "resources": [
+      {
+        "title": "AI Engineer Core Track — Ed Donner",
+        "url": "https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "LLM Zoomcamp",
+        "url": "https://github.com/DataTalksClub/llm-zoomcamp",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "PubMed Central Open Access",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    },
+    "certifications": [
+      {
+        "title": "Azure AI Apps and Agents Developer Associate · AI-103",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/",
+        "prep": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Databricks Generative AI Engineer Associate",
+        "url": "https://www.databricks.com/learn/certification/genai-engineer-associate",
+        "prep": "https://www.databricks.com/learn/training/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 24,
+    "title": "Embeddings y vector DB",
+    "goal": "Domina Dense/sparse, pgvector, Qdrant, HNSW, filtros. Índice vectorial.",
+    "concepts": [
+      [
+        "Dense",
+        "Vectores continuos capturan similitud semántica aprendida."
+      ],
+      [
+        "Sparse",
+        "Representación dispersa conserva señal léxica exacta."
+      ],
+      [
+        "HNSW",
+        "Índice aproximado de vecinos; intercambia memoria, recall y latencia."
+      ],
+      [
+        "Filtros",
+        "Restringen metadatos autorizados antes de devolver resultados; no sustituyen permisos."
+      ]
+    ],
+    "case": "Buscar evidencia por especie y contexto de experimento.",
+    "exercise": "Implementa búsqueda coseno con filtro de especie en un mini índice.",
+    "starter": "import numpy as np\nrows=[(\"p1\",\"rat\",[1.,0]),(\"p2\",\"human\",[.99,.1]),(\"p3\",\"rat\",[0,1.])]\nq=np.array([1.,0])\n# TODO: filtrar rat y ordenar",
+    "solution": "def cosine(v):\n    v=np.array(v); return q@v/(np.linalg.norm(q)*np.linalg.norm(v))\nrank=sorted(((id,cosine(v)) for id,s,v in rows if s==\"rat\"),key=lambda x:-x[1])\nprint(rank)\nassert [x[0] for x in rank]==[\"p1\",\"p3\"]",
+    "expected": "p1 antes de p3; p2 queda fuera.",
+    "reading": {
+      "title": "Qdrant: documentación",
+      "url": "https://qdrant.tech/documentation/",
+      "task": "Compara búsqueda exacta, aproximada y filtrado."
+    },
+    "prompt": "Solicita un diseño de metadatos y control de acceso previo a retrieval.",
+    "extension": "Crea colección Qdrant local o pgvector en entorno aislado, no en Neon production.",
+    "resources": [
+      {
+        "title": "AI Engineer Core Track — Ed Donner",
+        "url": "https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "Qdrant · Docs",
+        "url": "https://qdrant.tech/documentation/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "PubMed Central Open Access",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    },
+    "certifications": [
+      {
+        "title": "Azure AI Apps and Agents Developer Associate · AI-103",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/",
+        "prep": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Databricks Generative AI Engineer Associate",
+        "url": "https://www.databricks.com/learn/certification/genai-engineer-associate",
+        "prep": "https://www.databricks.com/learn/training/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 25,
+    "title": "RAG básico",
+    "goal": "Domina Carga, chunking, indexing, retrieval, citas. RAG de papers.",
+    "concepts": [
+      [
+        "Chunking",
+        "Divide documentos en fragmentos con límites y metadatos; overlap puede duplicar información."
+      ],
+      [
+        "Indexación",
+        "Asocia contenido con embeddings e identificadores de origen."
+      ],
+      [
+        "Retrieval",
+        "Recupera fragmentos relevantes; top-k excesivo puede añadir ruido."
+      ],
+      [
+        "Citas",
+        "Respuesta incluye origen verificable; si no hay soporte debe abstenerse."
+      ]
+    ],
+    "case": "RAG de literatura científica con enlaces de origen.",
+    "exercise": "Implementa retrieval léxico mínimo y respuesta extractiva citada.",
+    "starter": "docs={\"p1\":\"rna expression changes\",\"p2\":\"protein folding structure\",\"p3\":\"rna sequence alignment\"}\nquery=\"rna expression\"\n# TODO: top-1 y cita",
+    "solution": "def words(s): return set(s.split())\nrank=sorted(docs,key=lambda k:len(words(query)&words(docs[k])),reverse=True)\nbest=rank[0]\nanswer=f\"{docs[best]} [{best}]\" if words(query)&words(docs[best]) else \"Sin evidencia\"\nprint(answer)\nassert best==\"p1\" and \"[p1]\" in answer",
+    "expected": "rna expression changes [p1]; simulación extractiva.",
+    "reading": {
+      "title": "LLM Zoomcamp",
+      "url": "https://github.com/DataTalksClub/llm-zoomcamp",
+      "task": "Revisa ingestión, retrieval y evaluación con fuente."
+    },
+    "prompt": "Pide una respuesta que cite identificadores y se abstenga sin evidencia.",
+    "extension": "Indexa 10 abstracts públicos con DOI/PMID; registra chunk size y fuente.",
+    "resources": [
+      {
+        "title": "AI Engineer Core Track — Ed Donner",
+        "url": "https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "LLM Zoomcamp · Free",
+        "url": "https://github.com/DataTalksClub/llm-zoomcamp",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "PubMed Central Open Access",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    },
+    "certifications": [
+      {
+        "title": "Azure AI Apps and Agents Developer Associate · AI-103",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/",
+        "prep": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Databricks Generative AI Engineer Associate",
+        "url": "https://www.databricks.com/learn/certification/genai-engineer-associate",
+        "prep": "https://www.databricks.com/learn/training/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 26,
+    "title": "RAG avanzado",
+    "goal": "Domina BM25, hybrid, reranking, Recall@K, MRR, faithfulness. Evaluación RAG.",
+    "concepts": [
+      [
+        "BM25",
+        "Ranking léxico pondera términos raros, frecuencia y longitud de documento."
+      ],
+      [
+        "Hybrid",
+        "Combina recuperación léxica y vectorial para complementar sus errores."
+      ],
+      [
+        "Reranking",
+        "Reordena candidatos con modelo más costoso después de retrieval."
+      ],
+      [
+        "Recall@K y MRR",
+        "Recall mide recuperados relevantes; MRR usa inverso de posición del primer relevante."
+      ]
+    ],
+    "case": "Medir recuperación de evidencia y distinguirla de calidad generativa.",
+    "exercise": "Calcula Recall@2 y MRR de dos consultas.",
+    "starter": "rankings=[[\"a\",\"b\",\"c\"],[\"d\",\"e\",\"f\"]]\nrelevant=[{\"b\",\"c\"},{\"d\"}]\n# TODO: recall@2 y reciprocal rank",
+    "solution": "def recall(r,g,k): return len(set(r[:k])&g)/len(g)\ndef rr(r,g): return next((1/(i+1) for i,x in enumerate(r) if x in g),0)\nr=sum(recall(x,g,2) for x,g in zip(rankings,relevant))/2\nm=sum(rr(x,g) for x,g in zip(rankings,relevant))/2\nprint(r,m)\nassert r==.75 and m==.75",
+    "expected": "Recall@2=0.75 y MRR=0.75.",
+    "reading": {
+      "title": "RAGAS: documentación",
+      "url": "https://docs.ragas.io/",
+      "task": "Distingue métricas de contexto, relevancia y faithfulness; contrasta con etiquetas humanas."
+    },
+    "prompt": "Pide ejemplos de respuestas fieles pero incompletas y viceversa.",
+    "extension": "Compara dense y hybrid en un golden dataset de 20 consultas; mide recuperación y citas.",
+    "resources": [
+      {
+        "title": "AI Engineer Core Track — Ed Donner",
+        "url": "https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "RAGAS · Docs",
+        "url": "https://docs.ragas.io/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "PubMed Central Open Access",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    },
+    "certifications": [
+      {
+        "title": "Azure AI Apps and Agents Developer Associate · AI-103",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/",
+        "prep": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Databricks Generative AI Engineer Associate",
+        "url": "https://www.databricks.com/learn/certification/genai-engineer-associate",
+        "prep": "https://www.databricks.com/learn/training/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 27,
+    "title": "Fine-tuning",
+    "goal": "Domina SFT, LoRA, QLoRA, PEFT, DPO/RLHF fundamentos. Adaptación LoRA.",
+    "concepts": [
+      [
+        "SFT",
+        "Ajusta modelo con pares supervisados instrucción-respuesta."
+      ],
+      [
+        "LoRA",
+        "Añade actualización de bajo rango a matrices congeladas; reduce parámetros entrenables."
+      ],
+      [
+        "QLoRA",
+        "Mantiene base cuantizada y entrena adaptadores; el soporte depende del hardware."
+      ],
+      [
+        "DPO/RLHF",
+        "Métodos de alineación por preferencias; no sustituyen evaluación factual."
+      ]
+    ],
+    "case": "Adaptar modelos a extracción estructurada sin exponer información privada.",
+    "exercise": "Simula actualización LoRA W+B@A y cuenta parámetros.",
+    "starter": "import numpy as np\nW=np.eye(4)\nA=np.ones((1,4))*.1\nB=np.ones((4,1))*.2\n# TODO: actualizar sin tocar W",
+    "solution": "before=W.copy()\nadapted=W+B@A\nprint(adapted[0],A.size+B.size,W.size)\nassert np.array_equal(W,before) and np.linalg.matrix_rank(B@A)==1",
+    "expected": "8 parámetros adaptadores frente a 16 de W; actualización de rango 1.",
+    "reading": {
+      "title": "Hugging Face PEFT",
+      "url": "https://huggingface.co/docs/peft/",
+      "task": "Revisa LoRA config, parámetros y limitaciones del hardware."
+    },
+    "prompt": "Solicita comparar SFT completo y LoRA con presupuesto fijo y split independiente.",
+    "extension": "Entrena un adaptador pequeño con datos públicos/sintéticos en Colab si hay GPU; no requiere pago.",
+    "resources": [
+      {
+        "title": "AI Engineer Core Track — Ed Donner",
+        "url": "https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "Hugging Face PEFT · Free",
+        "url": "https://huggingface.co/docs/peft/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "Datos sintéticos (crear en el notebook)",
+      "url": ""
+    },
+    "certifications": [
+      {
+        "title": "Azure AI Apps and Agents Developer Associate · AI-103",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/",
+        "prep": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Databricks Generative AI Engineer Associate",
+        "url": "https://www.databricks.com/learn/certification/genai-engineer-associate",
+        "prep": "https://www.databricks.com/learn/training/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 28,
+    "title": "Inferencia",
+    "goal": "Domina Cuantización, batching, KV cache, throughput, costos. Benchmark inferencia.",
+    "concepts": [
+      [
+        "Cuantización",
+        "Reduce precisión de pesos; puede bajar memoria pero depende de kernels y calidad."
+      ],
+      [
+        "Batching",
+        "Agrupa solicitudes para throughput; puede aumentar espera individual."
+      ],
+      [
+        "KV cache",
+        "Reutiliza keys y values de tokens anteriores; consume memoria proporcional al contexto."
+      ],
+      [
+        "TTFT y throughput",
+        "Tiempo al primer token y tokens por segundo miden aspectos distintos de experiencia."
+      ]
+    ],
+    "case": "Estimar recursos para un asistente científico.",
+    "exercise": "Calcula memoria teórica de pesos y throughput en ejecuciones simuladas.",
+    "starter": "params=1_000_000_000\nbits=[16,8,4]\nruns=[(100,5),(120,6)]\n# TODO: GB decimales y tokens/s",
+    "solution": "gb=[params*b/8/1e9 for b in bits]\nrates=[n/t for n,t in runs]\nprint(gb,rates)\nassert gb==[2.,1.,.5] and rates==[20.,20.]",
+    "expected": "2,1,0.5 GB de pesos; no incluye KV cache, overhead ni activaciones.",
+    "reading": {
+      "title": "Hugging Face LLM course",
+      "url": "https://huggingface.co/learn/llm-course/",
+      "task": "Contrasta inferencia, modelos y cuantización; registra versión y hardware."
+    },
+    "prompt": "Pide estimar memoria diferenciando pesos, activaciones y KV cache.",
+    "extension": "Benchmark local de un modelo pequeño con dos longitudes de contexto; reporta TTFT, p95 y calidad.",
+    "resources": [
+      {
+        "title": "AI Engineer Core Track — Ed Donner",
+        "url": "https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "Hugging Face LLM · Free",
+        "url": "https://huggingface.co/learn/llm-course/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "TinyStories",
+      "url": "https://huggingface.co/datasets/roneneldan/TinyStories"
+    },
+    "certifications": [
+      {
+        "title": "Azure AI Apps and Agents Developer Associate · AI-103",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/",
+        "prep": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Databricks Generative AI Engineer Associate",
+        "url": "https://www.databricks.com/learn/certification/genai-engineer-associate",
+        "prep": "https://www.databricks.com/learn/training/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 29,
+    "title": "Agentes",
+    "goal": "Domina Tool calling, planificación, estado, límites. Agente con herramientas.",
+    "concepts": [
+      [
+        "Tool calling",
+        "El modelo propone una llamada estructurada; el ejecutor valida y autoriza."
+      ],
+      [
+        "Estado",
+        "Registra avances, entradas y resultados; no guarda secretos sin necesidad."
+      ],
+      [
+        "Planificación",
+        "Divide tareas en pasos con objetivos revisables y límites de ejecución."
+      ],
+      [
+        "Límite",
+        "Máximo de pasos, timeout y presupuesto reducen bucles y efectos no deseados."
+      ]
+    ],
+    "case": "Consultar metadatos científicos desde herramientas de lectura.",
+    "exercise": "Implementa dispatcher local con allowlist y validación de entrada.",
+    "starter": "def lookup(pmid): return {\"id\":pmid,\"title\":\"synthetic\"}\ncalls=[(\"lookup\",[\"123\"]),(\"delete\",[\"123\"]),(\"lookup\",[123])]\n# TODO: permitir solo strings numéricos",
+    "solution": "def dispatch(name,args):\n    if name!=\"lookup\" or len(args)!=1 or not isinstance(args[0],str) or not args[0].isdigit(): return \"rejected\"\n    return lookup(args[0])\nout=[dispatch(n,a) for n,a in calls]\nprint(out)\nassert out[1:]==[\"rejected\",\"rejected\"]",
+    "expected": "Una lectura, dos rechazos; no llama herramientas reales.",
+    "reading": {
+      "title": "Hugging Face Agents course",
+      "url": "https://huggingface.co/learn/agents-course/",
+      "task": "Estudia herramientas, agent loop y validación de acciones."
+    },
+    "prompt": "Pide un contrato de herramientas con validación, autorización y límite de pasos.",
+    "extension": "Implementa una herramienta de búsqueda pública de solo lectura con timeout.",
+    "resources": [
+      {
+        "title": "AI Engineer Agentic Track — Ed Donner",
+        "url": "https://www.udemy.com/course/the-complete-agentic-ai-engineering-course/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "Hugging Face Agents course",
+        "url": "https://huggingface.co/learn/agents-course/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "PubMed Central Open Access",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    },
+    "certifications": [
+      {
+        "title": "Azure AI Apps and Agents Developer Associate · AI-103",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/",
+        "prep": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Databricks Generative AI Engineer Associate",
+        "url": "https://www.databricks.com/learn/certification/genai-engineer-associate",
+        "prep": "https://www.databricks.com/learn/training/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 30,
+    "title": "Workflows",
+    "goal": "Domina Routing, parallelization, supervisor, handoffs, human-in-loop. Workflow con aprobación.",
+    "concepts": [
+      [
+        "Routing",
+        "Selecciona rama de workflow según intención y reglas."
+      ],
+      [
+        "Parallelization",
+        "Tareas independientes pueden ejecutarse simultáneamente; controla concurrencia."
+      ],
+      [
+        "Supervisor",
+        "Coordina agentes con responsabilidades y estados explícitos."
+      ],
+      [
+        "Human-in-loop",
+        "Acciones sensibles requieren aprobación humana antes de ejecutarse."
+      ]
+    ],
+    "case": "Flujo de búsqueda y revisión de evidencia con aprobación.",
+    "exercise": "Simula ruteo a lectura, revisión o espera de aprobación.",
+    "starter": "tasks=[(\"search\",False),(\"publish\",False),(\"publish\",True),(\"unknown\",True)]\n# TODO: ruteo por tipo y aprobación",
+    "solution": "def route(t,approved):\n    if t==\"search\": return \"read\"\n    if t==\"publish\": return \"reviewed\" if approved else \"await_approval\"\n    return \"reject\"\nout=[route(*t) for t in tasks]\nprint(out)\nassert out==[\"read\",\"await_approval\",\"reviewed\",\"reject\"]",
+    "expected": "Publicación se detiene sin aprobación; no publica nada.",
+    "reading": {
+      "title": "LangChain Academy",
+      "url": "https://academy.langchain.com/",
+      "task": "Compara routing, supervisor y persistence; identifica efectos secundarios."
+    },
+    "prompt": "Pide un diagrama de estados con rama humana y manejo de fallos.",
+    "extension": "Replica con un grafo LangGraph persistente y herramientas simuladas.",
+    "resources": [
+      {
+        "title": "AI Engineer Agentic Track — Ed Donner",
+        "url": "https://www.udemy.com/course/the-complete-agentic-ai-engineering-course/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "LangChain Academy · Free",
+        "url": "https://academy.langchain.com/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "PubMed Central Open Access",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    },
+    "certifications": [
+      {
+        "title": "Azure AI Apps and Agents Developer Associate · AI-103",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/",
+        "prep": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Databricks Generative AI Engineer Associate",
+        "url": "https://www.databricks.com/learn/certification/genai-engineer-associate",
+        "prep": "https://www.databricks.com/learn/training/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 31,
+    "title": "MCP e integración",
+    "goal": "Domina Hosts, clients, servers, transports, FastAPI, resiliencia. Servidor MCP.",
+    "concepts": [
+      [
+        "Host",
+        "Aplicación que coordina el acceso a servicios MCP."
+      ],
+      [
+        "Client",
+        "Mantiene conexión y negociación con un servidor en nombre del host."
+      ],
+      [
+        "Server",
+        "Expone herramientas, recursos o prompts según capacidades; no concede autorización automáticamente."
+      ],
+      [
+        "Transport",
+        "Define comunicación, por ejemplo stdio o Streamable HTTP; valida identidad y permisos."
+      ]
+    ],
+    "case": "Exponer consulta bibliográfica de solo lectura.",
+    "exercise": "Simula JSON-RPC de una herramienta, validando método y parámetros.",
+    "starter": "requests=[{\"id\":1,\"method\":\"lookup\",\"params\":{\"pmid\":\"123\"}},{\"id\":2,\"method\":\"delete\",\"params\":{}},{\"id\":3,\"method\":\"lookup\",\"params\":{\"pmid\":12}}]\n# TODO: dispatcher JSON-RPC ilustrativo",
+    "solution": "def handle(r):\n    p=r.get(\"params\",{})\n    if r[\"method\"]!=\"lookup\": return {\"id\":r[\"id\"],\"error\":{\"code\":-32601}}\n    if not isinstance(p.get(\"pmid\"),str) or not p[\"pmid\"].isdigit(): return {\"id\":r[\"id\"],\"error\":{\"code\":-32602}}\n    return {\"id\":r[\"id\"],\"result\":{\"pmid\":p[\"pmid\"]}}\nout=[handle(r) for r in requests]\nprint(out)\nassert \"result\" in out[0] and all(\"error\" in x for x in out[1:])",
+    "expected": "Una respuesta y dos errores; demostración RPC, no servidor MCP compatible.",
+    "reading": {
+      "title": "Model Context Protocol: documentación",
+      "url": "https://modelcontextprotocol.io/introduction",
+      "task": "Revisa arquitectura y especificación de transporte vigente."
+    },
+    "prompt": "Pide especificar un servidor read-only, no un proxy de comandos arbitrarios.",
+    "extension": "Implementa herramienta con SDK MCP oficial, prueba con inspector local y permisos mínimos.",
+    "resources": [
+      {
+        "title": "AI Engineer Agentic Track — Ed Donner",
+        "url": "https://www.udemy.com/course/the-complete-agentic-ai-engineering-course/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "Hugging Face MCP · Free",
+        "url": "https://huggingface.co/learn/mcp-course/",
+        "modality": "Free / Docs"
+      },
+      {
+        "title": "Model Context Protocol: documentación",
+        "url": "https://modelcontextprotocol.io/introduction",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "PubMed Central Open Access",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    },
+    "certifications": [
+      {
+        "title": "Azure AI Apps and Agents Developer Associate · AI-103",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/",
+        "prep": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Databricks Generative AI Engineer Associate",
+        "url": "https://www.databricks.com/learn/certification/genai-engineer-associate",
+        "prep": "https://www.databricks.com/learn/training/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 32,
+    "title": "Proyecto RAG y agentes",
+    "goal": "Domina PubMed, fuentes verificables, evaluación, seguridad. BioResearch Agent + AI-103.",
+    "concepts": [
+      [
+        "Proveniencia",
+        "Fuente, identificador y fecha permiten auditar respuesta científica."
+      ],
+      [
+        "Orquestación",
+        "Combina recuperación, verificación y síntesis con estado explícito."
+      ],
+      [
+        "Evaluación",
+        "Mide citas, retrieval, abstención y fallos antes de abrir acceso."
+      ],
+      [
+        "Seguridad",
+        "Aísla datos recuperados como no confiables; aplica autorización fuera del modelo."
+      ]
+    ],
+    "case": "Entregable BioResearch Agent con fuentes públicas verificadas.",
+    "exercise": "Simula agente retrieve→verify→answer con abstención.",
+    "starter": "papers={\"p1\":\"RNA expression increased in vitro\",\"p2\":\"protein binding observed\"}\nqueries=[\"rna\",\"clinical cure\"]\n# TODO: recuperación y cita",
+    "solution": "def answer(q):\n    hits=[(k,v) for k,v in papers.items() if q.lower() in v.lower()]\n    return f\"{hits[0][1]} [{hits[0][0]}]\" if hits else \"Sin evidencia\"\nout=[answer(q) for q in queries]\nprint(out)\nassert \"[p1]\" in out[0] and out[1]==\"Sin evidencia\"",
+    "expected": "Respuesta citada para RNA y abstención para ausencia de evidencia.",
+    "reading": {
+      "title": "Hugging Face Agents course",
+      "url": "https://huggingface.co/learn/agents-course/",
+      "task": "Diseña contrato de pruebas de herramienta, citas y abstención."
+    },
+    "prompt": "Pide pruebas adversariales de inyección indirecta y ausencia de citas.",
+    "extension": "Entrega README, diagrama, 20 consultas golden, métricas, demo local y límites.",
+    "resources": [
+      {
+        "title": "AI Engineer Agentic Track — Ed Donner",
+        "url": "https://www.udemy.com/course/the-complete-agentic-ai-engineering-course/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "Hugging Face Agents · Free",
+        "url": "https://huggingface.co/learn/agents-course/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "PubMed Central Open Access",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    },
+    "certifications": [
+      {
+        "title": "Azure AI Apps and Agents Developer Associate · AI-103",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/",
+        "prep": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Databricks Generative AI Engineer Associate",
+        "url": "https://www.databricks.com/learn/certification/genai-engineer-associate",
+        "prep": "https://www.databricks.com/learn/training/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  }
+]

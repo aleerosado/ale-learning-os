@@ -1,0 +1,407 @@
+[
+  {
+    "week": 33,
+    "title": "Experiment tracking",
+    "goal": "Domina MLflow, DVC, lineage, registry, rollback. Registro de experimentos.",
+    "concepts": [
+      [
+        "Experimento",
+        "Una ejecución registra parámetros, métricas y artefactos con identificador."
+      ],
+      [
+        "Lineage",
+        "Relaciona modelo, datos, código y entorno para reconstruir resultados."
+      ],
+      [
+        "Registry",
+        "Versiona modelos y su estado de promoción; requiere criterios explícitos."
+      ],
+      [
+        "Rollback",
+        "Retorna a versión conocida y compatible, sin sobrescribir evidencia histórica."
+      ]
+    ],
+    "case": "Trazabilidad de modelos biomédicos experimentales.",
+    "exercise": "Simula registro y selección por métrica de validación.",
+    "starter": "runs=[{\"id\":\"r1\",\"val\":.76,\"data\":\"v1\",\"code\":\"a\"},{\"id\":\"r2\",\"val\":.81,\"data\":\"v1\",\"code\":\"b\"}]\n# TODO: elegir mejor y registrar lineage",
+    "solution": "best=max(runs,key=lambda r:r[\"val\"])\nmanifest={k:best[k] for k in (\"id\",\"data\",\"code\",\"val\")}\nprint(manifest)\nassert manifest[\"id\"]==\"r2\"",
+    "expected": "r2 con datos v1 y código b. Sin conexión a registry.",
+    "reading": {
+      "title": "MLflow: documentación",
+      "url": "https://mlflow.org/docs/latest/",
+      "task": "Identifica tracking, artefactos y registry."
+    },
+    "prompt": "Pide un manifiesto de reproducibilidad con datos, commit y ambiente.",
+    "extension": "Registra dos experimentos en MLflow local y exporta métricas y parámetros.",
+    "resources": [
+      {
+        "title": "MLOps Zero to Hero",
+        "url": "https://www.udemy.com/course/mlops-zero-to-hero/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "MLOps Zoomcamp · Free",
+        "url": "https://github.com/DataTalksClub/mlops-zoomcamp",
+        "modality": "Free / Docs"
+      },
+      {
+        "title": "MLflow: documentación",
+        "url": "https://mlflow.org/docs/latest/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "Wisconsin Breast Cancer",
+      "url": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic"
+    },
+    "certifications": [
+      {
+        "title": "AWS Machine Learning Engineer Associate",
+        "url": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
+        "prep": "https://skillbuilder.aws/",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Azure Machine Learning Operations Engineer Associate · AI-300",
+        "url": "https://learn.microsoft.com/credentials/certifications/exams/ai-300",
+        "prep": "https://learn.microsoft.com/en-us/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 34,
+    "title": "Model serving",
+    "goal": "Domina FastAPI, BentoML, KServe, GPU scheduling, autoscaling. Servicio de inferencia.",
+    "concepts": [
+      [
+        "Serving",
+        "Expone inferencia mediante contrato de entrada/salida y versión de modelo."
+      ],
+      [
+        "Health/readiness",
+        "Distingue proceso vivo de capacidad real de responder."
+      ],
+      [
+        "Autoscaling",
+        "Ajusta réplicas con señales de carga y límites de recursos."
+      ],
+      [
+        "Canary",
+        "Envía fracción controlada de tráfico a versión candidata y define rollback."
+      ]
+    ],
+    "case": "Diseñar endpoint de inferencia de investigación, sin uso clínico.",
+    "exercise": "Prueba contrato local de una función de inferencia ficticia.",
+    "starter": "requests=[{\"features\":[1.,2.]},{\"features\":[1.]},{\"features\":[\"x\",2]}]\n# TODO: validar dos números finitos",
+    "solution": "import math\ndef infer(req):\n    x=req.get(\"features\")\n    if not isinstance(x,list) or len(x)!=2 or any(type(v) not in (int,float) or not math.isfinite(v) for v in x): return {\"status\":400}\n    return {\"status\":200,\"score\":sum(x)/2,\"version\":\"demo-v1\"}\nout=[infer(r) for r in requests]\nprint(out)\nassert [x[\"status\"] for x in out]==[200,400,400]",
+    "expected": "200, 400, 400; score ilustrativo no diagnóstico.",
+    "reading": {
+      "title": "FastAPI: tutorial",
+      "url": "https://fastapi.tiangolo.com/tutorial/",
+      "task": "Revisa modelos de entrada, errores y rutas de health."
+    },
+    "prompt": "Pide un contrato API con timeout, métricas y versionado.",
+    "extension": "Empaqueta endpoint local con FastAPI/Pydantic, tests y readiness; sin exponer datos reales.",
+    "resources": [
+      {
+        "title": "MLOps Zero to Hero",
+        "url": "https://www.udemy.com/course/mlops-zero-to-hero/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "Made With ML · Free",
+        "url": "https://madewithml.com/",
+        "modality": "Free / Docs"
+      },
+      {
+        "title": "FastAPI: tutorial",
+        "url": "https://fastapi.tiangolo.com/tutorial/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "Wisconsin Breast Cancer",
+      "url": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic"
+    },
+    "certifications": [
+      {
+        "title": "AWS Machine Learning Engineer Associate",
+        "url": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
+        "prep": "https://skillbuilder.aws/",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Azure Machine Learning Operations Engineer Associate · AI-300",
+        "url": "https://learn.microsoft.com/credentials/certifications/exams/ai-300",
+        "prep": "https://learn.microsoft.com/en-us/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 35,
+    "title": "Pipelines",
+    "goal": "Domina CI/CD/CT, quality gates, reproducibilidad, Databricks. Pipeline automatizado.",
+    "concepts": [
+      [
+        "CI",
+        "Valida código y contratos en cada cambio."
+      ],
+      [
+        "CD",
+        "Promueve artefactos aprobados a un entorno; no equivale a entrenar modelos."
+      ],
+      [
+        "CT",
+        "Reentrena con datos o señales autorizados; exige evaluación posterior."
+      ],
+      [
+        "Quality gate",
+        "Impide promoción si fallan seguridad, métricas, pruebas o aprobación."
+      ]
+    ],
+    "case": "Automatizar promoción segura de un modelo de investigación.",
+    "exercise": "Simula quality gate que obliga rama, entorno y tests.",
+    "starter": "candidates=[(\"develop\",\"preview\",True,.82),(\"main\",\"production\",True,.99),(\"develop\",\"preview\",False,.90)]\n# TODO: gate de desarrollo",
+    "solution": "def gate(branch,env,tests,f1):\n    return branch==\"develop\" and env==\"preview\" and tests and f1>=.8\nout=[gate(*x) for x in candidates]\nprint(out)\nassert out==[True,False,False]",
+    "expected": "Solo candidato de Preview válido.",
+    "reading": {
+      "title": "MLOps Zoomcamp",
+      "url": "https://github.com/DataTalksClub/mlops-zoomcamp",
+      "task": "Identifica orquestación, tests y deploy; diseña gate reproducible."
+    },
+    "prompt": "Solicita workflow mínimo sin secretos, con ramas protegidas y rollback.",
+    "extension": "Crea pipeline local o GitHub Actions en repo de laboratorio; no modifica Ale OS ni producción.",
+    "resources": [
+      {
+        "title": "MLOps Zero to Hero",
+        "url": "https://www.udemy.com/course/mlops-zero-to-hero/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "MLOps Zoomcamp · Free",
+        "url": "https://github.com/DataTalksClub/mlops-zoomcamp",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "Wisconsin Breast Cancer",
+      "url": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic"
+    },
+    "certifications": [
+      {
+        "title": "AWS Machine Learning Engineer Associate",
+        "url": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
+        "prep": "https://skillbuilder.aws/",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Azure Machine Learning Operations Engineer Associate · AI-300",
+        "url": "https://learn.microsoft.com/credentials/certifications/exams/ai-300",
+        "prep": "https://learn.microsoft.com/en-us/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 36,
+    "title": "Monitoring",
+    "goal": "Domina Drift, data quality, métricas, alertas. Dashboard de drift.",
+    "concepts": [
+      [
+        "Data drift",
+        "Cambio de distribución de entradas respecto a referencia."
+      ],
+      [
+        "Concept drift",
+        "Cambio en relación entradas/objetivo; requiere etiquetas o proxy fiable."
+      ],
+      [
+        "Data quality",
+        "Verifica tipos, rangos, ausencias y categorías antes de inferir."
+      ],
+      [
+        "Alertas",
+        "Umbrales con ventana, volumen mínimo, severidad y procedimiento de respuesta."
+      ]
+    ],
+    "case": "Detectar cambios en mediciones sintéticas de laboratorio.",
+    "exercise": "Compara medias, proporción de nulos y regla de alerta.",
+    "starter": "import statistics as st\nref=[1,2,3,4,5]\nnow=[3,4,5,6,None]\n# TODO: diferencia de media y nulos",
+    "solution": "x=[v for v in now if v is not None]\nshift=abs(st.mean(x)-st.mean(ref))\nmissing=(len(now)-len(x))/len(now)\nalert=shift>1 or missing>.1\nprint(shift,missing,alert)\nassert alert",
+    "expected": "Diferencia 1.5; nulos 20%; alerta verdadera. No prueba concept drift.",
+    "reading": {
+      "title": "Evidently: documentación",
+      "url": "https://docs.evidentlyai.com/",
+      "task": "Examina reportes de drift y calidad; documenta falsos positivos."
+    },
+    "prompt": "Pide una alerta con volumen mínimo y plan de triage.",
+    "extension": "Genera un reporte Evidently con dos ventanas de datos públicos o sintéticos.",
+    "resources": [
+      {
+        "title": "Evidently · Docs",
+        "url": "https://docs.evidentlyai.com/",
+        "modality": "Free / Docs"
+      },
+      {
+        "title": "MLOps Zero to Hero",
+        "url": "https://www.udemy.com/course/mlops-zero-to-hero/",
+        "modality": "Udemy"
+      }
+    ],
+    "dataset": {
+      "title": "Wisconsin Breast Cancer",
+      "url": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic"
+    },
+    "certifications": [
+      {
+        "title": "AWS Machine Learning Engineer Associate",
+        "url": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
+        "prep": "https://skillbuilder.aws/",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Azure Machine Learning Operations Engineer Associate · AI-300",
+        "url": "https://learn.microsoft.com/credentials/certifications/exams/ai-300",
+        "prep": "https://learn.microsoft.com/en-us/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 37,
+    "title": "LLMOps",
+    "goal": "Domina Tracing, latencia, tokens, costo, offline/online evals. Trazabilidad LLM.",
+    "concepts": [
+      [
+        "Trace",
+        "Une spans de retrieval, modelo y herramientas con identificador de solicitud."
+      ],
+      [
+        "Latencia",
+        "p50 y p95 muestran centro y cola; mide TTFT y tiempo total por separado."
+      ],
+      [
+        "Tokens y costo",
+        "Registra tokens por modelo y tarifas vigentes; no registra contenido privado."
+      ],
+      [
+        "Offline/online eval",
+        "Offline usa golden datasets; online observa comportamiento y feedback con privacidad."
+      ]
+    ],
+    "case": "Instrumentar un agente científico sin capturar datos sensibles.",
+    "exercise": "Resume trazas sintéticas de latencia, tokens y errores.",
+    "starter": "import numpy as np\ntraces=[(100,30,False),(200,50,False),(900,20,True),(300,60,False)]\n# TODO: p95, total tokens y tasa de error",
+    "solution": "p95=float(np.percentile([x[0] for x in traces],95))\ntokens=sum(x[1] for x in traces)\nerr=sum(x[2] for x in traces)/len(traces)\nprint(p95,tokens,err)\nassert tokens==160 and err==.25",
+    "expected": "p95 ≈810 ms; 160 tokens; 25% errores en muestra artificial.",
+    "reading": {
+      "title": "Langfuse: documentación",
+      "url": "https://langfuse.com/docs",
+      "task": "Revisa tracing, evaluación y privacidad de observabilidad."
+    },
+    "prompt": "Pide un esquema de spans con redacción de secretos y sin contenido de pacientes.",
+    "extension": "Instrumenta agent demo con trazas locales o Langfuse; evita capturar prompts privados.",
+    "resources": [
+      {
+        "title": "Langfuse · Docs",
+        "url": "https://langfuse.com/docs",
+        "modality": "Free / Docs"
+      },
+      {
+        "title": "MLOps Zero to Hero",
+        "url": "https://www.udemy.com/course/mlops-zero-to-hero/",
+        "modality": "Udemy"
+      }
+    ],
+    "dataset": {
+      "title": "PubMed Central Open Access",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    },
+    "certifications": [
+      {
+        "title": "AWS Machine Learning Engineer Associate",
+        "url": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
+        "prep": "https://skillbuilder.aws/",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Azure Machine Learning Operations Engineer Associate · AI-300",
+        "url": "https://learn.microsoft.com/credentials/certifications/exams/ai-300",
+        "prep": "https://learn.microsoft.com/en-us/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 38,
+    "title": "AI Security",
+    "goal": "Domina Prompt injection, permisos, sandboxing, governance, model cards. AI Platform + simulacro AWS.",
+    "concepts": [
+      [
+        "Prompt injection",
+        "Entrada no confiable intenta cambiar el comportamiento; delimitadores solos no bastan."
+      ],
+      [
+        "Least privilege",
+        "Herramientas y credenciales limitadas al trabajo necesario."
+      ],
+      [
+        "Sandbox",
+        "Aísla ejecución y restringe red, archivos, tiempo y recursos."
+      ],
+      [
+        "Governance",
+        "Combina inventario, model cards, auditoría, revisiones y gestión de incidentes."
+      ]
+    ],
+    "case": "Proteger el asistente científico y su canal de documentos.",
+    "exercise": "Simula autorización externa para un conjunto de solicitudes.",
+    "starter": "calls=[(\"search\",\"read\",False),(\"export\",\"write\",False),(\"shell\",\"read\",True),(\"search\",\"write\",True)]\n# TODO: solo búsqueda de lectura",
+    "solution": "def authorize(tool,scope,approved):\n    return tool==\"search\" and scope==\"read\"\nout=[authorize(*x) for x in calls]\nprint(out)\nassert out==[True,False,False,False]",
+    "expected": "Solo búsqueda read-only; aprobación no elimina restricciones.",
+    "reading": {
+      "title": "OWASP: Prompt Injection",
+      "url": "https://genai.owasp.org/llm2026/llm012026-prompt-injection/",
+      "task": "Revisa mitigaciones de inyección directa e indirecta y límites."
+    },
+    "prompt": "Pide un threat model con activos, fronteras y mitigaciones verificables.",
+    "extension": "Entrega AI Platform con pipeline, model card, alertas, permisos mínimos y pruebas defensivas.",
+    "resources": [
+      {
+        "title": "MLOps Zero to Hero",
+        "url": "https://www.udemy.com/course/mlops-zero-to-hero/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "OWASP · Free",
+        "url": "https://genai.owasp.org/",
+        "modality": "Free / Docs"
+      },
+      {
+        "title": "OWASP: Prompt Injection",
+        "url": "https://genai.owasp.org/llm2026/llm012026-prompt-injection/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "Datos sintéticos (crear en el notebook)",
+      "url": ""
+    },
+    "certifications": [
+      {
+        "title": "AWS Machine Learning Engineer Associate",
+        "url": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
+        "prep": "https://skillbuilder.aws/",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Azure Machine Learning Operations Engineer Associate · AI-300",
+        "url": "https://learn.microsoft.com/credentials/certifications/exams/ai-300",
+        "prep": "https://learn.microsoft.com/en-us/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  }
+]

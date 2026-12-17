@@ -64,3 +64,9 @@ Configura `DATABASE_URL` exclusivamente con la conexión de Neon development en 
 - Auth privada por OTP. El registro público continúa bloqueado tanto en Neon Auth como en la API de aplicación. El perfil e inscripción se aprovisionan de forma privada y separada; no se copian sesiones, progreso ni credenciales de development.
 - Migración inicial aplicada una sola vez mediante SQL revisado y registro de checksum; el catálogo curricular se copió únicamente desde tablas de aprendizaje, no de usuarios. El build y todos los comandos de migración/seed habituales conservan sus restricciones de development.
 - Para operación de correo de producción configurar SMTP propio según el checklist de Neon. No confundir prueba de OTP con validación de entrega fiable en producción.
+
+## Sprint 2.4–2.8 — semanas 17–52
+
+- Cinco bloques ampliados: Transformers y prompts; LLM/RAG/agentes; MLOps y seguridad; IA y biotecnología; investigación y capstone. Incluyen 36 notebooks locales, recursos gratuitos y de pago, datasets, guías profesionales y entregables reales. Los notebooks sintéticos no implican que servicios externos hayan sido ejecutados ni que un modelo tenga validación clínica.
+- 360 preguntas adicionales (10 por semana); quizzes con aprobación al 80% y 10 XP por acierto único. Se conservan 52 preguntas originales y 160 ampliadas de semanas 1–16.
+- `npm run db:seed:remaining`: solo development, endpoint verificado, cinco SQL idempotentes en una transacción. El build y los comandos rutinarios no escriben production. Cualquier promoción curricular posterior requiere una carga revisada y separada de secretos/progreso.

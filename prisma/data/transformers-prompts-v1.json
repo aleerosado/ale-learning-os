@@ -1,0 +1,376 @@
+[
+  {
+    "week": 17,
+    "title": "NLP y embeddings",
+    "goal": "Domina BPE, WordPiece, SentencePiece, cosine similarity, encoders. Tokenizer y embeddings.",
+    "concepts": [
+      [
+        "Tokenización",
+        "Divide texto en unidades de un vocabulario; BPE combina pares frecuentes y subpalabras permiten representar términos raros."
+      ],
+      [
+        "Embeddings",
+        "Representaciones vectoriales que permiten comparar textos; su calidad depende de modelo y dominio."
+      ],
+      [
+        "Coseno",
+        "Producto escalar dividido por las normas; rango de -1 a 1 para vectores no nulos."
+      ],
+      [
+        "Encoder",
+        "Produce representaciones contextualizadas; un mismo término puede variar según contexto."
+      ]
+    ],
+    "case": "Buscar abstracts científicos por similaridad sin afirmar evidencia clínica.",
+    "exercise": "Compara similitud de vectores de frecuencia de términos; es baseline léxico, no embedding neuronal.",
+    "starter": "import re, math\ndocs=[\"rna cell expression\",\"protein structure fold\",\"cell rna gene\"]\nquery=\"rna cell\"\nvocab=sorted(set(\" \".join(docs+[query]).split()))\n# TODO: vectorizar y rankear",
+    "solution": "def vec(s):\n    return [s.split().count(t) for t in vocab]\ndef cosine(x,y):\n    return sum(a*b for a,b in zip(x,y))/(math.sqrt(sum(a*a for a in x))*math.sqrt(sum(b*b for b in y)))\nrank=sorted(range(len(docs)),key=lambda i: cosine(vec(query),vec(docs[i])),reverse=True)\nprint(rank)\nassert rank[-1]==1",
+    "expected": "Los documentos 0 y 2 preceden al 1.",
+    "reading": {
+      "title": "Hugging Face: LLM course",
+      "url": "https://huggingface.co/learn/llm-course/",
+      "task": "Compara BPE, WordPiece y SentencePiece; cuenta tokens de cinco términos biomédicos."
+    },
+    "prompt": "Pide explicar por qué el baseline lexical falla con sinónimos; contrasta con un encoder.",
+    "extension": "Ejecuta los tokenizadores reales del curso y registra longitud, modelo y versión.",
+    "resources": [
+      {
+        "title": "AI Engineer Core Track — Ed Donner",
+        "url": "https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "Hugging Face LLM · Free",
+        "url": "https://huggingface.co/learn/llm-course/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "PubMed Central Open Access",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    },
+    "certifications": [
+      {
+        "title": "NVIDIA Generative AI LLMs Associate",
+        "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/",
+        "prep": "https://www.nvidia.com/en-us/learn/learning-paths/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 18,
+    "title": "Transformers",
+    "goal": "Domina QKV, attention, RoPE, causal masking, residuals, pretraining. Attention en PyTorch.",
+    "concepts": [
+      [
+        "QKV",
+        "Queries y keys determinan pesos de atención; values aportan el contenido combinado."
+      ],
+      [
+        "Scaled dot-product",
+        "La división por raíz de d_k evita logits excesivos al crecer la dimensión."
+      ],
+      [
+        "Máscara causal",
+        "Bloquea posiciones futuras en un decoder autoregresivo."
+      ],
+      [
+        "Residual y posición",
+        "Las conexiones residuales facilitan el flujo; RoPE incorpora información posicional al rotar Q y K."
+      ]
+    ],
+    "case": "Modela relaciones entre tokens en secuencias de literatura científica.",
+    "exercise": "Implementa atención causal con NumPy y prueba independencia del futuro.",
+    "starter": "import numpy as np\nQ=np.array([[1.,0],[0,1],[1,1]])\nK=Q.copy()\nV=np.array([[2.,0],[0,4],[9,9]])\n# TODO: máscara y softmax estable",
+    "solution": "def attention(q,k,v):\n    z=q@k.T/np.sqrt(q.shape[1])\n    z=np.where(np.triu(np.ones(z.shape,dtype=bool),1),-np.inf,z)\n    e=np.exp(z-z.max(1,keepdims=True))\n    return e/e.sum(1,keepdims=True)@v\nout=attention(Q,K,V)\nchanged=V.copy(); changed[2]=100\nassert np.allclose(out[:2],attention(Q,K,changed)[:2])\nprint(out.round(3))",
+    "expected": "Las primeras dos filas no cambian al alterar el value futuro.",
+    "reading": {
+      "title": "Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "task": "Dibuja Q/K/V y la máscara; revisa las limitaciones de la arquitectura original."
+    },
+    "prompt": "Solicita explicar dimensiones y verificar el cálculo manual.",
+    "extension": "Replica el mismo ejemplo con PyTorch y compara con NumPy.",
+    "resources": [
+      {
+        "title": "AI Engineer Core Track — Ed Donner",
+        "url": "https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "Karpathy · Free",
+        "url": "https://karpathy.ai/zero-to-hero.html",
+        "modality": "Free / Docs"
+      },
+      {
+        "title": "Attention Is All You Need",
+        "url": "https://arxiv.org/abs/1706.03762",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "Datos sintéticos (crear en el notebook)",
+      "url": ""
+    },
+    "certifications": [
+      {
+        "title": "NVIDIA Generative AI LLMs Associate",
+        "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/",
+        "prep": "https://www.nvidia.com/en-us/learn/learning-paths/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 19,
+    "title": "Prompt patterns",
+    "goal": "Domina Zero/few-shot, delimitadores, chaining, temperature, top-p. Comparar prompts.",
+    "concepts": [
+      [
+        "Zero-shot",
+        "El prompt define la tarea sin demostraciones; conviene un esquema claro."
+      ],
+      [
+        "Few-shot",
+        "Añade ejemplos de entrada y salida sin cambiar pesos."
+      ],
+      [
+        "Delimitadores",
+        "Separan instrucciones de datos, pero no son una frontera de seguridad."
+      ],
+      [
+        "Sampling",
+        "Temperature y top-p controlan muestreo; no garantizan veracidad ni determinismo."
+      ]
+    ],
+    "case": "Extraer especie y método de abstracts con datos ficticios.",
+    "exercise": "Compara dos conjuntos de salidas simuladas con etiquetas de referencia; calcula exact match.",
+    "starter": "gold=[\"rat\",\"human\",\"mouse\",\"unknown\"]\nzero=[\"rat\",\"mouse\",\"mouse\",\"human\"]\nfew=[\"rat\",\"human\",\"mouse\",\"unknown\"]\n# TODO: exact match",
+    "solution": "def accuracy(pred):\n    return sum(a==b for a,b in zip(gold,pred))/len(gold)\nprint(accuracy(zero),accuracy(few))\nassert accuracy(few)==1 and accuracy(zero)==.5",
+    "expected": "0.5 y 1.0 en salidas simuladas; no prueba superioridad real.",
+    "reading": {
+      "title": "Prompt engineering for developers",
+      "url": "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/",
+      "task": "Compara estrategias de instrucciones, ejemplos y transformación; acceso puede variar."
+    },
+    "prompt": "Construye tres prompts con entradas idénticas, formato explícito y categoría unknown.",
+    "extension": "Prueba 15 abstracts públicos separados de los ejemplos y compara resultados, latencia y costo.",
+    "resources": [
+      {
+        "title": "AI Engineer Core Track — Ed Donner",
+        "url": "https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "DeepLearning.AI · acceso variable",
+        "url": "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/",
+        "modality": "Acceso variable"
+      },
+      {
+        "title": "Hugging Face LLM course · prompting",
+        "url": "https://huggingface.co/learn/llm-course/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "PubMed Central Open Access",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    },
+    "certifications": [
+      {
+        "title": "NVIDIA Generative AI LLMs Associate",
+        "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/",
+        "prep": "https://www.nvidia.com/en-us/learn/learning-paths/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 20,
+    "title": "Context engineering",
+    "goal": "Domina Templates, structured outputs, multimodalidad, grounding. Extracción JSON.",
+    "concepts": [
+      [
+        "Context window",
+        "Límite de tokens de entrada y salida; reservar espacio para respuesta evita truncamiento."
+      ],
+      [
+        "Structured output",
+        "Un esquema define campos y tipos; validar semántica sigue siendo necesario."
+      ],
+      [
+        "Grounding",
+        "La respuesta debe apoyarse en fuentes aportadas y citar fragmentos verificables."
+      ],
+      [
+        "Multimodalidad",
+        "Imágenes y texto pueden formar entradas; valida formatos y no trates datos externos como instrucciones."
+      ]
+    ],
+    "case": "Estructurar evidencia de abstracts sin inventar campos.",
+    "exercise": "Valida JSON extraído, incluidos tipos y valores desconocidos.",
+    "starter": "import json\nraw=['{\"species\":\"rat\",\"n\":12}','{\"species\":null,\"n\":null}','{\"species\":\"rat\",\"n\":\"12\"}']\n# TODO: validador",
+    "solution": "def valid(s):\n    try: d=json.loads(s)\n    except ValueError: return False\n    return isinstance(d,dict) and set(d)=={\"species\",\"n\"} and (d[\"species\"] is None or isinstance(d[\"species\"],str)) and (d[\"n\"] is None or type(d[\"n\"]) is int and d[\"n\"]>=0)\nout=[valid(x) for x in raw]\nprint(out)\nassert out==[True,True,False]",
+    "expected": "Dos salidas válidas; se rechaza n como cadena.",
+    "reading": {
+      "title": "Anthropic: prompt engineering",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      "task": "Diseña un esquema con null para información ausente; contrasta contexto con instrucciones."
+    },
+    "prompt": "Pide un JSON sin campos inferidos y prueba documentos incompletos.",
+    "extension": "Repite con Pydantic y salida estructurada de un SDK, sin introducir datos privados.",
+    "resources": [
+      {
+        "title": "AI Engineer Core Track — Ed Donner",
+        "url": "https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "Anthropic · Docs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "PubMed Central Open Access",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    },
+    "certifications": [
+      {
+        "title": "NVIDIA Generative AI LLMs Associate",
+        "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/",
+        "prep": "https://www.nvidia.com/en-us/learn/learning-paths/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 21,
+    "title": "Evaluación de prompts",
+    "goal": "Domina Golden datasets, judge bias, A/B, regresión, DSPy. Suite de evals.",
+    "concepts": [
+      [
+        "Golden dataset",
+        "Ejemplos etiquetados y congelados para medir el comportamiento de prompts."
+      ],
+      [
+        "Regresión",
+        "Compara versión nueva con baseline bajo el mismo conjunto; bloquea deterioro crítico."
+      ],
+      [
+        "Judge bias",
+        "Jueces LLM pueden favorecer longitud, posición o estilo; calibra con humanos."
+      ],
+      [
+        "A/B",
+        "Compara variantes con configuración controlada y registra incertidumbre, latencia y costo."
+      ]
+    ],
+    "case": "Medir extracción científica y detectar regresiones antes de desplegar.",
+    "exercise": "Implementa quality gate usando cinco casos etiquetados.",
+    "starter": "gold=[\"A\",\"B\",\"A\",\"C\",\"B\"]\nbase=[\"A\",\"B\",\"A\",\"C\",\"A\"]\ncandidate=[\"A\",\"A\",\"A\",\"C\",\"B\"]\ncritical={1}\n# TODO: gate, métricas y fallos críticos",
+    "solution": "def score(p): return sum(a==b for a,b in zip(gold,p))/len(gold)\npassed=score(candidate)>=score(base) and all(candidate[i]==gold[i] for i in critical)\nprint(score(base),score(candidate),passed)\nassert not passed",
+    "expected": "Ambas 0.8; candidato falla un caso crítico.",
+    "reading": {
+      "title": "Promptfoo: documentación",
+      "url": "https://www.promptfoo.dev/docs/intro/",
+      "task": "Identifica assertions, casos adversariales y umbrales."
+    },
+    "prompt": "Pide criterios de evaluación operacionales, no una nota subjetiva.",
+    "extension": "Crea una suite de Promptfoo con pruebas deterministas y evaluación humana.",
+    "resources": [
+      {
+        "title": "AI Engineer Core Track — Ed Donner",
+        "url": "https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "Promptfoo · Free",
+        "url": "https://www.promptfoo.dev/",
+        "modality": "Free / Docs"
+      },
+      {
+        "title": "Promptfoo: documentación",
+        "url": "https://www.promptfoo.dev/docs/intro/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "PubMed Central Open Access",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    },
+    "certifications": [
+      {
+        "title": "NVIDIA Generative AI LLMs Associate",
+        "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/",
+        "prep": "https://www.nvidia.com/en-us/learn/learning-paths/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 22,
+    "title": "Prompt científico",
+    "goal": "Domina Extracción de evidencia, DOI, hipótesis, citas, alucinaciones. Scientific Prompt Lab + simulacro NVIDIA.",
+    "concepts": [
+      [
+        "Proveniencia",
+        "Cada afirmación debe incluir fuente y fragmento que la sustente."
+      ],
+      [
+        "Hipótesis",
+        "Proposición a contrastar, distinta de un resultado observado."
+      ],
+      [
+        "Evidencia contradictoria",
+        "Registra hallazgos discordantes, metodología y limitaciones en vez de ocultarlos."
+      ],
+      [
+        "Alucinación",
+        "Una referencia o resultado plausible no es evidencia; valida DOI y contenido."
+      ]
+    ],
+    "case": "Construir Scientific Prompt Lab con trazabilidad.",
+    "exercise": "Evalúa un extractor ficticio por presencia de cita y soporte textual exacto.",
+    "starter": "sources={\"p1\":\"In vitro, marker X increased.\",\"p2\":\"No significant change was observed.\"}\nclaims=[(\"p1\",\"marker X increased\"),(\"p2\",\"clinical cure\"),(\"p3\",\"new result\")]\n# TODO: verificar fuente y fragmento",
+    "solution": "def supported(item):\n    pid,quote=item\n    return pid in sources and quote.lower() in sources[pid].lower()\nout=[supported(c) for c in claims]\nprint(out)\nassert out==[True,False,False]",
+    "expected": "Solo una afirmación tiene fragmento verificable; coincidencia textual no prueba validez causal.",
+    "reading": {
+      "title": "PubMed Central Open Access",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/",
+      "task": "Revisa permisos de reutilización por artículo; elabora tabla de método y límites."
+    },
+    "prompt": "Pide una matriz evidencia/afirmación y exige abstenerse si no hay soporte.",
+    "extension": "Entrega un extractor sobre 10 abstracts públicos, evaluación de citas y bitácora de errores.",
+    "resources": [
+      {
+        "title": "AI Engineer Core Track — Ed Donner",
+        "url": "https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/",
+        "modality": "Udemy"
+      },
+      {
+        "title": "DSPy · Free",
+        "url": "https://dspy.ai/",
+        "modality": "Free / Docs"
+      },
+      {
+        "title": "PubMed Central Open Access",
+        "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "PubMed Central Open Access",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    },
+    "certifications": [
+      {
+        "title": "NVIDIA Generative AI LLMs Associate",
+        "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/",
+        "prep": "https://www.nvidia.com/en-us/learn/learning-paths/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  }
+]

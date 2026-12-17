@@ -36,3 +36,22 @@ const deepSql=readFileSync("prisma/data/deep-learning-v1.sql","utf8");
 assert.ok(deepSql.includes("Deep learning verification failed"));assert.ok(deepSql.includes("ON CONFLICT"));
 assert.equal(new Set(deepSql.match(/s23-w\d{2}-q\d{2}/g)).size,80);
 console.log("Deep learning lesson checks passed.");
+
+const remainingFiles=["transformers-prompts","llm-rag-agents","mlops-security","biotech","capstone"];
+let remainingCount=0;
+for(const name of remainingFiles){
+  const lessons=JSON.parse(readFileSync(`prisma/data/${name}-v1.json`,"utf8"));
+  const sql=readFileSync(`prisma/data/${name}-v1.sql`,"utf8");
+  for(const lesson of lessons){
+    assert.equal(lesson.week,17+remainingCount++);assert.equal(lesson.title,data.weeks[lesson.week-1][0]);
+    assert.equal(lesson.concepts.length,4);assert.ok(lesson.concepts.every(x=>x.length===2&&x.every(Boolean)));
+    assert.ok(lesson.starter.includes("TODO")&&lesson.solution&&lesson.expected&&lesson.extension);
+    assert.ok(lesson.resources.some(r=>r.modality.includes("Free")));
+    assert.ok(lesson.resources.some(r=>["Udemy","Premium"].includes(r.modality)));
+    for(const r of [...lesson.resources,...lesson.certifications,lesson.reading])assert.ok(r.url.startsWith("https://"));
+    assert.ok(lesson.dataset.title&&lesson.prompt&&lesson.case);
+  }
+  assert.ok(sql.includes("Remaining curriculum verification failed"));
+  assert.equal(new Set(sql.match(/s24-w\d{2}-q\d{2}/g)).size,lessons.length*10);
+}
+assert.equal(remainingCount,36);console.log("All 52 curriculum lessons verified.");

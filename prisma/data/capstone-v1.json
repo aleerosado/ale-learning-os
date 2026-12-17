@@ -1,0 +1,286 @@
+[
+  {
+    "week": 49,
+    "title": "Diseño de investigación",
+    "goal": "Domina Hipótesis, literatura, controles, baselines. Protocolo experimental.",
+    "concepts": [
+      [
+        "Hipótesis",
+        "Pregunta falsable con población, variable y resultado definidos."
+      ],
+      [
+        "Controles",
+        "Comparaciones positivas/negativas ayudan a descartar explicaciones alternativas."
+      ],
+      [
+        "Baseline",
+        "Referencia simple que permite cuantificar ganancia real de complejidad."
+      ],
+      [
+        "Preespecificación",
+        "Define métricas, split y análisis antes de inspeccionar test."
+      ]
+    ],
+    "case": "Definir protocolo de un capstone de IA biomédica.",
+    "exercise": "Valida que un protocolo sintético tenga campos y criterios previos.",
+    "starter": "protocol={\"hypothesis\":\"Model improves macro-F1\",\"metric\":\"macro-F1\",\"split\":\"group\",\"baseline\":\"majority\",\"threshold\":.05}\n# TODO: validar campos y umbral",
+    "solution": "required={\"hypothesis\",\"metric\",\"split\",\"baseline\",\"threshold\"}\nvalid=required<=protocol.keys() and protocol[\"split\"]==\"group\" and 0<protocol[\"threshold\"]<1\nprint(valid)\nassert valid",
+    "expected": "Protocolo pasa validación de estructura; revisión científica sigue necesaria.",
+    "reading": {
+      "title": "The Turing Way",
+      "url": "https://book.the-turing-way.org/",
+      "task": "Revisa diseño reproducible y registro de decisiones."
+    },
+    "prompt": "Pide un protocolo que permita refutar la hipótesis y explicite factores de confusión.",
+    "extension": "Redacta protocolo con pregunta, datos/licencias, controles, métricas, análisis y criterios de exclusión.",
+    "resources": [
+      {
+        "title": "The Turing Way · Free",
+        "url": "https://book.the-turing-way.org/",
+        "modality": "Free / Docs"
+      },
+      {
+        "title": "Writing in the Sciences — Stanford",
+        "url": "https://www.coursera.org/learn/sciwrite",
+        "modality": "Premium"
+      }
+    ],
+    "dataset": {
+      "title": "Dataset del proyecto elegido",
+      "url": ""
+    },
+    "certifications": [
+      {
+        "title": "AWS Generative AI Developer Professional",
+        "url": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/",
+        "prep": "https://skillbuilder.aws/",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Google Professional ML Engineer",
+        "url": "https://cloud.google.com/learn/certification/machine-learning-engineer",
+        "prep": "https://www.cloudskillsboost.google/",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "NVIDIA Generative AI LLMs Professional",
+        "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-professional/",
+        "prep": "https://www.nvidia.com/en-us/learn/learning-paths/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 50,
+    "title": "Experimentos",
+    "goal": "Domina Ablations, incertidumbre, comparación, reproducibilidad. Resultados reproducibles.",
+    "concepts": [
+      [
+        "Ablation",
+        "Retira un componente manteniendo otros factores para medir su contribución."
+      ],
+      [
+        "Incertidumbre",
+        "Variación de semillas o grupos y estimación de intervalos complementan una media."
+      ],
+      [
+        "Comparabilidad",
+        "Mismos splits, métricas, presupuesto y criterios de selección entre modelos."
+      ],
+      [
+        "Registro",
+        "Conserva configuración, resultados negativos, artefactos y versiones."
+      ]
+    ],
+    "case": "Comparar baseline y variante con resultados ficticios pareados.",
+    "exercise": "Calcula diferencias por semilla y bootstrap simple.",
+    "starter": "import numpy as np\nbase=np.array([.70,.72,.71,.69,.73])\nnew=np.array([.74,.73,.75,.71,.75])\n# TODO: delta medio e intervalo bootstrap",
+    "solution": "delta=new-base\nrng=np.random.default_rng(42)\nmeans=rng.choice(delta,(2000,len(delta)),replace=True).mean(1)\nci=np.quantile(means,[.025,.975])\nprint(delta.mean(),ci)\nassert np.isclose(delta.mean(),.026)",
+    "expected": "Delta medio 0.026; intervalo bootstrap ilustrativo con muestra pequeña.",
+    "reading": {
+      "title": "OSF",
+      "url": "https://osf.io/",
+      "task": "Revisa organización de protocolos, versiones y evidencia; no publiques datos privados."
+    },
+    "prompt": "Pide plan de ablaciones con resultados negativos y límites del bootstrap.",
+    "extension": "Ejecuta experimentos del proyecto con seeds registradas y evidencias; congela selección antes de test.",
+    "resources": [
+      {
+        "title": "OSF · Free",
+        "url": "https://osf.io/",
+        "modality": "Free / Docs"
+      },
+      {
+        "title": "Writing in the Sciences — Stanford",
+        "url": "https://www.coursera.org/learn/sciwrite",
+        "modality": "Premium"
+      }
+    ],
+    "dataset": {
+      "title": "Dataset del proyecto elegido",
+      "url": ""
+    },
+    "certifications": [
+      {
+        "title": "AWS Generative AI Developer Professional",
+        "url": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/",
+        "prep": "https://skillbuilder.aws/",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Google Professional ML Engineer",
+        "url": "https://cloud.google.com/learn/certification/machine-learning-engineer",
+        "prep": "https://www.cloudskillsboost.google/",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "NVIDIA Generative AI LLMs Professional",
+        "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-professional/",
+        "prep": "https://www.nvidia.com/en-us/learn/learning-paths/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 51,
+    "title": "Validación",
+    "goal": "Domina Sesgos, intervalos de confianza, ética, limitaciones. Informe de resultados.",
+    "concepts": [
+      [
+        "Sesgo",
+        "Rendimiento puede variar por población, equipo o sitio; analiza subgrupos con tamaño suficiente."
+      ],
+      [
+        "Intervalos",
+        "Cuantifican incertidumbre bajo supuestos; no eliminan sesgo ni leakage."
+      ],
+      [
+        "Validación externa",
+        "Evalúa en datos independientes representativos del uso previsto."
+      ],
+      [
+        "Ética",
+        "Declara riesgos, consentimiento/licencias y límites; un prototipo no está aprobado clínicamente."
+      ]
+    ],
+    "case": "Auditar un informe de modelo educativo por subgrupos.",
+    "exercise": "Calcula accuracy y tamaño por grupo con etiquetas sintéticas.",
+    "starter": "rows=[(\"A\",1,1),(\"A\",0,0),(\"A\",1,1),(\"B\",1,0),(\"B\",0,0)]\n# TODO: métricas por grupo",
+    "solution": "from collections import defaultdict\ng=defaultdict(list)\nfor group,y,p in rows:g[group].append(y==p)\nstats={k:{\"n\":len(v),\"accuracy\":sum(v)/len(v)} for k,v in g.items()}\nprint(stats)\nassert stats[\"A\"][\"accuracy\"]==1 and stats[\"B\"][\"accuracy\"]==.5",
+    "expected": "A 3/3; B 1/2; muestra demasiado pequeña para conclusión.",
+    "reading": {
+      "title": "EQUATOR Network",
+      "url": "https://www.equator-network.org/",
+      "task": "Identifica guía de reporte adecuada al tipo de estudio y limitaciones."
+    },
+    "prompt": "Pide revisión crítica de validez interna, externa y equidad sin extrapolar clínica.",
+    "extension": "Prepara informe con métricas por clase/grupo, intervalos, errores y limitaciones.",
+    "resources": [
+      {
+        "title": "EQUATOR · Free",
+        "url": "https://www.equator-network.org/",
+        "modality": "Free / Docs"
+      },
+      {
+        "title": "Writing in the Sciences — Stanford",
+        "url": "https://www.coursera.org/learn/sciwrite",
+        "modality": "Premium"
+      }
+    ],
+    "dataset": {
+      "title": "Dataset del proyecto elegido",
+      "url": ""
+    },
+    "certifications": [
+      {
+        "title": "AWS Generative AI Developer Professional",
+        "url": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/",
+        "prep": "https://skillbuilder.aws/",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Google Professional ML Engineer",
+        "url": "https://cloud.google.com/learn/certification/machine-learning-engineer",
+        "prep": "https://www.cloudskillsboost.google/",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "NVIDIA Generative AI LLMs Professional",
+        "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-professional/",
+        "prep": "https://www.nvidia.com/en-us/learn/learning-paths/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  },
+  {
+    "week": 52,
+    "title": "Publicación y demo",
+    "goal": "Domina Abstract, métodos, discusión, API, documentación, costos. Capstone y manuscrito.",
+    "concepts": [
+      [
+        "Abstract",
+        "Resume objetivo, método, resultado y conclusión limitada a evidencia."
+      ],
+      [
+        "Métodos",
+        "Describe datos, versiones, split, métricas y protocolo para reproducibilidad."
+      ],
+      [
+        "Discusión",
+        "Interpreta hallazgos con límites, alternativas y trabajo futuro."
+      ],
+      [
+        "Demo",
+        "Expone funcionalidad documentada y segura; separa investigación de producto clínico."
+      ]
+    ],
+    "case": "Publicar capstone reproducible y demo educativa no clínica.",
+    "exercise": "Valida checklist de entrega y genera resumen Markdown.",
+    "starter": "deliverables={\"README\":True,\"protocol\":True,\"metrics\":True,\"limitations\":True,\"license\":True,\"demo\":False}\n# TODO: checklist y gate",
+    "solution": "report=\"\\n\".join(f\"- [{'x' if ok else ' '}] {name}\" for name,ok in deliverables.items())\nprint(report)\nready=all(deliverables.values())\nassert not ready",
+    "expected": "Checklist identifica demo pendiente; gate no listo.",
+    "reading": {
+      "title": "Writing in the Sciences",
+      "url": "https://www.coursera.org/learn/sciwrite",
+      "task": "Revisa redacción de métodos, resultados y discusión; opciones de acceso variables."
+    },
+    "prompt": "Pide revisión de coherencia entre claims, métricas, fuentes y límites.",
+    "extension": "Entrega manuscrito, repo reproducible, demo Preview, presentación y plan de próximos experimentos; no publique credenciales.",
+    "resources": [
+      {
+        "title": "Writing in the Sciences — Stanford",
+        "url": "https://www.coursera.org/learn/sciwrite",
+        "modality": "Premium"
+      },
+      {
+        "title": "The Turing Way · comunicación reproducible",
+        "url": "https://book.the-turing-way.org/",
+        "modality": "Free / Docs"
+      }
+    ],
+    "dataset": {
+      "title": "Dataset del proyecto elegido",
+      "url": ""
+    },
+    "certifications": [
+      {
+        "title": "AWS Generative AI Developer Professional",
+        "url": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/",
+        "prep": "https://skillbuilder.aws/",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "Google Professional ML Engineer",
+        "url": "https://cloud.google.com/learn/certification/machine-learning-engineer",
+        "prep": "https://www.cloudskillsboost.google/",
+        "kind": "Preparación profesional"
+      },
+      {
+        "title": "NVIDIA Generative AI LLMs Professional",
+        "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-professional/",
+        "prep": "https://www.nvidia.com/en-us/learn/learning-paths/",
+        "kind": "Preparación profesional"
+      }
+    ]
+  }
+]
