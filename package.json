@@ -10,7 +10,8 @@
     "db:validate": "prisma validate",
     "db:generate": "prisma generate",
     "db:migration:prepare": "node scripts/prepare-migration.mjs",
-    "db:seed": "tsx prisma/seed.ts"
+    "db:seed": "tsx prisma/seed.ts",
+    "db:seed:foundations": "node scripts/apply-foundations.mjs"
   },
   "engines": {
     "node": ">=22.12.0"

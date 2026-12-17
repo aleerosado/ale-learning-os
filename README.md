@@ -42,3 +42,10 @@ Configura `DATABASE_URL` exclusivamente con la conexión de Neon development en 
 - [Neon Auth / login](https://ale-learning-os-git-develop-ariwa-team.vercel.app/auth/sign-in): registro público deshabilitado, dashboard y API de identidad protegidos.
 - La validación positiva de inicio/cierre y persistencia de sesión requiere una cuenta privada autorizada.
 
+
+## Sprint 2.2 — Fundamentos de ML (semanas 1–8)
+
+- `prisma/data/foundations-v1.json`: teoría, aplicación biotech, lectura, prompt y notebook guiado de ocho semanas. Las soluciones se ejecutan en Python/Colab, no en el servidor web.
+- `prisma/data/foundations-v1.sql`: extensión curricular idempotente; 8 evaluaciones independientes de 10 preguntas, 8 lecturas vinculadas y XP único por pregunta. Conserva los quizzes originales y el progreso.
+- En una base development ya inicializada: `npm run db:seed:foundations` (endpoint bloqueado a Neon development; nunca desde el build normal). El seed v5 existente se conserva.
+- La evaluación ampliada exige 80% para aprobar y otorga 10 XP por respuesta correcta, una vez por pregunta por inscripción.

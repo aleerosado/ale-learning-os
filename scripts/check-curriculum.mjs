@@ -14,3 +14,12 @@ for(const q of questions)assert.equal(q.length,6);
 for(const p of practice)assert.equal(p.length,4);
 assert.equal(questions.reduce((sum,_,i)=>sum+4*(i<9?10:i<24?20:30),0),4920);
 console.log("Curriculum checks passed.");
+
+const foundations=JSON.parse(readFileSync("prisma/data/foundations-v1.json","utf8"));
+assert.equal(foundations.length,8);
+for(const [i,l] of foundations.entries()){
+  assert.equal(l.week,i+1);assert.equal(l.title,data.weeks[i][0]);assert.equal(l.concepts.length,4);assert.ok(l.reading.url.startsWith("https://"));assert.ok(l.starter.includes("TODO"));assert.ok(l.solution&&l.expected&&l.exercise&&l.prompt);
+}
+const extension=readFileSync("prisma/data/foundations-v1.sql","utf8");
+assert.ok(extension.includes("Foundations verification failed"));assert.ok(extension.includes("ON CONFLICT"));
+console.log("Foundations lesson checks passed.");
