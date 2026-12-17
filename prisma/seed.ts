@@ -5,7 +5,26 @@ import source from "./data/roadmap-v5.json";
 import { createHash } from "node:crypto";
 
 const url = process.env.DATABASE_URL;
-if (!url || !/^ep-late-base-avo7acc7(?:-pooler)?\./.test(new URL(url).hostname)) throw new Error("Seed restricted to the approved Neon development endpoint.");
+if (process.env.VERCEL_ENV === "production" || process.env.GITHUB_REF === "refs/heads/main") {
+  throw new Error("Production seed execution denied.");
+}
+if (!url) throw new Error("DATABASE_URL is not configured.");
+let endpoint: URL;
+try { endpoint = new URL(url); } catch { throw new Error("Invalid database configuration."); }
+const allowedHosts = new Set([
+  "ep-late-base-avo7acc7.c-11.us-east-1.aws.neon.tech",
+  "ep-late-base-avo7acc7-pooler.c-11.us-east-1.aws.neon.tech",
+]);
+if (
+  !["postgresql:", "postgres:"].includes(endpoint.protocol) ||
+  !allowedHosts.has(endpoint.hostname) ||
+  endpoint.pathname !== "/neondb" ||
+  endpoint.searchParams.get("sslmode") !== "require" ||
+  endpoint.port && endpoint.port !== "5432" ||
+  [...endpoint.searchParams.keys()].some(key =>
+    ["host", "hostaddr", "options", "service", "port", "dbname"].includes(key.toLowerCase())
+  )
+) throw new Error("Seed restricted to the approved Neon development endpoint.");
 const db = new PrismaClient({adapter:new PrismaPg({connectionString:url})});
 const {data,practice,questions,datasets}=source;
 const hash=(s:string)=>createHash("sha256").update(s).digest("hex").slice(0,24);
