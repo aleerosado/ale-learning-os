@@ -1,15 +1,104 @@
-import { redirect } from "next/navigation";
-import { getDevelopmentAuth } from "@/lib/auth/server";
+import Link from "next/link";
+import { requireLearner } from "@/lib/learner";
 import SignOut from "./sign-out";
-export const dynamic = "force-dynamic";
+import { saveSession, saveWeekNotes, completeLab, submitQuiz, saveCourse, saveCertification } from "./actions";
 
-export default async function Dashboard() {
-  const auth = getDevelopmentAuth();
-  if (!auth) redirect("/auth/sign-in");
-  const { data } = await auth.getSession().catch(() => ({ data: null }));
-  if (!data?.user) redirect("/auth/sign-in");
-  return <main className="mx-auto max-w-5xl p-8">
-    <header className="flex flex-wrap justify-between items-center gap-4"><div><p className="text-sm text-violet-300">Ale Learning OS</p><h1 className="mt-2 text-3xl font-semibold">Hola, {data.user.name || "estudiante"}</h1></div><SignOut /></header>
-    <section className="mt-8 rounded-xl border border-slate-700 bg-slate-900 p-6"><h2 className="text-xl font-medium">Learning Path</h2><p className="mt-2 text-slate-400">Sesión autenticada. Tu progreso estará disponible desde aquí.</p></section>
-  </main>;
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
+const nav = [
+  ["overview","⌂","Panel"], ["roadmap","↗","Ruta de aprendizaje"], ["planner","◷","Plan de estudio"],
+  ["courses","▤","Biblioteca"], ["practice","◇","Laboratorios y quiz"], ["certifications","◎","Certificaciones"],
+  ["portfolio","▣","Portafolio"],
+];
+const difficulty = { BEGINNER:"Principiante", INTERMEDIATE:"Intermedio", ADVANCED:"Avanzado" };
+const certStatus = { PENDING:"Pendiente", PREPARING:"Preparando", SCHEDULED:"Programado", EARNED:"Obtenida", POSTPONED:"Pospuesta" };
+const card = "rounded-2xl border border-[#30354a] bg-[#191d2b] p-5";
+const button = "inline-flex items-center justify-center rounded-xl bg-[#b9a7ff] px-4 py-2.5 text-sm font-semibold text-[#181529] hover:bg-[#d1c4ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300";
+const secondary = "inline-flex items-center justify-center rounded-lg border border-[#4b5065] px-3 py-2 text-sm hover:border-violet-300 hover:text-white";
+const field = "rounded-lg border border-[#41475d] bg-[#111521] px-3 py-2 text-sm text-slate-100";
+function href(view:string, week?:string) { return "/dashboard?view=" + view + (week ? "&week=" + week : ""); }
+function Bar({ value }: { value:number }) { return <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={value} className="h-2 overflow-hidden rounded-full bg-[#30354a]"><div className="h-full rounded-full bg-[#b9a7ff]" style={{ width: value + "%" }} /></div>; }
+function safeLink(url: string | null | undefined) { try { return url && ["https:","http:"].includes(new URL(url).protocol) ? url : null; } catch { return null; } }
+function External({ url, children }: {url:string|null|undefined;children:React.ReactNode}) { const link=safeLink(url);return link?<a href={link} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-violet-300 hover:underline">{children} ↗</a>:null; }
+function Metric({ label,value,detail }: {label:string;value:string|number;detail:string}) {return <div className={card}><div className="text-sm text-slate-400">{label}</div><div className="mt-2 text-3xl font-bold tracking-tight">{value}</div><p className="mt-1 text-xs text-slate-400">{detail}</p></div>;}
+
+export default async function Dashboard({ searchParams }: { searchParams: Promise<{ view?: string; week?: string; result?: string }> }) {
+  const { db, enrollment } = await requireLearner();
+  const params = await searchParams;
+  const view = nav.some(n=>n[0]===params.view) ? params.view! : "overview";
+  const [roadmap, sessions, labProgress, awards, attempts, weekLogs, userCourses, userCerts] = await Promise.all([
+    db.roadmap.findUniqueOrThrow({ where:{id:enrollment.roadmapId}, include:{
+      phases:{orderBy:{position:"asc"},include:{weeks:{orderBy:{position:"asc"},include:{
+        activities:{orderBy:{dayIndex:"asc"}},courses:{include:{course:true},orderBy:{primary:"desc"}},
+        labs:{include:{datasets:{include:{dataset:true}}},orderBy:{kind:"asc"}},
+        quizzes:{select:{id:true,title:true,passPercent:true}},
+        certifications:{include:{certification:true}},
+      }},projects:true}},
+      certifications:{include:{certification:true},orderBy:{targetWeek:"asc"}},
+    }}),
+    db.studySession.findMany({where:{enrollmentId:enrollment.id}}),
+    db.labProgress.findMany({where:{enrollmentId:enrollment.id}}),
+    db.xpAward.aggregate({where:{enrollmentId:enrollment.id},_sum:{points:true}}),
+    db.quizAttempt.findMany({where:{enrollmentId:enrollment.id,submittedAt:{not:null}},orderBy:{submittedAt:"desc"},select:{id:true,quizId:true,scorePercent:true,passed:true,submittedAt:true}}),
+    db.weeklyLog.findMany({where:{enrollmentId:enrollment.id}}),
+    db.userCourse.findMany({where:{profileId:enrollment.profileId}}),
+    db.userCertification.findMany({where:{profileId:enrollment.profileId}}),
+  ]);
+  const weeks = roadmap.phases.flatMap(p=>p.weeks.map(w=>({...w,phase:p.title,phaseColor:p.color})));
+  const sessionMap = new Map(sessions.map(s=>[s.activityId,s]));
+  const labMap = new Map(labProgress.map(l=>[l.labId,l]));
+  const isDone = (id:string)=>Boolean(sessionMap.get(id)?.completedAt);
+  const required=weeks.flatMap(w=>w.activities.filter(a=>!a.optional));
+  const completed=required.filter(a=>isDone(a.id)).length;
+  const percent=required.length?Math.round(completed*100/required.length):0;
+  const completeWeeks=weeks.filter(w=>w.activities.filter(a=>!a.optional).every(a=>isDone(a.id))).length;
+  const nextWeek=weeks.find(w=>w.activities.some(a=>!a.optional&&!isDone(a.id)))||weeks[weeks.length-1];
+  const week=weeks.find(w=>w.id===params.week)||nextWeek;
+  const weekIndex=weeks.findIndex(w=>w.id===week?.id);
+  const hours=sessions.reduce((sum,s)=>sum+(s.completedAt?s.actualMinutes||0:0),0)/60;
+  const xp=awards._sum.points||0;
+  const courses=[...new Map(weeks.flatMap(w=>w.courses.map(c=>[c.course.id,c.course] as const))).values()].sort((a,b)=>a.title.localeCompare(b.title));
+  const quizData = view==="practice" && week ? await db.quiz.findMany({ where:{weekId:week.id}, include:{ questions:{orderBy:{position:"asc"},select:{question:{select:{id:true,prompt:true,difficulty:true,xpPoints:true,options:{orderBy:{position:"asc"},select:{id:true,label:true}}}}}} } }) : [];
+  const quizFeedback = view==="practice" && week ? await db.quizAttempt.findMany({where:{enrollmentId:enrollment.id,quizId:{in:quizData.map(q=>q.id)},submittedAt:{not:null}},orderBy:{submittedAt:"desc"},distinct:["quizId"],select:{quizId:true,scorePercent:true,passed:true,answers:{select:{isCorrect:true,question:{select:{prompt:true,explanation:true}},option:{select:{label:true}}}}}}) : [];
+  const activeLabel=nav.find(n=>n[0]===view)?.[2]||"Panel";
+  const weekSelect = week && <form action="/dashboard" method="get" className="flex flex-wrap items-center gap-2"><input type="hidden" name="view" value={view}/><label htmlFor="week" className="text-sm text-slate-400">Semana</label><select id="week" name="week" defaultValue={week.id} className={field+" max-w-full flex-1"}>{weeks.map((w,i)=><option key={w.id} value={w.id}>{i+1} · {w.title}</option>)}</select><button className={secondary} type="submit">Ver</button></form>;
+
+  return <div className="min-h-screen bg-[#10131f] text-[#f3f2fa] lg:pl-[248px]">
+    <aside className="sticky top-0 z-20 border-b border-[#30354a] bg-[#141725] px-4 py-3 lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-[248px] lg:flex-col lg:border-b-0 lg:border-r lg:p-5">
+      <Link href="/dashboard" className="mb-3 flex items-center gap-3 lg:mb-10"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#b9a7ff] text-xl font-black text-[#19152c]">A</span><span><b className="block text-sm">Ale Learning OS</b><small className="text-slate-400">AI & Biotech</small></span></Link>
+      <nav aria-label="Navegación" className="flex gap-1 overflow-x-auto lg:flex-col">
+        {nav.map(([id,icon,label])=><Link key={id} href={href(id)} aria-current={view===id?"page":undefined} className={"flex shrink-0 items-center gap-3 whitespace-nowrap rounded-xl border px-3 py-3 text-sm " +(view===id?"border-[#554676] bg-[#302843] font-semibold text-[#e7dbff]":"border-transparent text-slate-400 hover:bg-[#222637] hover:text-white")}><span aria-hidden="true" className="w-5 text-center text-lg">{icon}</span>{label}</Link>)}
+      </nav>
+      <div className="mt-auto hidden border-t border-[#30354a] pt-5 lg:block"><p className="text-sm font-semibold">{enrollment.profile.displayName||"Estudiante"}</p><p className="mb-4 text-xs text-slate-400">Plan anual 2026–2027</p><SignOut/></div>
+    </aside>
+    <main className="mx-auto max-w-[1450px] px-4 py-6 sm:px-7 lg:px-9 lg:py-8">
+      <header className="mb-7 flex flex-wrap items-start justify-between gap-3"><div><p className="text-sm font-medium text-violet-300">{activeLabel}</p><h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{view==="overview"?"Hola, "+(enrollment.profile.displayName||"estudiante"):activeLabel}</h1><p className="mt-2 text-slate-400">AI Engineering · Prompt Engineering · Biotecnología</p></div><div className="lg:hidden"><SignOut/></div>{view!=="overview"&&<Link href="/dashboard" className={secondary+" hidden lg:flex"}>Volver al panel</Link>}</header>
+      {params.result==="saved"&&<div role="status" className="mb-5 rounded-xl border border-emerald-500/30 bg-emerald-950/30 p-3 text-sm text-emerald-200">Progreso guardado correctamente.</div>}
+      {params.result==="graded"&&<div role="status" className="mb-5 rounded-xl border border-violet-500/30 bg-violet-950/40 p-3 text-sm text-violet-200">Evaluación corregida. Consulta tu resultado y explicación.</div>}
+
+      {view==="overview"&&<>
+        <section className="grid grid-cols-2 gap-3 xl:grid-cols-4"><Metric label="Progreso del plan" value={percent+"%"} detail={completed+" de "+required.length+" actividades"}/><Metric label="Semanas completadas" value={completeWeeks+" / "+weeks.length} detail={roadmap.phases.length+" fases"}/><Metric label="Horas de estudio" value={hours.toFixed(1)+" h"} detail="Tiempo registrado"/><Metric label="Experiencia" value={xp+" XP"} detail="Laboratorios y evaluaciones"/></section>
+        <div className="mt-6 grid gap-5 lg:grid-cols-[1.45fr_1fr]">
+          {nextWeek&&<section className="rounded-2xl border border-[#574a77] bg-gradient-to-br from-[#322749] to-[#1c2032] p-6 sm:p-8"><div className="text-sm font-semibold text-violet-300">Continúa tu aprendizaje</div><h2 className="mt-3 text-2xl font-bold">{nextWeek.title}</h2><p className="mt-2 text-sm leading-6 text-slate-300">{nextWeek.syllabus}</p><p className="mt-4 text-sm text-slate-300">Entregable: {nextWeek.deliverable}</p><Link className={button+" mt-6"} href={href("planner",nextWeek.id)}>Abrir semana →</Link></section>}
+          <section className={card}><h2 className="font-semibold">Tu próxima sesión</h2><div className="mt-3 space-y-3">{nextWeek?.activities.filter(a=>!isDone(a.id)).slice(0,4).map(a=><div key={a.id} className="flex justify-between gap-3 border-b border-[#30354a] pb-3 text-sm"><span>{a.title}</span><span className="shrink-0 text-slate-400">{a.plannedMinutes} min</span></div>)}{!nextWeek?.activities.some(a=>!isDone(a.id))&&<p className="text-sm text-slate-400">Todas las actividades de esta semana están completas.</p>}</div></section>
+        </div>
+        <section className={card+" mt-6"}><div className="flex justify-between gap-3"><h2 className="text-lg font-semibold">Ruta anual</h2><Link className="text-sm text-violet-300" href={href("roadmap")}>Ver roadmap →</Link></div><div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{roadmap.phases.map(p=>{const count=p.weeks.filter(w=>w.activities.filter(a=>!a.optional).every(a=>isDone(a.id))).length;return <div key={p.id} className="rounded-xl border border-[#34394b] p-4"><div className="mb-3 flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{background:p.color||"#b9a7ff"}}/><h3 className="text-sm font-medium">{p.title}</h3></div><Bar value={Math.round(count/p.weeks.length*100)}/><p className="mt-2 text-xs text-slate-400">{count} de {p.weeks.length} semanas</p></div>})}</div></section>
+      </>}
+
+      {view==="roadmap"&&<div className="space-y-4">{roadmap.phases.map(p=><section key={p.id} className={card}><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-xl font-semibold"><span className="mr-2" style={{color:p.color||"#b9a7ff"}}>●</span>{p.title}</h2><span className="text-sm text-slate-400">{p.weeks.length} semanas</span></div><div className="mt-4 divide-y divide-[#30354a]">{p.weeks.map(w=>{const done=w.activities.filter(a=>!a.optional&&isDone(a.id)).length,total=w.activities.filter(a=>!a.optional).length;return <details key={w.id} className="py-4"><summary className="cursor-pointer list-none flex items-center justify-between gap-3"><div><span className="block text-xs text-violet-300">Semana {weeks.findIndex(x=>x.id===w.id)+1} · {difficulty[w.difficulty]}</span><span className="mt-1 block font-medium">{w.title}</span></div><span className="shrink-0 text-xs text-slate-400">{done}/{total} actividades · +</span></summary><p className="mt-4 text-sm leading-6 text-slate-300">{w.syllabus}</p><p className="mt-2 text-sm text-slate-400">Entregable: {w.deliverable}</p><div className="mt-3 flex flex-wrap gap-2"><Link className={secondary} href={href("planner",w.id)}>Plan de estudio</Link><Link className={secondary} href={href("practice",w.id)}>Práctica y evaluación</Link></div></details>})}</div></section>)}</div>}
+
+      {view==="planner"&&week&&<><div className={card+" mb-5"}>{weekSelect}<h2 className="mt-5 text-2xl font-bold">Semana {weekIndex+1} · {week.title}</h2><p className="mt-2 text-sm text-slate-400">{week.syllabus}</p></div><div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]"><section className={card}><h2 className="text-lg font-semibold">Sesiones de estudio</h2><div className="mt-4 divide-y divide-[#30354a]">{week.activities.map(a=>{const saved=sessionMap.get(a.id);return <div key={a.id} className="py-4"><div className="flex justify-between gap-3"><h3 className="font-medium">{["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"][a.dayIndex]} · {a.title}</h3><span className={"text-xs "+(saved?.completedAt?"text-emerald-300":"text-slate-400")}>{saved?.completedAt?"Completada":a.optional?"Opcional":"Pendiente"}</span></div><p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-400">{a.instructions}</p><form action={saveSession} className="mt-3 flex flex-wrap items-center gap-2"><input type="hidden" name="activityId" value={a.id}/><label className="text-xs text-slate-400">Minutos <input type="number" min={1} max={1440} name="minutes" defaultValue={saved?.actualMinutes||a.plannedMinutes} className={field+" ml-2 w-24"}/></label><button className={button} name="complete" value="yes" type="submit">{saved?.completedAt?"Actualizar":"Completar"}</button>{saved?.completedAt&&<button className={secondary} name="complete" value="no" type="submit">Deshacer</button>}</form></div>})}</div></section><div className="space-y-5"><section className={card}><h2 className="font-semibold">Recursos y entregable</h2><p className="mt-3 text-sm text-slate-300">{week.deliverable}</p><div className="mt-4 space-y-3">{week.courses.map(c=><div key={c.course.id}><External url={c.course.url}>{c.course.title}</External><p className="text-xs text-slate-400">{c.course.modality}</p></div>)}</div><Link href={href("practice",week.id)} className={button+" mt-5"}>Abrir práctica</Link></section><form action={saveWeekNotes} className={card}><input type="hidden" name="weekId" value={week.id}/><label htmlFor="notes" className="font-semibold">Notas de la semana</label><textarea id="notes" name="notes" defaultValue={weekLogs.find(l=>l.weekId===week.id)?.notes||""} maxLength={4000} rows={6} className={field+" mt-3 block w-full"}/><button className={button+" mt-3"}>Guardar notas</button></form></div></div></>}
+
+      {view==="courses"&&<><p className="mb-4 text-sm text-slate-400">{courses.length} recursos vinculados al roadmap</p><div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{courses.map(c=>{const p=userCourses.find(x=>x.courseId===c.id)?.progressPercent||0;return <article key={c.id} className={card+" flex flex-col"}><span className="self-start rounded-md bg-[#302843] px-2 py-1 text-xs font-medium text-violet-200">{c.modality}</span><h2 className="mt-3 text-lg font-semibold">{c.title}</h2><p className="mt-1 text-xs text-slate-400">{c.provider}</p><div className="mt-4"><Bar value={p}/><p className="mt-2 text-xs text-slate-400">{p}% completado</p></div><form action={saveCourse} className="mt-3 flex flex-wrap items-center gap-2"><input type="hidden" name="courseId" value={c.id}/><label className="text-xs text-slate-400">Avance % <input type="number" min={0} max={100} name="percent" defaultValue={p} className={field+" w-20"}/></label><button className={secondary}>Guardar</button></form><div className="mt-auto pt-4"><External url={c.url}>Abrir recurso</External></div></article>})}</div></>}
+
+      {view==="practice"&&week&&<><section className={card+" mb-5"}>{weekSelect}<h2 className="mt-4 text-2xl font-bold">{week.title}</h2><p className="mt-2 text-sm text-slate-400">Ejercita, documenta y evalúa lo aprendido.</p></section><div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]"><div className="space-y-5">{week.labs.map(l=>{const saved=labMap.get(l.id);return <article key={l.id} className={card}><div className="flex justify-between gap-2"><h2 className="text-lg font-semibold">{l.kind==="EXERCISE"?"Ejercicio práctico":"Profundización"}</h2><span className="text-sm text-violet-300">+{l.xpPoints} XP</span></div><p className="mt-2 text-xs text-slate-400">{difficulty[l.difficulty]} · {l.minMinutes}–{l.maxMinutes} min {saved?.completedAt?"· Completado":""}</p><p className="mt-4 whitespace-pre-wrap text-sm leading-6 text-slate-200">{l.instructions}</p><h3 className="mt-4 text-sm font-semibold">Entregable</h3><p className="mt-1 text-sm text-slate-400">{l.deliverable}</p><h3 className="mt-4 text-sm font-semibold">Rúbrica</h3><p className="mt-1 text-sm text-slate-400">{l.rubric}</p><h3 className="mt-4 text-sm font-semibold">Datasets</h3>{l.datasets.map(d=><div key={d.dataset.id} className="mt-2 text-sm"><span>{d.dataset.title} </span><External url={d.dataset.url}>Abrir</External></div>)}<form action={completeLab} className="mt-5"><input type="hidden" name="labId" value={l.id}/><label className="text-sm">Evidencia (enlace, resultados o notas)<textarea required maxLength={4000} name="evidence" defaultValue={saved?.evidence||""} className={field+" mt-2 block w-full"} rows={3}/></label><button className={button+" mt-3"}>{saved?.completedAt?"Actualizar evidencia":"Completar laboratorio"}</button></form></article>})}</div><div className="space-y-5">{quizData.map(q=>{const result=quizFeedback.find(x=>x.quizId===q.id);return <article key={q.id} className={card}><h2 className="text-lg font-semibold">{q.title}</h2><p className="mt-2 text-sm text-slate-400">Aprobación: {q.passPercent}% · {q.questions.length} preguntas</p>{result&&<div className="mt-4 rounded-xl border border-[#41485f] bg-[#101521] p-4"><p className={"font-semibold "+(result.passed?"text-emerald-300":"text-amber-300")}>Último resultado: {result.scorePercent}% · {result.passed?"Aprobado":"Por reforzar"}</p>{result.answers.map((a,i)=><div key={i} className="mt-3 text-sm"><p className={a.isCorrect?"text-emerald-300":"text-amber-300"}>{a.isCorrect?"Correcto":"Incorrecto"}: {a.option.label}</p><p className="mt-1 text-slate-300">{a.question.explanation}</p></div>)}</div>}<form action={submitQuiz} className="mt-5 space-y-5"><input type="hidden" name="quizId" value={q.id}/>{q.questions.map(({question},i)=><fieldset key={question.id}><legend className="mb-3 text-sm font-semibold">{i+1}. {question.prompt}</legend>{question.options.map(o=><label key={o.id} className="mb-2 flex cursor-pointer items-center gap-3 rounded-lg border border-[#353b50] p-3 text-sm hover:border-violet-400"><input required type="radio" name={"answer_"+question.id} value={o.id} className="accent-violet-400"/>{o.label}</label>)}</fieldset>)}<button className={button}>Evaluar respuestas</button></form></article>})}{!quizData.length&&<p className={card}>No hay quiz para esta semana.</p>}</div></div></>}
+
+      {view==="certifications"&&<div className="grid gap-4 md:grid-cols-2">{roadmap.certifications.map(r=>{const c=r.certification,p=userCerts.find(x=>x.certificationId===c.id);return <article key={c.id} className={card}><div className="flex flex-wrap justify-between gap-2"><span className="rounded-md bg-[#302843] px-2 py-1 text-xs text-violet-200">{r.priority}</span><span className="text-xs text-slate-400">{r.targetLabel}</span></div><h2 className="mt-3 text-lg font-semibold">{c.title}</h2><p className="mt-2 text-sm leading-6 text-slate-400">{c.description}</p><form action={saveCertification} className="mt-4 flex flex-wrap gap-2"><input type="hidden" name="certificationId" value={c.id}/><select name="status" aria-label="Estado de certificación" defaultValue={p?.status||"PENDING"} className={field}>{Object.entries(certStatus).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select><button className={secondary}>Guardar estado</button></form><div className="mt-4 flex flex-wrap gap-4"><External url={c.officialUrl}>Certificación oficial</External><External url={c.studyUrl}>Material de estudio</External></div></article>})}</div>}
+
+      {view==="portfolio"&&<div className="grid gap-4 md:grid-cols-2">{roadmap.phases.flatMap(p=>p.projects.map(project=><article key={project.id} className={card}><p className="text-xs text-violet-300">{p.title}</p><h2 className="mt-3 text-xl font-semibold">{project.title}</h2><p className="mt-2 text-sm text-slate-400">{project.deliverable}</p><Link className={secondary+" mt-4"} href={href("roadmap")}>Ver fase</Link></article>))}</div>}
+
+      <footer className="mt-10 border-t border-[#30354a] py-5 text-xs text-slate-400">Espacio privado · Tu avance se guarda en Neon development.</footer>
+    </main>
+  </div>;
 }
