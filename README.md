@@ -7,7 +7,7 @@ Plataforma de aprendizaje personal: roadmap de IA Engineering, Prompt Engineerin
 - Next.js 16.1.1, TypeScript, Tailwind CSS 4, Prisma 7.2 y Neon PostgreSQL.
 - Rama GitHub: `develop`. Vercel: Preview del equipo `ariwa-team`.
 - Neon: proyecto `polished-flower-89693696`, rama `development` (`br-dark-mud-avalidff`), base `neondb`.
-- No ejecutar migraciones ni seeds en production. No compartir cadenas de conexión ni secretos.
+- CLI, build y runners de seed siguen bloqueados en production. La inicialización puntual de production fue autorizada por la propietaria; no repetirla automáticamente. No compartir cadenas de conexión ni secretos.
 
 ## Desarrollo local
 
@@ -56,3 +56,11 @@ Configura `DATABASE_URL` exclusivamente con la conexión de Neon development en 
 - `prisma/data/deep-learning-v1.sql`: 8 quizzes de 10 preguntas, 7 nuevos recursos, enlaces y lectura dominical. Ejecutar únicamente en development inicializado: `npm run db:seed:deep-learning`. Usa el mismo runner protegido de fundamentos; no forma parte del build.
 - Notebooks 9–15: ejemplos sintéticos PyTorch, preparados para Colab; semana 16: scikit-learn, partición por grupos y baseline sintético. No representan resultados clínicos reales.
 - La guía de certificación AWS es material de preparación, no un examen completo. Precios y disponibilidad de cursos dependen de la cuenta del estudiante.
+
+## Producción — autenticación privada
+
+- Rama `main`, Vercel Production, Neon proyecto `polished-flower-89693696`, rama `production` (`br-holy-mountain-avnzwx6z`).
+- Configurar exclusivamente en Production los secretos `ALE_PRODUCTION_DATABASE_URL`, `ALE_PRODUCTION_AUTH_BASE_URL` y `ALE_PRODUCTION_AUTH_COOKIE_SECRET`. Ninguno tiene fallback a Preview, development, ni a la integración Prisma Postgres. El runtime exige la rama Git `main` y los endpoints de production aprobados.
+- Auth privada por OTP. El registro público continúa bloqueado tanto en Neon Auth como en la API de aplicación. El perfil e inscripción se aprovisionan de forma privada y separada; no se copian sesiones, progreso ni credenciales de development.
+- Migración inicial aplicada una sola vez mediante SQL revisado y registro de checksum; el catálogo curricular se copió únicamente desde tablas de aprendizaje, no de usuarios. El build y todos los comandos de migración/seed habituales conservan sus restricciones de development.
+- Para operación de correo de producción configurar SMTP propio según el checklist de Neon. No confundir prueba de OTP con validación de entrega fiable en producción.
