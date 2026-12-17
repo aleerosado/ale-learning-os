@@ -1,0 +1,12 @@
+import "dotenv/config";
+import {spawnSync} from "node:child_process";
+const mode=process.argv[2];
+const allowed={"status":["migrate","status"],"baseline":["migrate","resolve","--applied","20261215000000_initial"],"deploy":["migrate","deploy"],"seed":["db","seed"]};
+if(!Object.hasOwn(allowed,mode))throw Error("Use status, baseline, deploy or seed.");
+const raw=process.env.DATABASE_URL;
+if(!raw)throw Error("DATABASE_URL not configured.");
+const u=new URL(raw);
+if(!["postgresql:","postgres:"].includes(u.protocol)||u.hostname!=="ep-late-base-avo7acc7.c-11.us-east-1.aws.neon.tech"||u.pathname!=="/neondb"||u.searchParams.get("sslmode")!=="require"||u.searchParams.has("host")||u.searchParams.has("hostaddr")||u.searchParams.has("options"))throw Error("Only the approved direct Neon development endpoint is permitted.");
+if(process.env.VERCEL_ENV==="production"||process.env.GITHUB_REF==="refs/heads/main")throw Error("Production execution denied.");
+if(mode==="baseline"&&process.env.CONFIRM_BASELINE!=="20261215000000_initial")throw Error("Verify live schema against migration before explicitly confirming baseline.");
+const r=spawnSync(process.platform==="win32"?"npx.cmd":"npx",["prisma",...allowed[mode]],{stdio:"inherit",shell:process.platform==="win32"});process.exitCode=r.status??1;

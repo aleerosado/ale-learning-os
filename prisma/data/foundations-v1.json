@@ -1,0 +1,274 @@
+[
+  {
+    "week": 1,
+    "title": "Python científico",
+    "goal": "Construir una EDA reproducible sin alterar el dataset original.",
+    "concepts": [
+      [
+        "NumPy y Pandas",
+        "Un array NumPy representa datos homogéneos; un DataFrame organiza columnas con nombres y tipos. Usa shape, dtypes, describe e isna antes de transformar."
+      ],
+      [
+        "Calidad de datos",
+        "Un NaN no equivale a cero. Examina frecuencia, patrón y mecanismo de ausencia. Conserva una copia del original; documenta toda imputación."
+      ],
+      [
+        "Estadística y gráficos",
+        "Media y desviación estándar son sensibles a extremos; mediana e IQR son robustos. Histograma: distribución; boxplot: dispersión y atípicos; scatter: asociación."
+      ],
+      [
+        "Reproducibilidad",
+        "Fija semillas, registra versiones y conserva el notebook con resultados. Si los datos serán usados para ML, cualquier imputación aprendida debe ajustarse solo en entrenamiento."
+      ]
+    ],
+    "reading": {
+      "title": "Pandas: guía de usuario y datos faltantes",
+      "url": "https://pandas.pydata.org/docs/user_guide/",
+      "task": "Lee Working with missing data y anota cuándo eliminar, imputar o conservar un valor ausente. Explica dos riesgos para un dataset clínico."
+    },
+    "case": "Compara características morfológicas entre clases del Wisconsin Breast Cancer; no infieras causalidad ni uses el notebook para diagnóstico clínico.",
+    "exercise": "En Colab, carga el dataset, introduce cinco NaN artificiales, recupéralos con mediana y verifica que el original no cambió. Entrega el inventario de columnas y tres visualizaciones con interpretación.",
+    "starter": "import numpy as np\nimport pandas as pd\nfrom sklearn.datasets import load_breast_cancer\nb = load_breast_cancer(as_frame=True)\noriginal = b.data.copy(deep=True)\nwork = original.copy(deep=True)\nrng = np.random.default_rng(42)\n# TODO: elige 5 filas distintas, columna 0, introduce NaN\n# TODO: registra conteo antes y después y grafica",
+    "solution": "rows = rng.choice(len(work), size=5, replace=False)\nwork.iloc[rows, 0] = np.nan\nassert work.isna().sum().sum() == 5\nwork = work.fillna(work.median())\nassert work.isna().sum().sum() == 0\nassert original.equals(b.data)\nwork.iloc[:, 0].hist()\nprint(work.iloc[:, :3].describe())\nimport matplotlib.pyplot as plt\nwork.iloc[:, :3].plot.box()\nplt.figure()\nplt.scatter(work.iloc[:,0],work.iloc[:,1],c=b.target)\nplt.xlabel(work.columns[0]); plt.ylabel(work.columns[1]); plt.show()",
+    "expected": "569 filas y 30 variables; 5 NaN artificiales, 0 tras imputación. Original intacto. Agrega boxplot y scatter y explica sus límites.",
+    "prompt": "Pide a un LLM explicar tres posibles mecanismos de ausencia sin inventar información del dataset; contrasta la respuesta con documentación."
+  },
+  {
+    "week": 2,
+    "title": "Álgebra lineal",
+    "goal": "Representar datos y reducir dimensionalidad con SVD.",
+    "concepts": [
+      [
+        "Vectores y matrices",
+        "Un vector representa una observación o característica. Una matriz n×p contiene n observaciones y p variables. En AB, las dimensiones internas deben coincidir."
+      ],
+      [
+        "Normas y producto escalar",
+        "La norma L2 es la raíz de la suma de cuadrados. El producto escalar mide alineación; dividir por ambas normas produce similitud coseno (si son no nulas)."
+      ],
+      [
+        "Autovalores",
+        "Av=λv significa que la transformación A cambia la escala de un vector no nulo sin cambiar su dirección. No toda matriz tiene base real de autovectores."
+      ],
+      [
+        "SVD",
+        "A=UΣVᵀ funciona incluso en matrices rectangulares. Conservando los k mayores valores singulares se obtiene la mejor aproximación de rango k en norma de Frobenius. PCA se relaciona con SVD de datos centrados."
+      ]
+    ],
+    "reading": {
+      "title": "NumPy: singular value decomposition",
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html",
+      "task": "Revisa las dimensiones de U, s y Vh en full_matrices=False. Dibuja las formas para una matriz 30×10."
+    },
+    "case": "Una matriz de expresión génica simulada tiene muestras en filas y genes en columnas; reducir rango ayuda a explorar estructura, no demuestra mecanismos biológicos.",
+    "exercise": "Reconstituye una matriz sintética de 30×10 con k=2, 5 y 10. Mide la norma del error y explica el compromiso de compresión.",
+    "starter": "import numpy as np\nrng = np.random.default_rng(42)\nA = rng.normal(size=(30, 10))\n# TODO: descomposición SVD reducida\n# TODO: reconstrucción y error para k=2,5,10",
+    "solution": "U, s, Vh = np.linalg.svd(A, full_matrices=False)\nerrors = []\nfor k in (2, 5, 10):\n    Ak = (U[:, :k] * s[:k]) @ Vh[:k, :]\n    errors.append(np.linalg.norm(A-Ak))\nprint(errors)\nassert errors[0] >= errors[1] >= errors[2]\nassert np.allclose(A, (U*s)@Vh)",
+    "expected": "El error no aumenta al aumentar k; para k=10 es prácticamente cero, salvo precisión numérica.",
+    "prompt": "Solicita al LLM una explicación geométrica de SVD y verifica las dimensiones con NumPy."
+  },
+  {
+    "week": 3,
+    "title": "Cálculo y optimización",
+    "goal": "Entender y programar descenso de gradiente.",
+    "concepts": [
+      [
+        "Derivada y gradiente",
+        "La derivada indica la pendiente local. El gradiente reúne derivadas parciales; apunta hacia el mayor incremento local. Para minimizar, nos movemos en dirección opuesta."
+      ],
+      [
+        "Regla de la cadena",
+        "Cuando una función depende de otra, multiplica las derivadas locales. Es la base del cálculo de gradientes en redes neuronales."
+      ],
+      [
+        "Pérdida y aprendizaje",
+        "MSE promedia errores cuadrados. Gradiente descendente actualiza θ ← θ−η∇L. Una tasa η muy pequeña ralentiza; una excesiva puede oscilar o divergir."
+      ],
+      [
+        "Verificación",
+        "Aproxima f′(x) con (f(x+h)−f(x−h))/(2h). SGD usa muestras o minibatches, con ruido en la estimación del gradiente."
+      ]
+    ],
+    "reading": {
+      "title": "Google ML Crash Course: descenso de gradiente",
+      "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+      "task": "Contrasta convergencia y divergencia; registra qué métricas observarías para detectar inestabilidad."
+    },
+    "case": "Ajusta una regresión en una señal de concentración simulada y discute por qué el error de entrenamiento no garantiza utilidad en nuevas muestras.",
+    "exercise": "Minimiza f(x)=(x−3)² desde 0 usando tres learning rates y comprueba numéricamente la derivada.",
+    "starter": "def f(x): return (x-3)**2\ndef grad(x): return 2*(x-3)\n# TODO: diferencias finitas\n# TODO: experimentos con eta=0.01, 0.1, 1.1 y 50 iteraciones",
+    "solution": "h = 1e-5\nassert abs((f(h)-f(-h))/(2*h)-grad(0)) < 1e-6\nfor eta in (0.01, 0.1, 1.1):\n    x = 0.\n    for _ in range(50):\n        x -= eta * grad(x)\n    print(eta, x, f(x))",
+    "expected": "η=0.1 converge cerca de 3; η=0.01 avanza lentamente; η=1.1 diverge. Explica a partir de la recurrencia del error.",
+    "prompt": "Pide hipótesis sobre tasas de aprendizaje y compruébalas, sin aceptar una explicación que contradiga las curvas."
+  },
+  {
+    "week": 4,
+    "title": "Bioestadística",
+    "goal": "Interpretar incertidumbre, significancia y pruebas múltiples.",
+    "concepts": [
+      [
+        "Probabilidad y Bayes",
+        "P(A|B)=P(B|A)P(A)/P(B). La probabilidad posterior depende de prevalencia y calidad de evidencia."
+      ],
+      [
+        "Distribución e intervalos",
+        "Un intervalo de confianza frecuentista se interpreta por su cobertura en repeticiones del procedimiento, no como una probabilidad posterior del parámetro."
+      ],
+      [
+        "Prueba de hipótesis",
+        "El p-valor mide compatibilidad con la hipótesis nula según el modelo; no es P(H0 verdadera). Reporta tamaño de efecto, IC y supuestos."
+      ],
+      [
+        "Multiplicidad y potencia",
+        "Con muchos genes, probar α=0.05 por separado aumenta falsos positivos. Benjamini–Hochberg controla FDR bajo condiciones apropiadas; potencia depende de efecto, ruido y tamaño muestral."
+      ]
+    ],
+    "reading": {
+      "title": "Benjamini y Hochberg (1995): False Discovery Rate",
+      "url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x",
+      "task": "Lee resumen e introducción disponibles; distingue FDR de probabilidad de al menos un falso positivo. Si hay muro de pago, utiliza el resumen."
+    },
+    "case": "Simula un estudio de expresión con 100 genes nulos y 10 con efecto. La señal estadística no equivale a evidencia clínica.",
+    "exercise": "Genera p-valores de dos grupos independientes por gen, aplica BH y compara descubrimientos brutos y corregidos.",
+    "starter": "import numpy as np\nfrom scipy.stats import ttest_ind\nrng = np.random.default_rng(42)\na = rng.normal(size=(110, 30))\nb = rng.normal(size=(110, 30))\nb[100:] += 1\np = ttest_ind(a,b,axis=1,equal_var=False).pvalue\n# TODO: ordenar y aplicar umbral BH q=0.05",
+    "solution": "m = len(p)\norder = np.argsort(p)\npassed = p[order] <= .05*np.arange(1,m+1)/m\nk = np.where(passed)[0][-1]+1 if passed.any() else 0\nselected = order[:k]\nprint('raw', (p<.05).sum(), 'BH', k)\nprint('false discoveries', (selected<100).sum())",
+    "expected": "Los resultados dependen de la simulación; compara el número de rechazos y falsos descubrimientos, no prometas cero falsos positivos.",
+    "prompt": "Solicita al LLM interpretar un p=0.03 en lenguaje científico y corrige cualquier confusión con probabilidad de la hipótesis."
+  },
+  {
+    "week": 5,
+    "title": "Regresión y clasificación",
+    "goal": "Entrenar baselines supervisados reproducibles.",
+    "concepts": [
+      [
+        "Regresión y clasificación",
+        "Regresión predice un valor continuo; clasificación una categoría o probabilidad. Define variable objetivo, unidad muestral y métrica antes del entrenamiento."
+      ],
+      [
+        "Logística y KNN",
+        "Regresión logística modela log-odds de una clase y transforma con sigmoide. KNN vota entre vecinos; las escalas afectan distancias."
+      ],
+      [
+        "Regularización",
+        "L2 penaliza magnitud de pesos; L1 favorece ceros. Ajusta hiperparámetros con validación, no con la prueba final."
+      ],
+      [
+        "Evaluación",
+        "Divide antes de preprocesar. Pipeline ajusta el escalador dentro del train. Matriz de confusión distingue errores por clase; define cuál es la clase positiva."
+      ]
+    ],
+    "reading": {
+      "title": "Google ML Crash Course: ejercicios de regresión y clasificación",
+      "url": "https://developers.google.com/machine-learning/crash-course/exercises",
+      "task": "Completa las comprobaciones de conceptos de regresión logística y clasificación; explica el significado de un umbral."
+    },
+    "case": "Compara un clasificador de características mamarias con positivo maligno. Es un ejercicio educativo, no un modelo clínico validado.",
+    "exercise": "Entrena logística y KNN en el mismo split estratificado, con escalado dentro de Pipeline. Reporta métricas para malignidad.",
+    "starter": "from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.metrics import classification_report\nX,y = load_breast_cancer(return_X_y=True)\ny = 1-y # maligno = 1\nXtr,Xte,ytr,yte = train_test_split(X,y,test_size=.2,stratify=y,random_state=42)\n# TODO: ajustar y evaluar ambos modelos",
+    "solution": "for model in (LogisticRegression(max_iter=2000), KNeighborsClassifier(n_neighbors=5)):\n    pipe = make_pipeline(StandardScaler(),model)\n    pipe.fit(Xtr,ytr)\n    print(type(model).__name__)\n    print(classification_report(yte,pipe.predict(Xte),zero_division=0))",
+    "expected": "Obtén métricas por clase; interpreta precisión y recall de malignidad sin afirmar generalización clínica. No selecciones hiperparámetros con test.",
+    "prompt": "Pide un análisis de errores de falsos negativos y positivos; identifica qué evidencia externa faltaría."
+  },
+  {
+    "week": 6,
+    "title": "Árboles y ensembles",
+    "goal": "Comparar modelos con validación consistente.",
+    "concepts": [
+      [
+        "Árbol de decisión",
+        "Divide variables por reglas para aumentar pureza. La profundidad y el tamaño mínimo de hojas controlan complejidad; un árbol profundo puede memorizar ruido."
+      ],
+      [
+        "Random forest",
+        "Combina árboles con muestras bootstrap y subconjuntos de características; reduce varianza respecto a árboles individuales, aunque no elimina sesgos."
+      ],
+      [
+        "Boosting y SVM",
+        "Boosting añade modelos secuencialmente para corregir errores. SVM maximiza margen, y los kernels permiten separaciones no lineales."
+      ],
+      [
+        "Comparación justa",
+        "Usa idénticos folds, métrica y semillas para todos los modelos. Valida antes de elegir. Considera tiempo, interpretabilidad y estabilidad."
+      ]
+    ],
+    "reading": {
+      "title": "Scikit-learn: prácticas recomendadas y leakage",
+      "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+      "task": "Identifica dos fuentes de sesgo al comparar modelos. Documenta decisiones de validación y reproducibilidad."
+    },
+    "case": "Compara árboles en un dataset diagnóstico de ejemplo sin asumir que la importancia de una variable implica causalidad.",
+    "exercise": "Evalúa árbol, random forest y gradient boosting con CV estratificada de cinco folds. Compara F1 y dispersión.",
+    "starter": "from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier\nX,y = load_breast_cancer(return_X_y=True)\ny = 1-y\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\n# TODO: mismo cv y scoring para tres estimadores",
+    "solution": "models = [DecisionTreeClassifier(max_depth=4,random_state=42),RandomForestClassifier(n_estimators=100,random_state=42),GradientBoostingClassifier(random_state=42)]\nfor model in models:\n    scores = cross_val_score(model,X,y,cv=cv,scoring='f1')\n    print(type(model).__name__, scores.mean(), scores.std())",
+    "expected": "Tres medias y desviaciones estándar comparables. No uses folds para afirmar un rendimiento independiente tras seleccionar el mejor.",
+    "prompt": "Pide una tabla de ventajas y riesgos de SVM, árboles, RF y boosting; contrasta contra tus resultados."
+  },
+  {
+    "week": 7,
+    "title": "Clustering y reducción",
+    "goal": "Explorar estructuras sin etiquetas ni conclusiones causales.",
+    "concepts": [
+      [
+        "K-means",
+        "Minimiza suma de distancias cuadradas a centroides. Requiere k y es sensible a escala, inicialización y formas no esféricas."
+      ],
+      [
+        "DBSCAN",
+        "Agrupa observaciones densas con eps y min_samples; puede detectar ruido (-1) sin especificar k. Densidades variables dificultan elegir eps."
+      ],
+      [
+        "PCA",
+        "Proyecta datos centrados en direcciones de máxima varianza; conserva estructura lineal. Escalar modifica qué variables dominan."
+      ],
+      [
+        "Evaluación exploratoria",
+        "Silhouette mide separación relativa; t-SNE y UMAP son útiles para visualización, no prueba de clusters ni distancias globales confiables. Valida estabilidad y evidencia independiente."
+      ]
+    ],
+    "reading": {
+      "title": "Scikit-learn: DBSCAN",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html",
+      "task": "Lee los parámetros eps, min_samples y la interpretación de -1. Diseña un experimento con tres eps."
+    },
+    "case": "Simula expresión génica de tres grupos y ruido. No denomines los clusters como tipos celulares sin validación independiente.",
+    "exercise": "Genera blobs, escala, compara K-means y DBSCAN, visualiza PCA y calcula silhouette si hay al menos dos clusters válidos.",
+    "starter": "from sklearn.datasets import make_blobs\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans, DBSCAN\nfrom sklearn.decomposition import PCA\nfrom sklearn.metrics import silhouette_score\nX,_ = make_blobs(n_samples=300,centers=3,n_features=6,random_state=42)\nZ = StandardScaler().fit_transform(X)\n# TODO: clustering y PCA 2D",
+    "solution": "for model in (KMeans(n_clusters=3,n_init=10,random_state=42),DBSCAN(eps=.6,min_samples=5)):\n    labels = model.fit_predict(Z)\n    valid = labels != -1\n    n = len(set(labels[valid]))\n    print(type(model).__name__, n, 'ruido', (~valid).sum())\n    if 2 <= n < valid.sum(): print(silhouette_score(Z[valid],labels[valid]))\nP = PCA(n_components=2).fit_transform(Z)\nprint(P.shape)\nimport matplotlib.pyplot as plt\nfor eps in (.35,.6,1.0):\n    labels = DBSCAN(eps=eps,min_samples=5).fit_predict(Z)\n    plt.figure(); plt.scatter(P[:,0],P[:,1],c=labels)\n    plt.title(f'DBSCAN eps={eps}'); plt.xlabel('PC1'); plt.ylabel('PC2')\nplt.show()",
+    "expected": "P tiene 300×2; los clusters de DBSCAN pueden variar y presentar ruido. Compara tres valores eps y grafica etiquetas.",
+    "prompt": "Pide al LLM proponer validación experimental de clusters; rechaza las etiquetas biológicas no sustentadas."
+  },
+  {
+    "week": 8,
+    "title": "Evaluación ML",
+    "goal": "Entregar un informe reproducible que detecte leakage y evalúe incertidumbre.",
+    "concepts": [
+      [
+        "Validación cruzada",
+        "Los folds de validación estiman desempeño sin reutilizar muestras en train. Si hay varias imágenes por paciente, usa grupos; un split aleatorio por imagen puede inflar resultados."
+      ],
+      [
+        "Métricas",
+        "Recall=TP/(TP+FN); precisión=TP/(TP+FP). PR-AUC/average precision informa rendimiento para positivos poco frecuentes; ROC-AUC mide ranking. Define clase positiva."
+      ],
+      [
+        "Calibración",
+        "Un modelo calibrado aproxima frecuencias observadas con probabilidades predichas. Usa Brier score o curva de calibración en datos separados; la discriminación no garantiza calibración."
+      ],
+      [
+        "Leakage y explicabilidad",
+        "Imputación, escalado y selección deben aprenderse dentro de cada fold. SHAP y otras atribuciones explican predicciones, no prueban causalidad. Reporta límites y poblaciones no evaluadas."
+      ]
+    ],
+    "reading": {
+      "title": "Scikit-learn: GroupKFold",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html",
+      "task": "Revisa cómo se separan los grupos y explica por qué dos imágenes del mismo paciente no deben cruzar folds."
+    },
+    "case": "Simula mediciones repetidas por paciente para BioML. Mantén una evaluación por grupo; no traslades directamente resultados sintéticos a pacientes reales.",
+    "exercise": "Crea datos sintéticos con 40 pacientes y 3 mediciones cada uno; usa GroupKFold y Pipeline; comprueba que no hay pacientes compartidos.",
+    "starter": "import numpy as np\nfrom sklearn.model_selection import GroupKFold, cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nrng = np.random.default_rng(42)\ngroups = np.repeat(np.arange(40),3)\ny = np.repeat(np.arange(40)%2,3)\nX = rng.normal(size=(120,5)) + .3*y[:,None]\n# TODO: comprobar grupos y evaluar average_precision",
+    "solution": "cv = GroupKFold(n_splits=5)\npipe = make_pipeline(SimpleImputer(),StandardScaler(),LogisticRegression(max_iter=1000))\nfor train,test in cv.split(X,y,groups):\n    assert not set(groups[train])&set(groups[test])\nscores = cross_val_score(pipe,X,y,groups=groups,cv=cv,scoring='average_precision')\nprint(scores, scores.mean())",
+    "expected": "Cinco folds sin intersección de pacientes. Documenta distribución de scores, baseline de prevalencia y limitaciones. Añade calibración en una evaluación separada.",
+    "prompt": "Pide una revisión crítica del protocolo BioML: fuga de datos, sesgos, métricas y limitaciones, con ejemplos verificables."
+  }
+]

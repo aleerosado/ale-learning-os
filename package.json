@@ -10,7 +10,9 @@
     "db:validate": "prisma validate",
     "db:generate": "prisma generate",
     "db:migration:prepare": "node scripts/prepare-migration.mjs",
-    "db:seed": "tsx prisma/seed.ts"
+    "db:seed": "tsx prisma/seed.ts",
+    "db:seed:foundations": "node scripts/apply-foundations.mjs",
+    "db:seed:deep-learning": "node scripts/apply-foundations.mjs deep-learning"
   },
   "engines": {
     "node": ">=22.12.0"
@@ -22,7 +24,8 @@
     "next": "16.1.1",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "dotenv": "^17.2.0"
+    "dotenv": "^17.2.0",
+    "@neon/auth": "0.9.0"
   },
   "devDependencies": {
     "prisma": "7.2.0",
